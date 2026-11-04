@@ -1,0 +1,300 @@
+{"QuestionId": "78979385", "score": 2.0, "pass": false, "reason": "Unsupported mechanism claim; doesn't solve dynamic preview sizing."}
+{"QuestionId": "78980231", "score": 5.0, "pass": false, "reason": "LAG is not BY-aware; cross-subject lag bug despite claim."}
+{"QuestionId": "78985516", "score": 6.0, "pass": true, "reason": "Correct core guidance: omit psi4 from deps, runtime check; reviewer rated 5 but no fail."}
+{"QuestionId": "78993731", "score": 3.0, "pass": false, "reason": "Flawed code contradicts Shopify API behavior; reviewer rated 3/10."}
+{"QuestionId": "78997624", "score": 2.0, "pass": false, "reason": "Broken code, self-contradictory explanation, reviewer marks fail."}
+{"QuestionId": "78998292", "score": 2.0, "pass": false, "reason": "Fabricated API and broken state update; verification marks code as fail."}
+{"QuestionId": "79002050", "score": 5.0, "pass": false, "reason": "Truncated answer; reviewer rated 5/10, below pass threshold."}
+{"QuestionId": "79003016", "score": 4.0, "pass": false, "reason": "Correct conclusion but invents a nonexistent standard quote, undermining trust."}
+{"QuestionId": "79013736", "score": 6.0, "pass": true, "reason": "Correct vectorized inverse-CDF fix; loop over steps unavoidable, minor verbosity."}
+{"QuestionId": "79015064", "score": 5.0, "pass": false, "reason": "Wrong root cause; clicks refetch via focus, not re-render; staleTime won't fix."}
+{"QuestionId": "79016134", "score": 5.0, "pass": false, "reason": "Plausible but contains wrong port and unverified claims; reviewer rated 5/10."}
+{"QuestionId": "79016253", "score": 6.0, "pass": true, "reason": "Correct root cause and fixes; truncated but core guidance sound."}
+{"QuestionId": "79022814", "score": 5.0, "pass": false, "reason": "Plausible fix but reviewer flagged unverified assumption about emulator environment."}
+{"QuestionId": "79022852", "score": 5.0, "pass": false, "reason": "Broken resource ID interpolation and incorrect verification property path undermine working code."}
+{"QuestionId": "79024890", "score": 2.0, "pass": false, "reason": "Proposed union fix is incorrect; spread array literals won't type-check."}
+{"QuestionId": "79024897", "score": 4.0, "pass": false, "reason": "Redundant hardcoded rule; reviewer rated 4/10."}
+{"QuestionId": "79027540", "score": 5.0, "pass": false, "reason": "Truncated answer; incomplete code example despite correct root cause diagnosis."}
+{"QuestionId": "79034185", "score": 5.0, "pass": false, "reason": "Overstates double-constructor claim; C++17 guarantees elision, contradicting answer."}
+{"QuestionId": "79036418", "score": 5.0, "pass": false, "reason": "Confused root cause; handler returning does close transport, so reasoning is wrong."}
+{"QuestionId": "79039140", "score": 2.0, "pass": false, "reason": "Speculative template paths and unverified widget internals; likely incorrect for Wagtail 5/6."}
+{"QuestionId": "79039582", "score": 2.0, "pass": false, "reason": "Core claim about scrollBy dispatching nested scroll is false; answer truncated and unhelpful."}
+{"QuestionId": "79046675", "score": 4.0, "pass": false, "reason": "Core limitation claim plausible but script solution is fragile and unverified."}
+{"QuestionId": "79047365", "score": 5.0, "pass": false, "reason": "Correct root cause but inefficient workaround; reviewer rated 5/10."}
+{"QuestionId": "79049536", "score": 5.0, "pass": false, "reason": "Plausible but truncated and only reviewer-rated 5/10."}
+{"QuestionId": "79051431", "score": 4.0, "pass": false, "reason": "Unsupported retry-timing claims; reviewer rated 4/10."}
+{"QuestionId": "79052224", "score": 6.0, "pass": true, "reason": "Correct core solutions; verbose, truncated, but addresses question adequately."}
+{"QuestionId": "79053344", "score": 5.0, "pass": false, "reason": "Inaccurate core claim; VS Code can attach via debugger config."}
+{"QuestionId": "79054212", "score": 6.0, "pass": true, "reason": "Correct fix: append .xlsm extension; minor over-explanation of dot parsing."}
+{"QuestionId": "79055745", "score": 4.0, "pass": false, "reason": "Incorrect/incomplete CLI update guidance and unverified root-cause claims."}
+{"QuestionId": "79056011", "score": 4.0, "pass": false, "reason": "Unverified UA fix contradicts reported failure with custom headers."}
+{"QuestionId": "79056716", "score": 4.0, "pass": false, "reason": "Solid architecture but critical auth gap enables impersonation."}
+{"QuestionId": "79056980", "score": 2.0, "pass": false, "reason": "Invents RFC text and contradicts RFC 8441 stream-closing requirement."}
+{"QuestionId": "79057541", "score": 2.0, "pass": false, "reason": "Speculative, invents APIs, fails to verify actual fix."}
+{"QuestionId": "79060224", "score": 6.0, "pass": true, "reason": "Correct index-based fix; answer truncated but core solution valid."}
+{"QuestionId": "79061852", "score": 5.0, "pass": false, "reason": "Misstates trend aggregation; percentage changes aren't additive weighted averages."}
+{"QuestionId": "79065411", "score": 6.0, "pass": true, "reason": "Correct discriminated union fix; reviewer rated 5/10 but no code issues found."}
+{"QuestionId": "79065906", "score": 5.0, "pass": false, "reason": "Adequate direction but truncated and rated mediocre; lacks complete actionable pipeline solution."}
+{"QuestionId": "79075418", "score": 4.0, "pass": false, "reason": "Ignores core request to avoid for loops; reviewer rated 4/10."}
+{"QuestionId": "79076887", "score": 5.0, "pass": false, "reason": "Fix is wrong; casting to void* still causes multi-level conversion warning."}
+{"QuestionId": "79077945", "score": 4.0, "pass": false, "reason": "Misreads user's main-only constraint; incomplete and off-target guidance."}
+{"QuestionId": "79081315", "score": 4.0, "pass": false, "reason": "Solution doesn't work inside docker build; only applies to run/compose."}
+{"QuestionId": "79089381", "score": 2.0, "pass": false, "reason": "Fails core goal; zip buffers in memory and code has syntax error."}
+{"QuestionId": "79090553", "score": 5.0, "pass": false, "reason": "Correct FormArray direction but truncated and incomplete; reviewer rated 5/10."}
+{"QuestionId": "79090994", "score": 6.0, "pass": true, "reason": "Correct core fix but truncated and mixes actions across ARNs"}
+{"QuestionId": "79098441", "score": 7.0, "pass": true, "reason": "Correct v-model approach, accurate for PrimeVue 4; slightly verbose but sound."}
+{"QuestionId": "79098757", "score": 5.0, "pass": false, "reason": "Correct direction but truncated and only reviewer-rated 5/10."}
+{"QuestionId": "79103744", "score": 2.0, "pass": false, "reason": "Core fix is invalid; provided code does not compile per verification."}
+{"QuestionId": "79111918", "score": 6.0, "pass": true, "reason": "Accurate LTS/patching explanation; truncated but core answer correct and actionable."}
+{"QuestionId": "79113495", "score": 2.0, "pass": false, "reason": "Core fix relies on mechanisms that do not work with Spring Boot launchers."}
+{"QuestionId": "79117842", "score": 2.0, "pass": false, "reason": "Proposed OpenSSL legacy-enable config is non-standard and likely ineffective."}
+{"QuestionId": "79118029", "score": 5.0, "pass": false, "reason": "Correct approach but truncated and rated mediocre by reviewer."}
+{"QuestionId": "79122016", "score": 5.0, "pass": false, "reason": "Correct root cause but insecure client-secret-in-browser fix and unused MSAL."}
+{"QuestionId": "79122031", "score": 5.0, "pass": false, "reason": "Correct global-script approach but truncated and only reviewer-rated 5/10."}
+{"QuestionId": "79122387", "score": 4.0, "pass": false, "reason": "Generic advice, misses plugin architectures, reviewer flagged nuance gaps."}
+{"QuestionId": "79122878", "score": 5.0, "pass": false, "reason": "Truncated answer with incomplete Gradle cache steps; reviewer rated 5/10."}
+{"QuestionId": "79123958", "score": 1.0, "pass": false, "reason": "Reviewer marks code fail; fabricated imports and truncated code make answer unusable."}
+{"QuestionId": "79124092", "score": 5.0, "pass": false, "reason": "Correct root cause but wrong explanation of exact vs weight semantics."}
+{"QuestionId": "79124278", "score": 2.0, "pass": false, "reason": "Solution breaks required two-arg usage; verification marks code fail."}
+{"QuestionId": "79125228", "score": 2.0, "pass": false, "reason": "Fabricated MSAL Java API; example cannot compile or run."}
+{"QuestionId": "79132180", "score": 6.0, "pass": true, "reason": "Correctly diagnoses init ordering bug and provides working read-only SQLite fix."}
+{"QuestionId": "79134507", "score": 5.0, "pass": false, "reason": "Incomplete truncated code; inversion logic not fully shown."}
+{"QuestionId": "79146300", "score": 2.0, "pass": false, "reason": "Core technical premise is wrong; verification marks code as fail."}
+{"QuestionId": "79150376", "score": 2.0, "pass": false, "reason": "Fabricated Glue parameters and wrong SerDe; fix is invalid and misleading."}
+{"QuestionId": "79152452", "score": 2.0, "pass": false, "reason": "Core premise contradicts actual Android/iOS uninstall behavior; fix is invalid."}
+{"QuestionId": "79155194", "score": 1.0, "pass": false, "reason": "Answer is truncated with fabricated imports; unusable code despite correct root-cause framing."}
+{"QuestionId": "79162267", "score": 4.0, "pass": false, "reason": "Invalid UNPIVOT syntax and output doesn't match requested transpose layout."}
+{"QuestionId": "79163727", "score": 6.0, "pass": true, "reason": "Accurate, complete local-CLI guidance; reviewer rated 5 but no fail markers."}
+{"QuestionId": "79169874", "score": 6.0, "pass": true, "reason": "Correct core claim on vectorization; alternatives section weak, eval mention unhelpful."}
+{"QuestionId": "79179180", "score": 4.0, "pass": false, "reason": "Concept correct but provided code has compile errors per verification."}
+{"QuestionId": "79180827", "score": 7.0, "pass": true, "reason": "Correctly diagnoses scope reset bug and provides working fix with clear explanation."}
+{"QuestionId": "79182786", "score": 5.0, "pass": false, "reason": "Plausible fix but reviewer rating below threshold and mixin claim questionable."}
+{"QuestionId": "79183096", "score": 5.0, "pass": false, "reason": "Plausible but unverified root cause; reviewer rated 5/10."}
+{"QuestionId": "79187137", "score": 5.0, "pass": false, "reason": "Incomplete, rambling, and internally contradictory on interface dispatch."}
+{"QuestionId": "79191168", "score": 2.0, "pass": false, "reason": "Unverified invented property presented as fix; reviewer rated 2/10."}
+{"QuestionId": "79192533", "score": 5.0, "pass": false, "reason": "Plausible CORS guidance but reviewer rated 5/10 and some claims are questionable."}
+{"QuestionId": "79192576", "score": 8.0, "pass": true, "reason": "Correctly diagnoses non-power-of-two enum bug and provides working fix with HasFlag."}
+{"QuestionId": "79197177", "score": 5.0, "pass": false, "reason": "Plausible diagnosis but fix may break intended space-between link layout."}
+{"QuestionId": "79199710", "score": 3.0, "pass": false, "reason": "Conceptual explanation decent but code fails verification with broken template binding."}
+{"QuestionId": "79201645", "score": 5.0, "pass": false, "reason": "Wrong root cause and invalid Option 2 entry point; reviewer rated 5/10."}
+{"QuestionId": "79202581", "score": 2.0, "pass": false, "reason": "Truncated, non-compiling code; fails to deliver working cutoff-line solution."}
+{"QuestionId": "79206629", "score": 6.0, "pass": true, "reason": "Correct root cause and round-trip fix; truncated but core solution sound."}
+{"QuestionId": "79209098", "score": 5.0, "pass": false, "reason": "Partially correct but truncated and reviewer rated below pass threshold"}
+{"QuestionId": "79214774", "score": 4.0, "pass": false, "reason": "Contains incorrect trigger guidance and invalid code formatting; reviewer rated fail."}
+{"QuestionId": "79219947", "score": 5.0, "pass": false, "reason": "Explanation of never narrowing is wrong; reviewer rated 5/10."}
+{"QuestionId": "79224415", "score": 4.0, "pass": false, "reason": "Reviewer rated 4/10; API behavior unverified and token retrieval ambiguous."}
+{"QuestionId": "79224557", "score": 7.0, "pass": true, "reason": "Correct NSubstitute conversion with clear explanation; reviewer 5/10 but no code issues found."}
+{"QuestionId": "79228329", "score": 5.0, "pass": false, "reason": "Fix likely works but root cause is speculative and answer is truncated."}
+{"QuestionId": "79229895", "score": 2.0, "pass": false, "reason": "Answer admits no direct command exists and delivers no functional solution."}
+{"QuestionId": "79237934", "score": 2.0, "pass": false, "reason": "Fabricated API params and deprecated Charge usage; verification marks code fail."}
+{"QuestionId": "79243237", "score": 1.0, "pass": false, "reason": "Fabricated imports and classes; code cannot compile; verification failed."}
+{"QuestionId": "79244298", "score": 5.0, "pass": false, "reason": "Answer is technically sound but reviewer rated it 5/10, below passing."}
+{"QuestionId": "79244331", "score": 4.0, "pass": false, "reason": "Standards reasoning solid but code invalid and key claim unverified."}
+{"QuestionId": "79244522", "score": 6.0, "pass": true, "reason": "Correct diagnosis and working ResizeObserver solution; truncated but core answer sound."}
+{"QuestionId": "79245350", "score": 6.0, "pass": true, "reason": "Correct root cause and fix; reviewer rated 5/10 but no fail markers."}
+{"QuestionId": "79246724", "score": 4.0, "pass": false, "reason": "Unverified read_xlsx claim and schema-mismatch vstack failure; reviewer rated 4/10."}
+{"QuestionId": "79247360", "score": 2.0, "pass": false, "reason": "Invalid ADF JSON; source properties unsupported, code won't run."}
+{"QuestionId": "79248235", "score": 5.0, "pass": false, "reason": "Incomplete answer with truncated code and inaccurate return-type claim."}
+{"QuestionId": "79251266", "score": 6.0, "pass": true, "reason": "Correct diagnosis and complexity analysis; minor style nit, truncated but sound."}
+{"QuestionId": "79253016", "score": 4.0, "pass": false, "reason": "Hierarchy broken: workout/exercise keys lack plan scope, causing collisions."}
+{"QuestionId": "79253143", "score": 3.0, "pass": false, "reason": "Unverifiable invented property prefixes and protocol claims; reviewer rated 3/10."}
+{"QuestionId": "79258771", "score": 6.0, "pass": true, "reason": "Correct custom analyzer approach; minor inaccuracies in default filter chain description."}
+{"QuestionId": "79261351", "score": 5.0, "pass": false, "reason": "Correct explanation but unverified/truncated code lowers quality."}
+{"QuestionId": "79268223", "score": 4.0, "pass": false, "reason": "Incomplete code and flawed debounce latency; reviewer rated 4/10."}
+{"QuestionId": "79268809", "score": 4.0, "pass": false, "reason": "Correct core answer but unverified SDK code risks non-runnable example."}
+{"QuestionId": "79272644", "score": 4.0, "pass": false, "reason": "Incomplete, unverified API, and fails to preserve rounded rect corners."}
+{"QuestionId": "79274736", "score": 5.0, "pass": false, "reason": "Explains cherry-pick basics but script is fragile for diverged histories."}
+{"QuestionId": "79283558", "score": 6.0, "pass": true, "reason": "Correct self-referencing setup, but truncated code and reviewer rated 5/10"}
+{"QuestionId": "79288686", "score": 4.0, "pass": false, "reason": "Incomplete, truncated, misses key question parts and nuance."}
+{"QuestionId": "79296352", "score": 5.0, "pass": false, "reason": "Correct diagnosis but unverified API and truncated incomplete code"}
+{"QuestionId": "79297246", "score": 6.0, "pass": true, "reason": "Correct dynamic JSON build with escaping; truncated jq section and minor version note."}
+{"QuestionId": "79297510", "score": 5.0, "pass": false, "reason": "Diagnosis plausible but fix truncated and reviewer rated below passing."}
+{"QuestionId": "79306161", "score": 6.0, "pass": true, "reason": "Correct root cause and fix; code truncated but claims verified fine."}
+{"QuestionId": "79311897", "score": 2.0, "pass": false, "reason": "Truncated code and no actual method to achieve arbitrary resolutions."}
+{"QuestionId": "79320393", "score": 5.0, "pass": false, "reason": "Plausible root cause but unverified EE-only connector claims and borderline rating."}
+{"QuestionId": "79321387", "score": 6.0, "pass": true, "reason": "Flexbox solution works; bars stay pinned but not truly fixed on scroll."}
+{"QuestionId": "79324809", "score": 2.0, "pass": false, "reason": "Invented root cause and no-op fix; reviewer rated 2/10."}
+{"QuestionId": "79333097", "score": 2.0, "pass": false, "reason": "Self-contradictory fix; wrong monotonicity claims; fails to correctly explain nil results."}
+{"QuestionId": "79334128", "score": 5.0, "pass": false, "reason": "Correct WorkManager direction but truncated, incomplete code and mediocre review rating."}
+{"QuestionId": "79343844", "score": 4.0, "pass": false, "reason": "Speculative root cause; reviewer rated 4/10, doesn't address OrmLite internal construction."}
+{"QuestionId": "79346664", "score": 4.0, "pass": false, "reason": "Speculative root cause; fails to address the real 'optional' rendering."}
+{"QuestionId": "79348182", "score": 5.0, "pass": false, "reason": "Reviewer rated 5/10; recursive wildcard fix questionable."}
+{"QuestionId": "79349089", "score": 5.0, "pass": false, "reason": "Wrong root cause; -File passes comma list as single string, not five args."}
+{"QuestionId": "79350384", "score": 5.0, "pass": false, "reason": "Explains reachability but misses root-registration detail and gives unhelpful fix."}
+{"QuestionId": "79354093", "score": 4.0, "pass": false, "reason": "Workaround not the requested shared-context solution; reviewer rated 4/10."}
+{"QuestionId": "79358043", "score": 4.0, "pass": false, "reason": "Correct root cause but broken GraphQL example and unverified schema."}
+{"QuestionId": "79360977", "score": 5.0, "pass": false, "reason": "Diagnosis plausible but fix truncated and unverified"}
+{"QuestionId": "79362233", "score": 2.0, "pass": false, "reason": "Incorrect root cause; SSH@0 is standard and commands run remotely."}
+{"QuestionId": "79363048", "score": 2.0, "pass": false, "reason": "Incorrect sizing math and incomplete, truncated solution."}
+{"QuestionId": "79363323", "score": 4.0, "pass": false, "reason": "Unverified claims, performance anti-pattern, incomplete code."}
+{"QuestionId": "79364790", "score": 4.0, "pass": false, "reason": "Incomplete, fragile equation formatting; fails to deliver working per-coefficient rounding solution."}
+{"QuestionId": "79367821", "score": 7.0, "pass": true, "reason": "Correct explanation of get vs __getitem__; minor redundancy, accurate."}
+{"QuestionId": "79376892", "score": 4.0, "pass": false, "reason": "Truncated answer, unverified claims, reviewer rated 4/10."}
+{"QuestionId": "79377206", "score": 2.0, "pass": false, "reason": "Fabricated config and mixed APIs; reviewer rated 2/10."}
+{"QuestionId": "79377720", "score": 5.0, "pass": false, "reason": "Incomplete code and incorrect API assumption about YAML retrieval."}
+{"QuestionId": "79378157", "score": 4.0, "pass": false, "reason": "Task mismatch and unverified code claims; reviewer rated 4/10."}
+{"QuestionId": "79379437", "score": 4.0, "pass": false, "reason": "Off-by-one row generation and Redshift recursive CTE syntax issues; reviewer rated 4/10."}
+{"QuestionId": "79379789", "score": 3.0, "pass": false, "reason": "Factual errors and unsupported claims; reviewer rated 3/10."}
+{"QuestionId": "79380289", "score": 6.0, "pass": true, "reason": "Correct root cause and fixes; reviewer rated 5/10 but no verified code failure."}
+{"QuestionId": "79382938", "score": 4.0, "pass": false, "reason": "Vague root-cause explanation; lacks specific Clang bug reference or mechanism."}
+{"QuestionId": "79385062", "score": 5.0, "pass": false, "reason": "Plausible but misdiagnoses root cause and fix; reviewer rated 5/10."}
+{"QuestionId": "79393265", "score": 5.0, "pass": false, "reason": "Answer is plausible but reviewer flagged low quality; no native solution confirmed."}
+{"QuestionId": "79395963", "score": 6.0, "pass": true, "reason": "Correct Process-based approach, code verified; truncated but core solution sound."}
+{"QuestionId": "79396453", "score": 6.0, "pass": true, "reason": "Correct LEAD/UNION ALL approach; truncated tail and minor OPERATION literal caveat."}
+{"QuestionId": "79400933", "score": 3.0, "pass": false, "reason": "Fails core requirement; mod_rewrite cannot match partial header names."}
+{"QuestionId": "79402617", "score": 2.0, "pass": false, "reason": "Fix is wrong; ternary stays static, so is_mobile changes still won't update bars."}
+{"QuestionId": "79403729", "score": 2.0, "pass": false, "reason": "Broken code with verified syntax error; fails to solve decimal totaling."}
+{"QuestionId": "79404794", "score": 5.0, "pass": false, "reason": "Truncated code and borderline reviewer rating; incomplete deliverable."}
+{"QuestionId": "79404807", "score": 4.0, "pass": false, "reason": "Indirect workaround, unverified negative claim, doesn't answer on-type checking."}
+{"QuestionId": "79405754", "score": 2.0, "pass": false, "reason": "Rambling, no concrete sample, fails to solve the core blocker."}
+{"QuestionId": "79410051", "score": 4.0, "pass": false, "reason": "Misreads question as elevation check; code confusing and partly contradictory."}
+{"QuestionId": "79427036", "score": 2.0, "pass": false, "reason": "Incorrect root cause and unusable wl-clipboard fix; truncated, contradictory."}
+{"QuestionId": "79427501", "score": 5.0, "pass": false, "reason": "Good architectural advice but truncated code and low reviewer rating undermine quality."}
+{"QuestionId": "79431681", "score": 6.0, "pass": true, "reason": "Correct visibility-hidden solution; truncated alternative section and reviewer rated only 5/10."}
+{"QuestionId": "79432369", "score": 4.0, "pass": false, "reason": "Misses thread-safety for expensive factory; incomplete code; reviewer rated 4/10."}
+{"QuestionId": "79435648", "score": 4.0, "pass": false, "reason": "Overcomplicated unverified script; fails to directly answer where to find icons."}
+{"QuestionId": "79438162", "score": 2.0, "pass": false, "reason": "Incoherent, self-contradicting, no verified solution; reviewer rated 2/10."}
+{"QuestionId": "79438165", "score": 5.0, "pass": false, "reason": "Proposed fix still passes NULL/empty to CONTAINSTABLE, which fails at runtime."}
+{"QuestionId": "79442762", "score": 2.0, "pass": false, "reason": "Fabricated root cause and ineffective fix; reviewer rated 2/10."}
+{"QuestionId": "79452211", "score": 2.0, "pass": false, "reason": "Speculative root cause, no verified fix, rambling and inconclusive."}
+{"QuestionId": "79455675", "score": 6.0, "pass": true, "reason": "Correct filter-then-type approach; truncated but core solution valid and accurate."}
+{"QuestionId": "79458500", "score": 2.0, "pass": false, "reason": "Core approach broken: test-defined atoms differ from app atoms, so state never sets."}
+{"QuestionId": "79459130", "score": 6.0, "pass": true, "reason": "Correctly explains push endpoint vs service URL; truncated but core fix accurate."}
+{"QuestionId": "79459888", "score": 1.0, "pass": false, "reason": "Correct diagnosis but fabricated non-executable Python code for a Java library."}
+{"QuestionId": "79470053", "score": 4.0, "pass": false, "reason": "Overstates fixability; kernel patching advice is impractical and reviewer rated 4/10."}
+{"QuestionId": "79470866", "score": 4.0, "pass": false, "reason": "Correct recommendation but fabricates unverifiable schema and class names."}
+{"QuestionId": "79476526", "score": 4.0, "pass": false, "reason": "Fix plausible but introduces unneeded model changes and unverified code."}
+{"QuestionId": "79482250", "score": 2.0, "pass": false, "reason": "Core diagnosis inverted; Format() fix wrong per verification."}
+{"QuestionId": "79484827", "score": 6.0, "pass": true, "reason": "Correct workaround via CROSS APPLY; alternative section mislabeled but harmless."}
+{"QuestionId": "79490344", "score": 5.0, "pass": false, "reason": "Pre-auth routing fix is sound, but /common behavior mischaracterized and reviewer flagged accuracy."}
+{"QuestionId": "79498981", "score": 6.0, "pass": true, "reason": "Correct burst-fill explanation, but truncated and reviewer rated 5/10."}
+{"QuestionId": "79507819", "score": 6.0, "pass": true, "reason": "Correct MsgWaitForMultipleObjects approach; reviewer rated 5 but no fail markers."}
+{"QuestionId": "79508003", "score": 2.0, "pass": false, "reason": "Incorrect code; verification marks fail; misleading usage claims."}
+{"QuestionId": "79511703", "score": 5.0, "pass": false, "reason": "Correct root cause but inefficient, incomplete fix that can miss messages."}
+{"QuestionId": "79513362", "score": 5.0, "pass": false, "reason": "Plausible fix but root-cause claim about SharePreview's icon type is wrong."}
+{"QuestionId": "79515817", "score": 5.0, "pass": false, "reason": "Correct core points but truncated and only mediocre per reviewer."}
+{"QuestionId": "79517404", "score": 3.0, "pass": false, "reason": "Hallucinated GUCs and wrong multixact facts; reviewer rated 3/10."}
+{"QuestionId": "79519597", "score": 2.0, "pass": false, "reason": "Speculative, unverified answer; fails to provide working solution for cmm blocking."}
+{"QuestionId": "79520277", "score": 4.0, "pass": false, "reason": "Unverified identity syntax and unproven core limitation claim; reviewer rated 4/10."}
+{"QuestionId": "79523466", "score": 7.0, "pass": true, "reason": "Correct CROSS JOIN solution; case-sensitivity note useful; slightly verbose but accurate."}
+{"QuestionId": "79523893", "score": 2.0, "pass": false, "reason": "Fabricates non-existent SDK APIs/CDN; unverifiable and likely wrong fix."}
+{"QuestionId": "79525680", "score": 1.0, "pass": false, "reason": "Placeholder script cannot convert; chromium snap issue; verification marks fail."}
+{"QuestionId": "79525950", "score": 2.0, "pass": false, "reason": "Invalid C++11 constexpr code and misleading constant-expression claims."}
+{"QuestionId": "79527010", "score": 6.0, "pass": true, "reason": "Correct recommendation and support facts, but truncated and verbose."}
+{"QuestionId": "79530173", "score": 5.0, "pass": false, "reason": "Plausible but likely wrong root cause; reviewer rated 5/10."}
+{"QuestionId": "79532286", "score": 7.0, "pass": true, "reason": "Accurate, clear explanation of O(1) access vs O(n) insert; addresses all sub-questions."}
+{"QuestionId": "79532631", "score": 2.0, "pass": false, "reason": "Fabricated command; fails to answer frame switching."}
+{"QuestionId": "79534121", "score": 5.0, "pass": false, "reason": "Explains issue but answer is truncated and incomplete."}
+{"QuestionId": "79538626", "score": 6.0, "pass": true, "reason": "Correct root cause and working fix; reviewer rated 5/10 but no fail markers."}
+{"QuestionId": "79546062", "score": 3.0, "pass": false, "reason": "Unverified core claim about organization parameter; reviewer flags as unverifiable."}
+{"QuestionId": "79548807", "score": 1.0, "pass": false, "reason": "Fabricated Datadog APIs; answer does not actually solve the problem."}
+{"QuestionId": "79552657", "score": 3.0, "pass": false, "reason": "Speculative diagnosis, unverified claims, and truncated content make answer unreliable."}
+{"QuestionId": "79553238", "score": 7.0, "pass": true, "reason": "Correctly explains statelessness, sessions, and JWT DB lookup nuance; reviewer rated 5 but no fail."}
+{"QuestionId": "79553740", "score": 1.0, "pass": false, "reason": "Non-compilable code and ineffective tracing-disable approach; verification marks fail."}
+{"QuestionId": "79556609", "score": 2.0, "pass": false, "reason": "Broken code with compile errors; reviewer rated 2/10."}
+{"QuestionId": "79558028", "score": 3.0, "pass": false, "reason": "Proposed fix breaks data class contract and likely doesn't work."}
+{"QuestionId": "79564523", "score": 4.0, "pass": false, "reason": "Diagnosis okay but proposed fix incomplete and won't reliably update view."}
+{"QuestionId": "79564608", "score": 6.0, "pass": true, "reason": "Correct root cause and fix; minor inaccuracies in useRouter internals, truncated."}
+{"QuestionId": "79570291", "score": 2.0, "pass": false, "reason": "Unproven root cause, misdiagnosed timing issue, risky retry code."}
+{"QuestionId": "79570872", "score": 5.0, "pass": false, "reason": "Truncated answer; grid auto-track sizing explanation questionable for overflow case."}
+{"QuestionId": "79577275", "score": 3.0, "pass": false, "reason": "Inaccurate r_debug field names and broken example code contradict stated fix."}
+{"QuestionId": "79577512", "score": 5.0, "pass": false, "reason": "Primary fix correct but suggests unverified pytest APIs; reviewer rated 4/10."}
+{"QuestionId": "79579028", "score": 6.0, "pass": true, "reason": "Accurate core explanation; truncated config example and reviewer rated 5/10."}
+{"QuestionId": "79579203", "score": 5.0, "pass": false, "reason": "Accurate root cause but fix requires admin rights user probably lacks."}
+{"QuestionId": "79586306", "score": 5.0, "pass": false, "reason": "Proposed alignmentGuide fix is incorrect; overlay alignment guides don't shift placement this way."}
+{"QuestionId": "79587276", "score": 5.0, "pass": false, "reason": "Plausible but unverified; Jenkins GitHub App credential support questionable."}
+{"QuestionId": "79591896", "score": 4.0, "pass": false, "reason": "Incomplete inset handling; reviewer flags camera overlap risk and deprecated API."}
+{"QuestionId": "79593218", "score": 3.0, "pass": false, "reason": "Incomplete truncated code; ignores Eigen column-major default, likely incorrect conversion."}
+{"QuestionId": "79598784", "score": 2.0, "pass": false, "reason": "Explanation decent but code is broken, truncated, and unusable."}
+{"QuestionId": "79599297", "score": 2.0, "pass": false, "reason": "Wrong diagnosis; reviewer marks code claims as problematic."}
+{"QuestionId": "79606232", "score": 1.0, "pass": false, "reason": "Code errors: count in both id_cols and values_from; verification marks fail."}
+{"QuestionId": "79606990", "score": 5.0, "pass": false, "reason": "Explains limitation but offers verbose non-generic switch workaround."}
+{"QuestionId": "79608773", "score": 2.0, "pass": false, "reason": "Concept correct but code broken and doesn't solve reset."}
+{"QuestionId": "79609125", "score": 6.0, "pass": true, "reason": "Correct filter-based fix; minor typo 'W WooCommerce' and verbose but accurate."}
+{"QuestionId": "79612608", "score": 2.0, "pass": false, "reason": "Speculative, incorrect root cause; reviewer rated 2/10."}
+{"QuestionId": "79616703", "score": 6.0, "pass": true, "reason": "Correct core distinction; minor grammar imprecision on statement-seq and 'instruction' framing."}
+{"QuestionId": "79618500", "score": 2.0, "pass": false, "reason": "Wrong root-cause fix; .map() still drops events on broadcast streams."}
+{"QuestionId": "79620857", "score": 4.0, "pass": false, "reason": "Misdiagnoses likely VHDL case issue and is truncated."}
+{"QuestionId": "79623827", "score": 5.0, "pass": false, "reason": "Correct approach but truncated and rated mediocre by reviewer"}
+{"QuestionId": "79624211", "score": 2.0, "pass": false, "reason": "Incomplete, no final solution or code; unverifiable and non-functional."}
+{"QuestionId": "79626000", "score": 6.0, "pass": true, "reason": "Correctly explains both options and recommends remote DB access; answer truncated but core guidance sound."}
+{"QuestionId": "79628247", "score": 5.0, "pass": false, "reason": "Reasonable pattern but truncated and swap atomicity unaddressed."}
+{"QuestionId": "79628870", "score": 4.0, "pass": false, "reason": "Incomplete, contradicts user constraints, low reviewer rating."}
+{"QuestionId": "79629323", "score": 6.0, "pass": true, "reason": "Correct Content/CopyToOutputDirectory fix; truncated and verbose but accurate."}
+{"QuestionId": "79637125", "score": 5.0, "pass": false, "reason": "Correct diagnosis but truncated code and below-threshold reviewer rating."}
+{"QuestionId": "79646241", "score": 8.0, "pass": true, "reason": "Correctly identifies warning stream and gives valid fixes; reviewer 5/10 but no fail."}
+{"QuestionId": "79652514", "score": 2.0, "pass": false, "reason": "Incomplete, rambling answer with no functional solution or code."}
+{"QuestionId": "79654668", "score": 6.0, "pass": true, "reason": "Correct root cause and fix; verbose and truncated but accurate."}
+{"QuestionId": "79655460", "score": 6.0, "pass": true, "reason": "Correct root cause and unique_ptr fix; minor inaccuracies in wording, code verified."}
+{"QuestionId": "79657268", "score": 4.0, "pass": false, "reason": "Inaccurate root cause and truncated, incomplete code despite some valid skip pattern."}
+{"QuestionId": "79666183", "score": 2.0, "pass": false, "reason": "Misdiagnoses SSCTB semantics and offers no actionable correction."}
+{"QuestionId": "79670297", "score": 2.0, "pass": false, "reason": "Broken replay command syntax; verification failed."}
+{"QuestionId": "79670678", "score": 4.0, "pass": false, "reason": "Misdiagnoses ancestor binding; replaces working trigger approach with hardcoded code-behind."}
+{"QuestionId": "79674528", "score": 6.0, "pass": true, "reason": "Correct root cause and fix; verbose and truncated but accurate."}
+{"QuestionId": "79683776", "score": 4.0, "pass": false, "reason": "Incomplete code and missing datagram reassembly strategy despite relevant framing advice."}
+{"QuestionId": "79685288", "score": 3.0, "pass": false, "reason": "Invalid uv command advice; reviewer rated 3/10."}
+{"QuestionId": "79686539", "score": 6.0, "pass": true, "reason": "Accurate, well-structured; reviewer rated 5/10 but no fail markers or errors found."}
+{"QuestionId": "79687549", "score": 4.0, "pass": false, "reason": "Workaround is heavy and impractical; reviewer rated 4/10."}
+{"QuestionId": "79689289", "score": 3.0, "pass": false, "reason": "Unsafe realloc and truncated code; fails to deliver complete working allocator."}
+{"QuestionId": "79691525", "score": 6.0, "pass": true, "reason": "Correct core fix (release flag) but truncated config and reviewer rated only 5/10."}
+{"QuestionId": "79695102", "score": 2.0, "pass": false, "reason": "Wrong unit interpretation yields 1000x incorrect timestamps despite correct column-name fix."}
+{"QuestionId": "79695746", "score": 5.0, "pass": false, "reason": "Correct approach but code has type errors preventing compilation."}
+{"QuestionId": "79701022", "score": 4.0, "pass": false, "reason": "Plausible root cause but fabricates config and unverified specifics; reviewer rated 4/10."}
+{"QuestionId": "79705468", "score": 5.0, "pass": false, "reason": "Correct root cause but incomplete truncated solution and borderline reviewer rating."}
+{"QuestionId": "79706283", "score": 5.0, "pass": false, "reason": "Mostly correct but overconfident; reviewer rated 5/10."}
+{"QuestionId": "79709104", "score": 2.0, "pass": false, "reason": "Wrong diagnosis, broken code, verification marks fail."}
+{"QuestionId": "79711586", "score": 3.0, "pass": false, "reason": "Inaccurate, unverified claims and broken SQL script; reviewer rated 3/10."}
+{"QuestionId": "79712916", "score": 5.0, "pass": false, "reason": "Plausible approach but unverified curve match and truncated code."}
+{"QuestionId": "79716406", "score": 4.0, "pass": false, "reason": "Legacy timeFormat guidance conflicts with Grafana 8+ fieldConfig; UI steps unreliable."}
+{"QuestionId": "79718110", "score": 4.0, "pass": false, "reason": "Incomplete, unverified claims, and flawed helper code per reviewer."}
+{"QuestionId": "79721816", "score": 5.0, "pass": false, "reason": "Truncated answer, mediocre rating; core claim correct but incomplete."}
+{"QuestionId": "79723302", "score": 1.0, "pass": false, "reason": "Core premise false: ssl::context is movable, so answer is fundamentally wrong."}
+{"QuestionId": "79729059", "score": 4.0, "pass": false, "reason": "Incorrect root cause and self-contradictory fix; DECLARE placement explanation is wrong."}
+{"QuestionId": "79730631", "score": 3.0, "pass": false, "reason": "Relies on unverified internal Compose plugin classes and paths; likely incorrect."}
+{"QuestionId": "79735440", "score": 2.0, "pass": false, "reason": "Broken code, truncated, and reviewer marks it fail."}
+{"QuestionId": "79737020", "score": 2.0, "pass": false, "reason": "Fabricated APIs and false culling claim make answer unreliable despite plausible diagnosis."}
+{"QuestionId": "79747033", "score": 2.0, "pass": false, "reason": "Code fails to prevent selection; reviewer marks fail."}
+{"QuestionId": "79755282", "score": 4.0, "pass": false, "reason": "Incomplete fix; cancel path still reproduces the bug."}
+{"QuestionId": "79761661", "score": 4.0, "pass": false, "reason": "Unverified root cause; fix likely insufficient per reviewer."}
+{"QuestionId": "79766005", "score": 1.0, "pass": false, "reason": "Invalid formula, incorrect root cause, truncated and self-correcting mid-answer."}
+{"QuestionId": "79779172", "score": 6.0, "pass": true, "reason": "Correct root cause and workable middleware fix; somewhat verbose, truncated, minor robustness caveats."}
+{"QuestionId": "79779341", "score": 4.0, "pass": false, "reason": "Good conceptual table but broken example code undermines answer."}
+{"QuestionId": "79779609", "score": 2.0, "pass": false, "reason": "Speculative, unverified fixes; recommended option abandons the requested glass effect."}
+{"QuestionId": "79779767", "score": 2.0, "pass": false, "reason": "Hallucinated APIs, no concrete pagination fix, truncated and unverified."}
+{"QuestionId": "79780050", "score": 6.0, "pass": true, "reason": "Correct dynamic SQL fix with QUOTENAME and parameterization; minor version note only."}
+{"QuestionId": "79782122", "score": 5.0, "pass": false, "reason": "Core fix wrong: istream_view<string> reads tokens, not lines."}
+{"QuestionId": "79788930", "score": 5.0, "pass": false, "reason": "Core answer is honest but contains false date-picker claim and weak workaround."}
+{"QuestionId": "79794118", "score": 4.0, "pass": false, "reason": "Correct advice but broken code samples with undefined _state."}
+{"QuestionId": "79796061", "score": 3.0, "pass": false, "reason": "Speculative GUI steps and shortcuts presented as fact without verification."}
+{"QuestionId": "79798042", "score": 2.0, "pass": false, "reason": "Fabricated APIs cause compile errors; reviewer rated 2/10."}
+{"QuestionId": "79802449", "score": 5.0, "pass": false, "reason": "Answer misdiagnoses dropdown and relies on uninstalled extension; reviewer rated low."}
+{"QuestionId": "79807383", "score": 5.0, "pass": false, "reason": "Correct macro explanation but unverified value guess and truncated code."}
+{"QuestionId": "79814703", "score": 5.0, "pass": false, "reason": "Core diagnosis is wrong; VHDL-2008 allows generic functions, so fix is unnecessary."}
+{"QuestionId": "79822523", "score": 2.0, "pass": false, "reason": "Truncated answer lacks the actual fix; unverifiable."}
+{"QuestionId": "79826156", "score": 2.0, "pass": false, "reason": "Code is incorrect; mount point tags cannot be set on files."}
+{"QuestionId": "79829701", "score": 7.0, "pass": true, "reason": "Correct defaultdict solution, clear explanation; setdefault alternative is verbose but valid."}
+{"QuestionId": "79835269", "score": 2.0, "pass": false, "reason": "Unsupported core claim, truncated answer, unverified config."}
+{"QuestionId": "79838867", "score": 4.0, "pass": false, "reason": "Incomplete: omits managed heap tools; memory-search approach unreliable for finding instances."}
+{"QuestionId": "79841305", "score": 2.0, "pass": false, "reason": "Fabricates jXchange operations; unverifiable and likely wrong."}
+{"QuestionId": "79848772", "score": 5.0, "pass": false, "reason": "Wrapper approach plausible but ReadXml logic buggy and API clunky."}
+{"QuestionId": "79852888", "score": 2.0, "pass": false, "reason": "Answer installs VS 2022, failing the core request for MSBuild 18."}
+{"QuestionId": "79856101", "score": 1.0, "pass": false, "reason": "Fabricates XProc steps; verification marks code as fail."}
+{"QuestionId": "79856560", "score": 3.0, "pass": false, "reason": "Wrong diagnosis; conditional formatting never copies text, so fix is irrelevant."}
+{"QuestionId": "79856739", "score": 4.0, "pass": false, "reason": "Answer fails to solve the core problem and gives incorrect typing claims."}
+{"QuestionId": "79856898", "score": 4.0, "pass": false, "reason": "Plausible diagnosis but risky pkill and missing shm verification; reviewer rated 4/10."}
+{"QuestionId": "79861925", "score": 6.0, "pass": true, "reason": "Accurate conceptual explanation; truncated ending and minor super() optionality imprecision."}
+{"QuestionId": "79867832", "score": 7.0, "pass": true, "reason": "Correctly explains GetAtt limitation and gives valid literal/parameter workarounds."}
+{"QuestionId": "79876233", "score": 6.0, "pass": true, "reason": "Core answer correct; code stub and endpoint errors reduce quality."}
+{"QuestionId": "79878210", "score": 2.0, "pass": false, "reason": "Fabricated API; does not answer how to override Indy OpenSSL DLL names."}
+{"QuestionId": "79878370", "score": 5.0, "pass": false, "reason": "Main fix plausible but alternative section truncated and reviewer flagged concerns."}
+{"QuestionId": "79893215", "score": 4.0, "pass": false, "reason": "Incorrect claim about ttk command; reviewer rated fail."}
+{"QuestionId": "79895113", "score": 3.0, "pass": false, "reason": "Correct premultiplied-alpha diagnosis but broken, impossible, truncated fix."}
+{"QuestionId": "79906463", "score": 2.0, "pass": false, "reason": "Invalid fix: self.after from worker thread is unsafe; root cause misdiagnosed."}
+{"QuestionId": "79911385", "score": 5.0, "pass": false, "reason": "Correct diagnosis but truncated, rambling, and reviewer rated below passing."}
+{"QuestionId": "79916676", "score": 4.0, "pass": false, "reason": "Speculative root cause and unverified fixes; reviewer rated 4/10."}
+{"QuestionId": "79943423", "score": 4.0, "pass": false, "reason": "Wrong root cause; polarity theory fails to explain printf-dependent behavior."}
+{"QuestionId": "79944686", "score": 7.0, "pass": true, "reason": "Correct root cause and fix; truncated but core answer accurate."}
+{"QuestionId": "79960813", "score": 3.0, "pass": false, "reason": "Incomplete truncated code; reviewer rated 3/10, unverifiable."}
+{"QuestionId": "79975262", "score": 3.0, "pass": false, "reason": "Core explanation is incorrect; decltype is unevaluated, not SFINAE."}
+{"QuestionId": "79985945", "score": 5.0, "pass": false, "reason": "Correct core answer but incomplete; misses Tcl-level enumeration workarounds."}
+{"QuestionId": "79998077", "score": 4.0, "pass": false, "reason": "Heuristic DOM diff unreliable; retry safety not actually guaranteed."}

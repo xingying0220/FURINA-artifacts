@@ -1,0 +1,296 @@
+﻿
+################################################################################
+Q79883672 | gold=A stu=B vote=A margin=0.9
+Title: Linq query io.DrpString.Contains(dienstregelpunt) could not be translated
+Tags: <c#><entity-framework>
+
+--- Question ---
+I keep getting error
+
+.DrpString.Contains(dienstregelpunt)' could not be translated.
+
+I have a `string[] dienstregelpunten` array and a database field containng dienstregelpunten as a csv field. See below. Please help: how to solve this? putting an `.AsAsyncEnumerable()` in between does not help.
+
+```
+ios = await _btdContext.tblOnttrekkingIncidenteel
+ .Where(
+ io => !string.IsNullOrEmpty(io.DrpString) &&
+ dienstregelpunten.Any(dienstregelpunt => 
+ io.DrpString.Contains(dienstregelpunt)
+ )
+ )
+ .ToListAsync();
+
+```
+
+--- Candidates ---
+
+[A] (score=3)
+As the error says, this query cannot be translated to SQL. Construct the query like this:
+
+```
+var query =_btdContext.tblOnttrekkingIncidenteel
+ .Where(io => !string.IsNullOrEmpty(io.DrpString));
+
+foreach (string drp in dienstregelpunten) {
+ query = query.Where(io => io.DrpString.Contains(drp));
+}
+
+ios = await query.ToListAsync();
+
+```
+
+All these `Where` conditions will be translated to conditions concatenated with `AND`.
+
+[B] (score=0)
+As I already have mentioned, this issue is solved in EF version 8 and later. So the simpliest resolution is just to upgrade.
+
+However if for any reason you cannot upgrate to that version, below are suggestions how to implement your requirements.
+
+The other answer joins all conditions with `AND`, which would be equivalent if you used
+
+```
+dienstregelpunten.All(...
+
+```
+
+For `Any`, `OR` logic should be applied.
+
+Below is sample implementation for that:
+
+```
+using var _btdContext = new TestDbContext();
+
+var dienstregelpunten = new string[] { "ab", "cd" };
+
+var query = _btdContext.tblOnttrekkingIncidenteel
+ .Where(io => !string.IsNullOrEmpty(io.DrpString));
+
+// Create predicate
+Expression<Func<TblOnttrekkingIncidenteel, bool>> predicate = io => false;
+predicate = dienstregelpunten.Aggregate(
+ predicate,
+ (current, p) => Or(
+ current,
+ io => io.DrpString.Contains(p)
+ )
+);
+
+query = query.Where(predicate);
+
+// inspect the query, to try out directly in SQL Server Management Studio
+Console.Writ
+
+--- Student A4 ---
+  B p=0.95: Correctly implements OR logic for Any semantics.
+  A p=0.05: Incorrectly uses AND logic, failing Any requirement.
+  disputed=False
+
+--- Teacher A1 ---
+{}
+
+--- Teacher A2 ---
+{}
+
+--- Teacher A3 ---
+{}
+
+################################################################################
+Q79559857 | gold=A stu=B vote=A margin=0.9
+Title: Conditionally color cells based on different column in gt
+Tags: <r><gt>
+
+--- Question ---
+I would like to conditionally color cells based on a different column using `gt` package. I tried using the `rows` argument to conditionally color but it doesn't work. Here I tried a reproducible example:
+
+```
+library(gt)
+library(dplyr)
+head(mtcars) %>%
+ gt() %>%
+ data_color(
+ columns = cyl,
+ rows = vs == 0,
+ palette = c("red", "green")
+ )
+
+```
+
+Output:
+
+[image: enter image description here]
+
+As you can see it doesn't color right and the other values. It should be red if vs is 0 and green if vs is 1. Does anyone know how we can conditionally color these values based on a different column in gt?
+
+--- Candidates ---
+
+[A] (score=5)
+Use `target_columns=`.
+
+```
+head(mtcars) %>%
+ gt() %>%
+ data_color(
+ columns = vs, target_columns = cyl,
+ palette = c("red", "green")
+ )
+
+```
+
+[image: gt table with all of cyl column colored per the values of the vs columns]
+
+Think of the use of `rows=` as a filtering component, it limits which rows are affected by the coloring, not how the colors are assigned.
+
+Incidentally, I tried in my head to assuming that `palette=` might support a named-vector in a way that `ggplot2::scale_*_manual(values=)` supports, but it's not automatic ... you need to use `fn=` if you want to control which value/level goes to which color.
+
+```
+... %>%
+ data_color(
+ columns = vs, target_columns = cyl,
+ fn = function(x) coalesce(c("0"="green", "1"="red")[as.character(x)], "gray")
+ )
+
+```
+
+I don't know if there's a `scales::` equivalent that handles `NA` values correctly.
+
+[B] (score=3)
+There may be a more efficient way, but how about applying the styles directly like this:
+
+```
+head(mtcars) %>%
+ gt() %>%
+ data_color(columns = cyl, rows = vs == 0, palette = c("red")) %>% 
+ data_color(columns = cyl, rows = vs != 0, palette = c("green"))
+
+```
+
+OR
+
+```
+head(mtcars) %>%
+ gt() %>%
+ tab_style(
+ style = cell_fill(color = "red"),
+ locations = cells_body(columns = cyl, rows = vs==0)
+ ) %>% 
+ tab_style(
+ style = cell_fill(color = "green"),
+ locations = cells_body(columns = cyl, rows = vs!=0)
+ )
+
+```
+
+[image: enter image description here]
+
+--- Student A4 ---
+  B p=0.95: Valid API usage; A invents non-existent arguments.
+  A p=0.05: Invented `target_columns` and `fn` arguments.
+  disputed=False
+
+--- Teacher A1 ---
+{}
+
+--- Teacher A2 ---
+{}
+
+--- Teacher A3 ---
+{}
+
+################################################################################
+Q79794791 | gold=A stu=B vote=A margin=0.9
+Title: Why std::atomic::store can be moved ahead of its argument&#39;s initialization in runtime?
+Tags: <c++><multithreading><instruction-reordering>
+
+--- Question ---
+I'm reading this: https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p3292r0.html
+
+Here's code sample the question is about:
+
+```
+int dummy;
+std::atomic<int *> ptr_to_int_1{&dummy};
+std::atomic<int *> ptr_to_int_2{&dummy};
+
+void t1() {
+ int* q = ptr_to_int_1.load(relaxed);
+ int* p = f(q);
+ // Can get moved before the load of ptr_to_int_1
+ ptr_to_int_2.store(p, relaxed);
+}
+
+```
+
+The paper says that the `ptr_to_int_2.store` can be moved to the top of the `t1`. Why's it allowed ? As for me, the call can't go before the `int* p = ...` line, as `p`'s calculation is a prerequisite for the `store` call.
+
+--- Candidates ---
+
+[A] (score=6)
+Provided `f` is:
+
+```
+int* f(int* q) {
+ int* p = new int;
+ *p = 123; // A
+ *q = 456; // B
+ some_extern_func(*p);
+ return p;
+}
+
+```
+
+Inline it inside `t1`
+
+```
+void t1() {
+ int* q = ptr_to_int_1.load(relaxed);
+
+ int* p = new int;
+ *p = 123; // A
+ *q = 456; // B
+ some_extern_func(*p);
+
+ ptr_to_int_2.store(p, relaxed);
+}
+
+```
+
+Then, you might reorder stuff:
+
+```
+void t1() {
+ int* p = new int;
+ *p = 123; // A
+ ptr_to_int_2.store(p, relaxed);
+
+ int* q = ptr_to_int_1.load(relaxed);
+ *q = 456; // B
+ some_extern_func(*p);
+}
+
+```
+
+[B] (score=0)
+As mentioned, the simplest possibility is that the return value of `f` doesn't actually depend on its argument. In that case, the reordering can certainly occur, either by the compiler (e.g. if it can inline `f` - which thanks to LTO, could happen even if `f` is defined in a different translation unit) or by the CPU via out-of-order execution.
+
+Even if the return value of `f` does depend on its input in an essential way, ISO C++ still allows the reordering. (Basically, because you can't prove from the rules of its memory model that it can't happen. Your remark that "`p`'s calculation is a prerequisite for the store call" is not among those rules!)
+
+For this to actually happen, you would need a very unusual implementation that would guess a value, perform the store in a speculative fashion, and be able to roll back all the consequences of that store (including those in other threads!) if the guess turned out to have been wrong. For instance:
+
+```
+begin_transaction(); // program-wide!
+pt
+
+--- Student A4 ---
+  B p=0.95: Correctly explains memory model rules and hypothetical reordering.
+  A p=0.05: Invalid example; side effects prevent proposed reordering.
+  disputed=False
+
+--- Teacher A1 ---
+{}
+
+--- Teacher A2 ---
+{}
+
+--- Teacher A3 ---
+{}

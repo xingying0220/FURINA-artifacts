@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1230" viewBox="0 0 1040 1230" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrR" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="1230" fill="#f8fafc"/>
+
+  <!-- 标题 -->
+  <text x="520" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">场景②：零答案帖（A5 Writer 生成 → A4 单轮质量门槛）</text>
+  <text x="520" y="60" text-anchor="middle" font-size="13" fill="#64748b">无候选可仲裁 → 从"排序"切换为"生成+门槛"　·　v1.3：无 REVISE，失败即长尾</text>
+
+  <!-- 题目卡片 -->
+  <rect x="70" y="78" width="900" height="100" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="78" width="8" height="100" rx="4" fill="#0ea5e9"/>
+  <text x="92" y="102" font-size="14" font-weight="bold" fill="#0f172a">Q82xxxxxx　"Rust async 闭包链中 trait object 生命周期报错 E0597"</text>
+  <text x="92" y="126" font-size="12.5" fill="#b91c1c">回答数 = 0　　被采纳答案 = 无　　挂起时长 = 47 天</text>
+  <text x="92" y="146" font-size="12.5" fill="#334155">来源：T0 零答案冻结池（5,000 qid，本帖 #4,213）　·　进入池时已冻结元数据快照</text>
+  <text x="92" y="164" font-size="12" fill="#64748b">筛选：T0 时刻无回答、非重复、非关闭；防止后续人工答案污染测试集</text>
+
+  <line x1="520" y1="178" x2="520" y2="198" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A1 -->
+  <rect x="70" y="202" width="900" height="108" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="202" width="8" height="108" rx="4" fill="#3b82f6"/>
+  <text x="92" y="226" font-size="14" font-weight="bold" fill="#1d4ed8">A1 Investigator · 问题画像</text>
+  <text x="92" y="248" font-size="12.5" fill="#334155" font-family="Consolas, monospace">intent_type = debugging　　confidence = medium</text>
+  <text x="92" y="268" font-size="12.5" fill="#334155" font-family="Consolas, monospace">version_constraints = rustc ≥ 1.75, tokio 1.x, async-trait</text>
+  <text x="92" y="288" font-size="12.5" fill="#334155" font-family="Consolas, monospace">success_criteria = "修复 E0597 并解释 'static 约束来源；给出可编译的最小修改"</text>
+
+  <line x1="520" y1="310" x2="520" y2="330" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A5 -->
+  <rect x="70" y="334" width="900" height="138" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="334" width="8" height="138" rx="4" fill="#06b6d4"/>
+  <text x="92" y="358" font-size="14" font-weight="bold" fill="#0e7490">A5 Writer · 直接撰写答案草稿（无候选，跳过 A2/A3 候选核验）</text>
+  <text x="92" y="380" font-size="12.5" fill="#334155" font-family="Consolas, monospace">根因定位: Box&lt;dyn Future&gt; 默认 'static 约束，闭包捕获了 &amp;self 的短生命周期引用</text>
+  <text x="92" y="400" font-size="12.5" fill="#334155" font-family="Consolas, monospace">修复方案: Arc&lt;T&gt; 共享所有权 + move 闭包；附完整可编译代码（cargo check 通过）</text>
+  <text x="92" y="420" font-size="12.5" fill="#334155" font-family="Consolas, monospace">结构: 根因 → 最小修复 diff → 完整代码 → 替代方案（spawn_blocking / 通道解耦）</text>
+  <text x="92" y="446" font-size="12" fill="#64748b">训练数据：14,739 条教师轨迹（A5_train 14,156 / val 583），LoRA 微调 M1</text>
+
+  <line x1="520" y1="472" x2="520" y2="492" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A2+A3 审生成稿 -->
+  <rect x="70" y="496" width="900" height="118" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="496" width="8" height="118" rx="4" fill="#10b981"/>
+  <text x="92" y="520" font-size="14" font-weight="bold" fill="#047857">A2 + A3 · 对生成稿复核（角色复用，对象从"候选"变为"草稿"）</text>
+  <text x="92" y="542" font-size="12.5" fill="#334155" font-family="Consolas, monospace">A2: code_verifiable = pass　 issues = []　 version_consistency = ok</text>
+  <text x="92" y="562" font-size="12.5" fill="#334155" font-family="Consolas, monospace">A3: A3 B4 C4 D3 E3 F4　 top_concern = "未讨论多线程 executor 下 Send 约束的连带影响"</text>
+  <text x="92" y="590" font-size="12" fill="#64748b">零答案场景的 A2/A3 是"质量审查"而非"候选对比"——为 A4 门槛提供打分依据</text>
+
+  <line x1="520" y1="614" x2="520" y2="634" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A4 门槛 -->
+  <rect x="70" y="638" width="620" height="128" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="638" width="8" height="128" rx="4" fill="#8b5cf6"/>
+  <text x="92" y="662" font-size="14" font-weight="bold" fill="#6d28d9">A4 Arbiter · 单轮质量门槛（无排序，无 p_best）</text>
+  <text x="92" y="684" font-size="12.5" fill="#334155" font-family="Consolas, monospace">score = 7 / 10　　uncertainty = low</text>
+  <text x="92" y="704" font-size="12.5" fill="#334155" font-family="Consolas, monospace">判定: 7 ≥ 6 → 通过（Lei2025 标准：≥6 = credible）</text>
+  <text x="92" y="726" font-size="12" fill="#64748b">v1.3 设计：单轮定生死，不做 REVISE——避免教师自偏循环，控制 API 成本</text>
+  <text x="92" y="750" font-size="12" fill="#64748b">与场景①的区别：有候选时 A4 输出分布；零答案时 A4 输出绝对质量分</text>
+
+  <!-- 长尾分支 -->
+  <line x1="690" y1="702" x2="760" y2="702" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
+  <rect x="764" y="648" width="206" height="112" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="778" y="672" font-size="13" font-weight="bold" fill="#b91c1c">score &lt; 6 → 长尾队列</text>
+  <text x="778" y="694" font-size="12" fill="#7f1d1d">不对外输出答案</text>
+  <text x="778" y="712" font-size="12" fill="#7f1d1d">标记"低置信生成"</text>
+  <text x="778" y="730" font-size="12" fill="#7f1d1d">等待人工/未来强模型复核</text>
+  <text x="778" y="750" font-size="11" fill="#b91c1c">（不修订重试）</text>
+
+  <line x1="380" y1="766" x2="380" y2="800" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 输出+密封 -->
+  <rect x="70" y="806" width="900" height="158" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="70" y="806" width="8" height="158" rx="4" fill="#16a34a"/>
+  <text x="92" y="830" font-size="14" font-weight="bold" fill="#15803d">输出 + T0 密封（纵向追踪设计）</text>
+  <text x="92" y="852" font-size="12.5" fill="#334155">① 答案入库：生成稿 + A4 分数 + 全部中间报告，供用户/评审查看</text>
+  <text x="92" y="872" font-size="12.5" fill="#334155">② T0 密封：5,000 个零答案 qid 冻结 + 答案 SHA-256 哈希存证，防事后篡改</text>
+  <text x="92" y="892" font-size="12.5" fill="#334155">③ T1（6–12 个月后）：检查人类答案是否到达 → 与密封答案对比，得到无金标泄漏的客观参照</text>
+  <text x="92" y="912" font-size="12.5" fill="#334155">④ 可信度旁证：GPT-4o judge 1–10 分（helpfulness/correctness/detail），2 标注员 × 54 样本，Cohen's κ</text>
+  <text x="92" y="940" font-size="12" fill="#64748b">为什么需要密封：零答案题没有采纳答案做金标，唯一的客观真值是"未来人类会怎么回答"——必须提前冻结以防数据污染</text>
+
+  <!-- 图例 -->
+  <text x="70" y="1006" font-size="12" fill="#64748b">图例：</text>
+  <rect x="115" y="994" width="14" height="14" fill="#3b82f6" rx="3"/><text x="135" y="1006" font-size="12" fill="#334155">A1 画像</text>
+  <rect x="200" y="994" width="14" height="14" fill="#06b6d4" rx="3"/><text x="220" y="1006" font-size="12" fill="#334155">A5 生成</text>
+  <rect x="285" y="994" width="14" height="14" fill="#10b981" rx="3"/><text x="305" y="1006" font-size="12" fill="#334155">A2/A3 复核</text>
+  <rect x="390" y="994" width="14" height="14" fill="#8b5cf6" rx="3"/><text x="410" y="1006" font-size="12" fill="#334155">A4 门槛</text>
+  <rect x="475" y="994" width="14" height="14" fill="#fca5a5" rx="3"/><text x="495" y="1006" font-size="12" fill="#334155">长尾（失败分支）</text>
+  <rect x="620" y="994" width="14" height="14" fill="#16a34a" rx="3"/><text x="640" y="1006" font-size="12" fill="#334155">输出+密封</text>
+
+  <!-- 两场景对比条 -->
+  <rect x="70" y="1036" width="900" height="96" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="92" y="1060" font-size="13" font-weight="bold" fill="#1e40af">与场景①（多答案无采纳）的关键差异</text>
+  <text x="92" y="1082" font-size="12" fill="#334155">场景①：有候选 → A4 做相对排序（p_best 分布）→ margin&lt;0.15 触发复核　｜　无真值 → 不进准确率统计</text>
+  <text x="92" y="1102" font-size="12" fill="#334155">场景②：无候选 → A5 生成 → A4 做绝对打分（1–10）→ &lt;6 进长尾　｜　真值 = T1 未来人类答案（密封对照）</text>
+  <text x="92" y="1122" font-size="12" fill="#334155">共性：A1 画像先行设定评价标准；A2/A3 提供结构化证据；所有判定仅看技术内容，忽略投票/顺序/长度/文风</text>
+
+  <text x="70" y="1170" font-size="12" fill="#94a3b8">示例数据为虚构演示值；流程与判定规则（score≥6、单轮无修订、T0 密封 5,000 qid）来自实际系统配置</text>
+</svg>

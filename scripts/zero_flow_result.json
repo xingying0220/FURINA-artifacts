@@ -1,0 +1,102 @@
+{
+ "QuestionId": 79450295,
+ "meta": {
+  "title": "yfinance 429 Client Error: Too Many Requests for url",
+  "tags": "<python><yfinance>",
+  "score": 8,
+  "views": 10426,
+  "date": "2025-02-19",
+  "answer_count": 0,
+  "body_text": "I have been using yfinance for a project, and have come across this error:\n429 Client Error: Too Many Requests for url: https://query2.finance.yahoo.com/v10/finance/quoteSummary/AAPL?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=AAPL&crumb=Edge%3A+Too+Many+Requests\n\nI do not believe I have made an unnecessary amount of requests but that appears to be untrue. I run some code on my AWS Lambda functions that fetch data from yfinance, but I have also replicated the following code on my local machine and still get the same response.\n\nThis is the code I used on my local IDE and it still provides the same error.\n\n```\nimport yfinance as yf\naapl = yf.Ticker('aapl')\nprint(aapl.info)\n\n```\n\nDoes anyone know how to fix this or what I should do?"
+ },
+ "a1_traj": {
+  "profile": {
+   "intent_type": "bug_fix",
+   "version_constraints": [],
+   "success_criteria": "Retrieve yfinance Ticker.info without HTTP 429",
+   "xy_problem_suspected": false,
+   "evidence": "429 Client Error: Too Many Requests",
+   "confidence": "high"
+  },
+  "examinations": {},
+  "critiques": {},
+  "ranking": [],
+  "disputed": false,
+  "dispute_reason": "No candidates provided"
+ },
+ "draft": "**What is happening**\n\nYahoo Finance is rate-limiting your IP (HTTP 429) on the `quoteSummary` endpoint that `Ticker.info` calls. This is not a bug in your code — the same request from a fresh IP or after a cooldown will succeed. The fix is to stop hammering `quoteSummary` and to route requests through a session that Yahoo treats as a normal browser, plus retry with backoff when a 429 does occur.\n\n**Fix**\n\n```python\nimport time\nimport random\nimport requests\nimport yfinance as yf\n\n# A browser-like User-Agent reduces the chance Yahoo flags the client as a bot.\n# unverified: exact header set Yahoo checks is not documented; this is the commonly\n# used minimal set and is not confirmed by a retrieved case.\n_HEADERS = {\n    \"User-Agent\": (\n        \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) \"\n        \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n        \"Chrome/122.0.0.0 Safari/537.36\"\n    ),\n    \"Accept\": \"application/json,text/plain,*/*\",\n    \"Accept-Language\": \"en-US,en;q=0.9\",\n}\n\n\ndef make_session():\n    s = requests.Session()\n    s.headers.update(_HEADERS)\n    return s\n\n\ndef get_info_with_retry(ticker, max_attempts=5, base_delay=2.0):\n    \"\"\"Fetch Ticker.info, retrying on HTTP 429 with exponential backoff + jitter.\"\"\"\n    session = make_session()\n    last_exc = None\n    for attempt in range(max_attempts):\n        try:\n            # yfinance accepts a `session` kwarg on Ticker; passing our own session\n            # lets us control headers and connection reuse.\n            # unverified: the `session=` kwarg name on Ticker is version-sensitive;\n            # confirm against your installed yfinance version before relying on it.\n            t = yf.Ticker(ticker, session=session)\n            return t.info\n        except Exception as exc:  # yfinance raises requests' HTTPError on 429\n            last_exc = exc\n            msg = str(exc)\n            if \"429\" not in msg and \"Too Many Requests\" not in msg:\n                raise\n            # Exponential backoff with jitter to avoid synchronized retries.\n            delay = base_delay * (2 ** attempt) + random.uniform(0, 1)\n            time.sleep(delay)\n    raise last_exc\n\n\nif __name__ == \"__main__\":\n    info = get_info_with_retry(\"AAPL\")\n    print(info)\n```\n\nIf your installed yfinance does not accept `session=` on `Ticker`, fall back to the module-level download path, which also accepts a session in recent versions:\n\n```python\n# unverified: `session=` on yf.download is version-sensitive; check your version.\ndata = yf.download(\"AAPL\", session=make_session(), progress=False)\n```\n\n**Why it works**\n\n`Ticker.info` hits Yahoo's `quoteSummary` endpoint, which enforces per-IP rate limits; a 429 means the limit was already exceeded, so the only correct response is to wait and retry rather than to re-issue the call immediately. Reusing a single `requests.Session` with browser-like headers keeps the connection warm and makes the client look less like a scraper, and exponential backoff with jitter spreads retries so you do not re-trigger the limit. On AWS Lambda, note that all invocations from the same NAT/egress IP share the limit, so the retry logic must live in the function itself, not just in your local test.",
+ "review_traj": {
+  "profile": {
+   "intent_type": "bug_fix",
+   "version_constraints": [],
+   "success_criteria": "Ticker.info returns data without HTTP 429",
+   "xy_problem_suspected": false,
+   "evidence": "429 Client Error: Too Many Requests",
+   "confidence": "high"
+  },
+  "examinations": {
+   "A": {
+    "code_verifiable": "unverifiable",
+    "issues": [
+     "session= kwarg version-sensitive, self-admitted",
+     "retry catches broad Exception"
+    ],
+    "version_consistency": "no version pinned; kwarg may not exist"
+   }
+  },
+  "critiques": {
+   "A": {
+    "scores": {
+     "A": 3,
+     "B": 3,
+     "C": 4,
+     "D": 4,
+     "E": 3,
+     "F": 3
+    },
+    "evidence": {
+     "C": "explains rate-limit cause and backoff rationale",
+     "D": "covers retry, jitter, non-429 re-raise"
+    },
+    "top_concern": "session kwarg unverified; may fail on installed version"
+   }
+  },
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 1.0,
+    "reason": "only candidate; addresses cause and retry"
+   }
+  ],
+  "disputed": false,
+  "dispute_reason": ""
+ },
+ "gate": {
+  "score": 4,
+  "pass": false,
+  "blockers": [
+   "session kwarg unverified, may fail on installed version",
+   "retry catches broad Exception"
+  ],
+  "reason": "Core fix relies on unverified version-sensitive kwarg; unverifiable and likely broken."
+ },
+ "tokens": {
+  "a1": {
+   "prompt": 747,
+   "completion": 97
+  },
+  "a5": {
+   "prompt": 751,
+   "completion": 803
+  },
+  "review": {
+   "prompt": 1322,
+   "completion": 275
+  },
+  "gate": {
+   "prompt": 1040,
+   "completion": 58
+  }
+ },
+ "model": "deepseek-flash"
+}

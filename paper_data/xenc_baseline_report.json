@@ -1,0 +1,16 @@
+{
+ "model": "bert-base-uncased",
+ "epochs": 2,
+ "train_pairs": 33390,
+ "train_questions": 14868,
+ "splits": {
+  "val": {
+   "n": 1858,
+   "acc": 0.5813
+  },
+  "test": {
+   "n": 1860,
+   "acc": 0.6129
+  }
+ }
+}

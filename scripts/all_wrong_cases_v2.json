@@ -1,0 +1,6163 @@
+[
+  {
+    "qid": 79818124,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 0,
+      "C": 2,
+      "D": 0
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Optimized performance, correct logic, best fit for large data.",
+    "gold_reason": "Correct but O(n*m) brute force is slow for 50k rows.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79629831,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.75,
+    "stu_reason": "Complete executable query; minor nvl typo fixable.",
+    "gold_reason": "Truncated code; incomplete solution; high conceptual complexity.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79141787,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2,
+      "C": 0
+    },
+    "margin": 0.2,
+    "stu_p": 0.5,
+    "stu_reason": "Robust cKDTree and clipped searchsorted handle edge cases.",
+    "gold_reason": "Efficient searchsorted but crashes on out-of-bounds indices.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79512079,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 4
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly identifies hiding; provides valid workaround code.",
+    "gold_reason": "Incorrectly claims modification; mischaracterizes enum inheritance.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79602454,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 4
+    },
+    "margin": 1.0,
+    "stu_p": 0.75,
+    "stu_reason": "Provides concrete, verifiable code fix for module partition linkage.",
+    "gold_reason": "Diagnoses root cause but offers no actionable code solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79059427,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 5,
+      "C": 3
+    },
+    "margin": 0.182,
+    "stu_p": 0.45,
+    "stu_reason": "Benchmarks show empty+assign fastest; lacks frombuffer alternative.",
+    "gold_reason": "Factual error on memset; frombuffer may not be zero-copy.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79610743,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Includes HybridBodies loop, matching question's nested structure.",
+    "gold_reason": "Omits HybridBodies loop, missing nested data extraction.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79790159,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 0,
+      "C": 4,
+      "D": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Best code quality, handles trimming, robust logic.",
+    "gold_reason": "Good logic but misses trimming whitespace.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79875470,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2,
+      "C": 1,
+      "D": 0
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Compiles, passes object, best design despite explicit argument.",
+    "gold_reason": "Fails to compile, does not pass value.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79292545,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Matches tidyverse tag; non-equi join is idiomatic.",
+    "gold_reason": "Base R ignores tag; complex logic for simple task.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79726908,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 4,
+      "C": 0
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Clean, safe, correct dynamic rendering without reflection.",
+    "gold_reason": "Syntax errors and unsafe MarkupString usage.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79669730,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 6
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Accurate step-by-step trace; correct standard citation; no errors.",
+    "gold_reason": "Correct core logic; wrong standard section; inaccurate undefined claim.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79739381,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 3
+    },
+    "margin": 1.0,
+    "stu_p": 0.6,
+    "stu_reason": "Preserves non-numeric values, though fails rounding long decimals.",
+    "gold_reason": "Crashes on empty strings, violating core success criteria.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79150677,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.75,
+    "stu_reason": "Fixes invalid token and Docker task quoting bug.",
+    "gold_reason": "Fixes ARG scope but ignores invalid token issue.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79667853,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 10,
+      "B": 0,
+      "C": 3
+    },
+    "margin": 0.538,
+    "stu_p": 0.55,
+    "stu_reason": "Directly answers static analysis request with concrete tool evidence.",
+    "gold_reason": "Cites MISRA rules but lacks specific tool implementation details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78982504,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 1,
+      "B": 1,
+      "C": 2
+    },
+    "margin": 0.25,
+    "stu_p": 0.55,
+    "stu_reason": "Best matches 'clean environment' intent via env -i.",
+    "gold_reason": "Comprehensive but includes flawed x= suggestion.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79922267,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Vectorized solution is more idiomatic and efficient for conditional transformation.",
+    "gold_reason": "Directly addresses the 'why' question and provides a simple fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79463577,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1
+    },
+    "margin": 0.6,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies undefined behavior; A cites wrong standard version.",
+    "gold_reason": "Detailed but cites C23 for GCC 7.1; speculative.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79922074,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 7,
+      "B": 6,
+      "C": 6
+    },
+    "margin": 0.053,
+    "stu_p": 0.7,
+    "stu_reason": "Robust system2 solution, platform-independent, handles variable paths safely.",
+    "gold_reason": "Works but fragile quoting for paths with spaces.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79883672,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly implements OR logic for Any semantics.",
+    "gold_reason": "Incorrectly uses AND logic, failing Any requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79625451,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.65,
+    "stu_reason": "Clearer explanation of modulo requirement and man page nuance.",
+    "gold_reason": "Correct but lacks context on why summary is misleading.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79561442,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Directly addresses JS interference with specific workaround code.",
+    "gold_reason": "Proof of concept with external links and known bug.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79632635,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Specific version fix addresses dependency mismatch causing runtime error.",
+    "gold_reason": "Import path change lacks mechanism for adapter error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79783246,
+    "gold": "C",
+    "stu": "B",
+    "vote": "C",
+    "vote_scores": {
+      "A": -2,
+      "B": 0,
+      "C": 1,
+      "D": -1
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies set structure; clean, non-destructive extraction.",
+    "gold_reason": "Works but inefficient string concatenation; assumes specific structure.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79225314,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Fixes specific keyboard overlap bug in Flutter 3.29.0.",
+    "gold_reason": "Uses deprecated API causing the reported layout bug.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79153553,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.75,
+    "stu_reason": "Executable code correctly solves the problem despite boilerplate.",
+    "gold_reason": "Contains critical typo and lacks executable code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79497884,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Correct C++ capture advice; A has invalid code.",
+    "gold_reason": "Unreal-specific but code is syntactically invalid.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79176091,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 6,
+      "B": 2
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Directly addresses line-height root cause; minimal, verifiable fix.",
+    "gold_reason": "Invents fonts; misdiagnoses; ignores line-height fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79488914,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Directly solves dtype mismatch; A uses unsupported syntax.",
+    "gold_reason": "Truncated code; uses invalid np.ndarray subscript syntax.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79016406,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies Array.every early termination bug and provides working fix.",
+    "gold_reason": "Speculates on internal batching mechanics without addressing the clear logic bug.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79340066,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 33,
+      "B": 16,
+      "C": 5
+    },
+    "margin": 0.315,
+    "stu_p": 0.55,
+    "stu_reason": "Accurate core solution; no invented APIs; best factual integrity.",
+    "gold_reason": "Invented 1.10.0 deprecation and non-existent artifact.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78982739,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.55,
+    "stu_reason": "Better process guidance despite shared flaws.",
+    "gold_reason": "Concise but ignores specific pin conflict.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79207099,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 7,
+      "B": 4
+    },
+    "margin": 0.273,
+    "stu_p": 0.75,
+    "stu_reason": "Directly answers standard guarantee; A conflates overload with built-in.",
+    "gold_reason": "Only addresses overload case; misses core standard question.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79082005,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Addresses performance question; A ignores it.",
+    "gold_reason": "Concise solution; ignores performance question.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79628020,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Provides concrete, verifiable workarounds for the specific syntax issue.",
+    "gold_reason": "Identifies root cause but lacks executable code or mechanism details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79900105,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Conceptually correct approach, but invalid syntax prevents execution.",
+    "gold_reason": "Invents non-existent Oracle syntax and incorrect optimization claims.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79328393,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.7,
+    "stu_reason": "Valid API, robust filter check, complete workflow.",
+    "gold_reason": "Invalid ListObject.AutoFilter property, syntax error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79317991,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": -1
+    },
+    "margin": 2.0,
+    "stu_p": 0.65,
+    "stu_reason": "Executable logic; A has syntax errors and typos.",
+    "gold_reason": "Invalid syntax and typos make code non-executable.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79108653,
+    "gold": "D",
+    "stu": "B",
+    "vote": "D",
+    "vote_scores": {
+      "A": 2,
+      "B": 2,
+      "C": 1,
+      "D": 8
+    },
+    "margin": 0.462,
+    "stu_p": 0.55,
+    "stu_reason": "Best technical accuracy and robust solution.",
+    "gold_reason": "High votes but factually incorrect claims.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79843896,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 5
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Compiles; B fails per A2 report.",
+    "gold_reason": "Code does not compile; ambiguous return type.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79118603,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Complete explanation, no caveats, higher critique score.",
+    "gold_reason": "Concise, but lacks input array context.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79747317,
+    "gold": "D",
+    "stu": "B",
+    "vote": "D",
+    "vote_scores": {
+      "A": 0,
+      "B": 7,
+      "C": 1,
+      "D": 9
+    },
+    "margin": 0.118,
+    "stu_p": 0.45,
+    "stu_reason": "Correct pandas solution, scalable, handles tiebreaks, high votes.",
+    "gold_reason": "Correct pandas solution, concise, high votes, slightly less explicit.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79619048,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Robust array-based logic, handles contiguous data, best VBA practice.",
+    "gold_reason": "Fixes column detection, but UsedRange risks including non-table data.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79425243,
+    "gold": "D",
+    "stu": "A",
+    "vote": "D",
+    "vote_scores": {
+      "A": 5,
+      "B": 8,
+      "C": 6,
+      "D": 13
+    },
+    "margin": 0.156,
+    "stu_p": 0.45,
+    "stu_reason": "Deep, accurate, verified system-call evidence; top A3 score.",
+    "gold_reason": "Correct core mechanism; high votes; slightly less detailed than A.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79854149,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": -1,
+      "B": 2
+    },
+    "margin": 3.0,
+    "stu_p": 0.55,
+    "stu_reason": "FULLTEXT suggestion valid; regex logic flawed but less harmful.",
+    "gold_reason": "Lookaheads unsupported in MySQL; code fails completely.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79559857,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 3
+    },
+    "margin": 0.25,
+    "stu_p": 0.95,
+    "stu_reason": "Valid API usage; A invents non-existent arguments.",
+    "gold_reason": "Invented `target_columns` and `fn` arguments.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79331179,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Addresses inline text; A misses core bug.",
+    "gold_reason": "Demonstrates verbatim block; fails to fix inline issue.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79142661,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly diagnoses st_snap vertex limitation and CRS issues.",
+    "gold_reason": "Uses non-existent functions st_sample and st_multilinestring.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79128802,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Complete runnable fix; KEYUP concern minor.",
+    "gold_reason": "Correct concept but incomplete snippet; less actionable.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79482376,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Robust vectorized solution; A fails if first row non-zero.",
+    "gold_reason": "Fragile diff logic; fails on edge cases noted in A2.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79145650,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Corrects deprecated property name; better technical accuracy.",
+    "gold_reason": "Simpler fix; relies on external link.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79478051,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Correct streaming logic; A has broken boolean logic.",
+    "gold_reason": "Fundamentally broken XPath logic; fails to count correctly.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79540136,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Single pass regex is more efficient; A has anchor issues.",
+    "gold_reason": "Works but less efficient; regex lacks line anchor.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79337289,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 5,
+      "B": 7
+    },
+    "margin": 0.167,
+    "stu_p": 0.65,
+    "stu_reason": "Explains bug and provides the necessary code fix.",
+    "gold_reason": "Explains bug but omits the actual solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79883944,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": -1
+    },
+    "margin": 1.667,
+    "stu_p": 0.65,
+    "stu_reason": "Accurate explanation, no version issues, cleaner code.",
+    "gold_reason": "Invalid callback ref cleanup syntax for React 18.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79144527,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Uses gglikert/patchwork as requested; logic sound despite truncation.",
+    "gold_reason": "Invents non-standard functions; fails verifiability; ignores gglikert request.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79039055,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Matches Python/Shapely constraints; best available despite truncation.",
+    "gold_reason": "Python logic but relies on undefined external functions.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79146403,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Vectorized, modern Generator API, cleaner code.",
+    "gold_reason": "Works but uses deprecated np.random.normal.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79326979,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2,
+      "C": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Guarantees immediate stop; deterministic; highest critique score.",
+    "gold_reason": "Concise regex; engine behavior not guaranteed to stop early.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79279067,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": -1
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Best architectural fix; eliminates recursion entirely.",
+    "gold_reason": "Standard flag fix; works but incomplete MVVM.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79440166,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2,
+      "C": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.5,
+    "stu_reason": "Complete, verified fix with significant speedup; highest A3 score.",
+    "gold_reason": "Accurate diagnosis and trace proof, but fix code is truncated.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79058652,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies launch as ScenePlugin method, not SceneManager.",
+    "gold_reason": "Suggests non-standard workaround via getScenes; misses core architectural error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79774098,
+    "gold": "C",
+    "stu": "B",
+    "vote": "C",
+    "vote_scores": {
+      "A": 2,
+      "B": 3,
+      "C": 7
+    },
+    "margin": 0.333,
+    "stu_p": 0.5,
+    "stu_reason": "Best explanation of CMake scope semantics and alternatives.",
+    "gold_reason": "Correct fix but suggests less robust workaround.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79486201,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 3
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly explains post-increment return value and immutable state.",
+    "gold_reason": "Suggests invalid mutation of immutable state, contradicting best practices.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79608395,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 1
+    },
+    "margin": 0.667,
+    "stu_p": 0.75,
+    "stu_reason": "Directly addresses root cause with simple, correct flag.",
+    "gold_reason": "Valid workaround but overly complex and fragile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79855039,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Pragmatic workaround despite ignoring explicit constraint.",
+    "gold_reason": "Identifies root cause but offers no solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79739343,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 7,
+      "B": 2
+    },
+    "margin": 0.556,
+    "stu_p": 0.85,
+    "stu_reason": "Empirical proof confirms deep copy; A relies on inference.",
+    "gold_reason": "Logical inference only; lacks empirical verification of behavior.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79352816,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Explains resourceUri necessity, though lacks Dynamics-specific value.",
+    "gold_reason": "Direct answer but omits resourceUri and quotes.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79693013,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.7,
+    "stu_reason": "Confirms root cause was user typo, not code.",
+    "gold_reason": "Generic setup guide ignores specific credential error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79645411,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Accurate, cites official PostgreSQL documentation for numeric rounding behavior.",
+    "gold_reason": "Partially correct but falsely claims default rounding is unconfigurable.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79352109,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 4
+    },
+    "margin": 0.6,
+    "stu_p": 0.85,
+    "stu_reason": "Correct diagnosis, valid workaround, references official issue.",
+    "gold_reason": "Invalid jOOQ syntax, incorrect SQL column reference.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79745867,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly identifies HCL limitation; A has invalid split usage.",
+    "gold_reason": "Practical workaround but relies on non-standard provider and errors.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79253913,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Valid M code, direct solution despite hardcoded assumptions.",
+    "gold_reason": "Invalid M syntax ('else +1') breaks execution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79841542,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly addresses hook state updates and observer optimization.",
+    "gold_reason": "Misdiagnoses hook re-renders as component re-renders.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79339789,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 7,
+      "B": 8,
+      "C": 9
+    },
+    "margin": 0.042,
+    "stu_p": 0.85,
+    "stu_reason": "Correct, scalable, verified code; matches expected output exactly.",
+    "gold_reason": "Code fails: num_range expects start/end, not vector.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79403263,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 4
+    },
+    "margin": 0.6,
+    "stu_p": 0.85,
+    "stu_reason": "Accurate BigInt solution; B's division is mathematically incorrect.",
+    "gold_reason": "Incorrect result; division truncation fails for this input.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79098493,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly flattens nested object; B uses invalid API.",
+    "gold_reason": "Incorrect CsvHelper API; code fails verification.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79380546,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 4,
+      "C": 2
+    },
+    "margin": 0.286,
+    "stu_p": 0.85,
+    "stu_reason": "Correct, general, pure numpy, handles non-owned data.",
+    "gold_reason": "Resize flattens data; indices assignment fails multi-dim.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79503843,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 6
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Diagnoses rowwise cause; dtplyr suggestion invalid but core fix valid.",
+    "gold_reason": "Faster math but ignores root cause and has DST edge cases.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79946606,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.85,
+    "stu_reason": "Directly answers memory question; B ignores core query.",
+    "gold_reason": "Irrelevant use-case example; fails to explain mechanism.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79027414,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Concise, correct, no version constraints, directly solves problem.",
+    "gold_reason": "Multiple solutions but lambda syntax requires R 4.1+.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79793269,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Plausible version mismatch fix; A is irrelevant.",
+    "gold_reason": "Irrelevant TypeScript package; does not fix native error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79673500,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 7,
+      "B": 3
+    },
+    "margin": 0.4,
+    "stu_p": 0.85,
+    "stu_reason": "Precise C# 12 scope rules, decompilation, and spec citation.",
+    "gold_reason": "Correct but oversimplifies shadowing rules; lacks spec detail.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79717106,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.9,
+    "stu_reason": "Fixes pdb crash while preserving required interface constraints.",
+    "gold_reason": "Violates explicit constraint against changing function interface.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79404033,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1
+    },
+    "margin": 0.6,
+    "stu_p": 0.65,
+    "stu_reason": "Verifiable code; A has invalid syntax.",
+    "gold_reason": "Correct intent but broken code syntax.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79700910,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies UB and virtual base failure; A misses core issues.",
+    "gold_reason": "Incorrectly claims defined behavior; ignores critical virtual base edge case.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79951585,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 8,
+      "B": 1,
+      "C": 5
+    },
+    "margin": 0.214,
+    "stu_p": 0.55,
+    "stu_reason": "Robust split logic handles blank lines; A fails on input.",
+    "gold_reason": "Paragraph mode splits on blank lines, breaking match.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79239932,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Directly addresses Railway 502 port binding issue.",
+    "gold_reason": "Suggests localhost for production; ignores root cause.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79007495,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Explains mechanism and root cause; A misses 'why'.",
+    "gold_reason": "Correct fix but incomplete explanation of exception cause.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79496401,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies boolean union requirement; B addresses different problem.",
+    "gold_reason": "Truncated code; solves corridor generation, not polygon merging.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79474938,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Valid syntax, correct approach, better score than A.",
+    "gold_reason": "Syntax error in IF, fails Q2, lower score.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79468608,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Cleaner syntax, directly addresses key mapping goal.",
+    "gold_reason": "Supports extra props, but example code has errors.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79780715,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Correct standard SQL, handles nulls, highest critique score.",
+    "gold_reason": "Correct standard SQL, minor UNION performance concern.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79353615,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.75,
+    "stu_reason": "Directly fixes the value-type bug causing the hang.",
+    "gold_reason": "Refactor suggestion ignores the specific root cause.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78978659,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly identifies missing externals as root cause of resolution failure.",
+    "gold_reason": "Workaround creates second React root, violating single-instance hook rules.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79450672,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly applies custom sort to B only; A fails.",
+    "gold_reason": "Option 1 ignores custom B sort; Options 2/3 work.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79228636,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly handles binary stream; best technical fit despite missing new tab.",
+    "gold_reason": "Standard blob approach; risks failure without explicit responseType for binary.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79434477,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.95,
+    "stu_reason": "Valid API, correct type handling, no compile errors.",
+    "gold_reason": "Invalid API usage, code fails to compile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79465131,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies missing slash; A misdiagnoses issue.",
+    "gold_reason": "Config does not fix malformed URL syntax.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79026038,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Directly solves file closure issue; A ignores file object input.",
+    "gold_reason": "Ignores file object requirement; uses Python 3.11+ typing.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79486862,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Real code, though irrelevant to specific pattern question.",
+    "gold_reason": "Invents non-existent API, fails verification.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79681650,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 8,
+      "B": 3
+    },
+    "margin": 0.455,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly cites standard for unspecified destruction timing.",
+    "gold_reason": "Omits std::terminate risk and unspecified timing.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79305953,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Identifies SafeArea as likely cause of layout gap.",
+    "gold_reason": "Claims it works but provides no explanation or fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79150720,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Valid dynamic SQL; B has syntax errors.",
+    "gold_reason": "Invalid q-quote syntax; fails verification.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79370229,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 7,
+      "C": 6
+    },
+    "margin": 0.071,
+    "stu_p": 0.5,
+    "stu_reason": "Directly addresses performance concern with compiler evidence, highest score.",
+    "gold_reason": "Correct complexity analysis but lacks specific performance evidence.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79995403,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 4
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Valid TS module pattern; B's global declaration is invalid.",
+    "gold_reason": "Invalid TS syntax; contradicts user's reported error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79374881,
+    "gold": "F",
+    "stu": "D",
+    "vote": "F",
+    "vote_scores": {
+      "A": 0,
+      "B": 3,
+      "C": 1,
+      "D": 2,
+      "E": 2,
+      "F": 4
+    },
+    "margin": 0.083,
+    "stu_p": 0.35,
+    "stu_reason": "Uses dplyr, dynamic lookup, vectorized, no issues.",
+    "gold_reason": "Uses deprecated recode; str_replace_all risky.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79823720,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 12,
+      "B": 6
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Cites normative standard text; A relies on implementation-specific debug behavior.",
+    "gold_reason": "Correct conclusion but weak evidence; lacks normative citation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79790732,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly handles BatchFeature dict structure; A's .to() fails.",
+    "gold_reason": "BatchFeature lacks .to() method; code raises AttributeError.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79866975,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 13,
+      "B": 10
+    },
+    "margin": 0.13,
+    "stu_p": 0.65,
+    "stu_reason": "Directly answers safety question; warns against reusing same member index.",
+    "gold_reason": "Explains semantics but fails to directly answer specific safety query.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79279657,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Provides actionable recursive link solution; B only explains error.",
+    "gold_reason": "Correct diagnosis but lacks solution; speculative filesystem details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79264017,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Complete code structure, though truncated; A has syntax errors.",
+    "gold_reason": "Invalid URL syntax and incorrect $search operator.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79022478,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Better explains downsides and best practices.",
+    "gold_reason": "Correct but lacks specific downside details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79791150,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1
+    },
+    "margin": 0.6,
+    "stu_p": 0.85,
+    "stu_reason": "Explains why specific selector failed and offers robust override.",
+    "gold_reason": "Correct but lacks explanation of specificity issues.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79103384,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Targeted fix, avoids breaking other repos, higher A3 score.",
+    "gold_reason": "Overly broad mirror, may break legitimate non-central repos.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78982126,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Comprehensive network diagnostics; A lacks verification steps.",
+    "gold_reason": "Specific IPv6 fix but unverified; relies on external link.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79545934,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Direct diagnostic fix for missing group sync.",
+    "gold_reason": "Repeats question text; lacks specific diagnostic steps.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79025084,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies public/static folder distinction and debugging steps.",
+    "gold_reason": "Irrelevant library suggestion and suggests abandoning Nuxt entirely.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79911049,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2,
+      "C": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Correct CSS for leaves; JS for single deepest.",
+    "gold_reason": "Flawed SCSS logic; incorrect descendant matching.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79774779,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Less severe API hallucination than A.",
+    "gold_reason": "Invents non-existent AnyShape type.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79461369,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 6,
+      "C": 1,
+      "D": 1
+    },
+    "margin": 0.556,
+    "stu_p": 0.55,
+    "stu_reason": "Robust state management, fixes core bug, high quality.",
+    "gold_reason": "Correct minimal fix, but lacks context and robustness.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79202026,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly identifies missing keys; provides working code.",
+    "gold_reason": "Suggests non-existent `errors='ignore'` parameter for pandas.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79346452,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly cites exit status >128 for timeout; B has syntax errors.",
+    "gold_reason": "Invalid syntax in first snippet; REPLY logic unreliable.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79886961,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 4,
+      "B": 7
+    },
+    "margin": 0.273,
+    "stu_p": 0.65,
+    "stu_reason": "Detailed practical constraints outweigh B's standard overstatement.",
+    "gold_reason": "Correct standard reference but ignores global visibility constraints.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79087911,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Prevents default submit, directly addresses App Script form issue.",
+    "gold_reason": "Missing default prevention, inconsistent IDs, less robust.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79006734,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Standard emit pattern, version-agnostic, directly fixes mutation error.",
+    "gold_reason": "Concise v-model, but defineModel requires Vue 3.4+.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78986867,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies resource scope mismatch; valid command.",
+    "gold_reason": "Invents non-existent operation; misdiagnoses syntax issue.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79816977,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": -2
+    },
+    "margin": 3.0,
+    "stu_p": 0.65,
+    "stu_reason": "Server-side redirect is the standard, race-free solution.",
+    "gold_reason": "Offers workarounds but contains impossible HttpOnly cookie checks.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79286289,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly produces desired output with NA IDs/Emails.",
+    "gold_reason": "Incorrectly concatenates ID/Email, violating desired output.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79599873,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.9,
+    "stu_reason": "Correctly identifies @ModelActor autosave default; A invents API.",
+    "gold_reason": "Invents non-existent API; unverified claims.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78980142,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Directly fixes root cause: reuses form instances instead of creating new ones.",
+    "gold_reason": "Correct approach but truncated code and unverifiable Form2 logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79652887,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 4,
+      "C": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.55,
+    "stu_reason": "Correct output, pure numpy, robust greedy merging.",
+    "gold_reason": "Fails core requirement, external dependency.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79576598,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 3,
+      "C": 2,
+      "D": 2
+    },
+    "margin": 0.167,
+    "stu_p": 0.55,
+    "stu_reason": "Directly answers count request without helper columns.",
+    "gold_reason": "Correct logic but requires helper columns.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79761103,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Identifies root cause, provides verifiable fix and diagnostic method.",
+    "gold_reason": "Correct diagnosis but speculative on escalation, lacks specific fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79717774,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Valid gt options, though one invalid; better than non-existent function.",
+    "gold_reason": "Uses non-existent opt_css function; likely non-functional.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79306240,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 2
+    },
+    "margin": 0.429,
+    "stu_p": 0.75,
+    "stu_reason": "Precisely addresses C11/C17 spec change and volatile pointer semantics.",
+    "gold_reason": "Correct but misses core spec change nuance.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79104404,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 3
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "A3 score 5; corrects misconception; aggregation undefined in UML 2.0.",
+    "gold_reason": "A3 score 4; valid examples but lacks critical UML 2.0 context.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79227427,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Robustly preserves all-caps acronyms without manual exclusion lists.",
+    "gold_reason": "Fixes case_when error but alternative function fails edge cases.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79697826,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Pragmatic workaround; A uses non-existent API.",
+    "gold_reason": "Fails verification; relies on invalid inspect attributes.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79206253,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Concise, accurate, no vague steps.",
+    "gold_reason": "Vague instructions, missing variable name.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79622911,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.75,
+    "stu_reason": "Correctly handles bulge direction and angle calculation.",
+    "gold_reason": "Ignores bulge direction; may flip arc orientation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79513519,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Cleanest solution using aspect-ratio, avoids manual spacing math.",
+    "gold_reason": "Identifies border-spacing but code logic is flawed.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79287751,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly explains ConfigureAwait(false) impact on WPF thread resumption.",
+    "gold_reason": "Misses ConfigureAwait(false) effect, incomplete explanation of WPF behavior.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78982921,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.9,
+    "stu_reason": "Directly sets pax format via AM_INIT_AUTOMAKE option.",
+    "gold_reason": "Script only removes 'o' flag, ignores pax request.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79525289,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.6,
+    "stu_reason": "Provides actionable workaround for immediate error resolution.",
+    "gold_reason": "Identifies bug but lacks technical explanation or fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79734459,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 12,
+      "B": 2
+    },
+    "margin": 0.714,
+    "stu_p": 0.65,
+    "stu_reason": "Addresses tradeoff and generic code complexity, higher A3 score.",
+    "gold_reason": "Correct but omits tradeoff, lower A3 score.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79148818,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Diagnoses version mismatch; A has syntax errors.",
+    "gold_reason": "Correct modern API but contains syntax errors.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79521371,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 3
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Provides concrete SQL check despite minor schema omission.",
+    "gold_reason": "Workflow advice only; lacks technical solution for prevention.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79756341,
+    "gold": "E",
+    "stu": "D",
+    "vote": "E",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 3,
+      "D": 0,
+      "E": 17
+    },
+    "margin": 0.7,
+    "stu_p": 0.55,
+    "stu_reason": "Standard nvm4w PATH fix; A3 score 4; consistent with input.",
+    "gold_reason": "Downgrade hack; A3 score 1; non-standard fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79728294,
+    "gold": "C",
+    "stu": "G",
+    "vote": "C",
+    "vote_scores": {
+      "A": 9,
+      "B": 6,
+      "C": 11,
+      "D": 5,
+      "E": 10,
+      "F": 3,
+      "G": 3,
+      "H": 4
+    },
+    "margin": 0.02,
+    "stu_p": 0.28,
+    "stu_reason": "Directly fixes user's dplyr/tidyr approach with str_pad.",
+    "gold_reason": "Correct tidyr solution, but separate_longer is less direct.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79432928,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Identifies specific pandas bug preventing callable execution; matches user's version.",
+    "gold_reason": "Suggests pre-processing workaround; ignores requested API handler.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79764220,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Valid Tailwind v4 syntax; achieves continuous lines via explicit grid placement.",
+    "gold_reason": "Invalid Tailwind v4 syntax; fails to compile or render correctly.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79315967,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 16,
+      "B": 14,
+      "C": 11
+    },
+    "margin": 0.049,
+    "stu_p": 0.45,
+    "stu_reason": "Correct logic, clear explanation, minor C++17 version mismatch.",
+    "gold_reason": "Fails to compile; decltype(name) still accesses this.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79273614,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.6,
+    "stu_reason": "Directly solves core problem; B has version constraint risk.",
+    "gold_reason": "Better Vue practice but relies on Vue 3.5+ API.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79577762,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Directly addresses Rprofile.site configuration for lib paths.",
+    "gold_reason": "Bypasses root cause by installing to tempdir.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79223281,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Correct dynamic logic, minor wrapper omission.",
+    "gold_reason": "Correct output, fragile single-digit assumption.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79102777,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 11,
+      "B": 50,
+      "C": 2
+    },
+    "margin": 0.619,
+    "stu_p": 0.55,
+    "stu_reason": "Direct toolchain fix, minor syntax error in Groovy block.",
+    "gold_reason": "Irrelevant Flutter context, hardcodes specific versions, unnecessary steps.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79272105,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies args override; A suggests non-existent setting.",
+    "gold_reason": "Invents non-existent setting; fails to address root cause.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79768458,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1,
+      "C": 0
+    },
+    "margin": 0.5,
+    "stu_p": 0.55,
+    "stu_reason": "Best overall solution addressing Perl generation and safety.",
+    "gold_reason": "Correct JS syntax but ignores Perl generation requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79408524,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Directly answers question; valid code; no invented APIs.",
+    "gold_reason": "Invents non-existent include_groups parameter; invalid code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79101121,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Explains root cause and provides complete, correct solution.",
+    "gold_reason": "Correct solution but lacks explanation of the issue.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79079884,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly identifies Java version mismatch as root cause.",
+    "gold_reason": "Practical steps to verify and fix JDK version.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79484536,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2,
+      "C": 1,
+      "D": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Best score, clean DI pattern, no issues.",
+    "gold_reason": "Method name mismatch and thread-unsafe timer callback.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79440167,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Provides complete, version-consistent code fix using sync.",
+    "gold_reason": "Correct concept but lacks code and cites wrong version.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79084064,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Fixes both get() and invalid config(Text) error.",
+    "gold_reason": "Fixes get() but leaves invalid config(Text) error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79619432,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Uses standard Excel functions; A's \\L syntax is invalid.",
+    "gold_reason": "Incorrect regex syntax for Excel; likely fails.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79494942,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.75,
+    "stu_reason": "Correctly explains race condition and provides valid flock solution.",
+    "gold_reason": "O_APPEND does not prevent concurrent write interleaving or corruption.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79449119,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 4
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Logic closer to intent despite missing partition.",
+    "gold_reason": "Syntactically invalid tsrange usage and flawed filter.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79235133,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Direct API access is more robust than fragile UI clicks.",
+    "gold_reason": "Attempts Selenium but clicks wrong element, likely failing.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79383705,
+    "gold": "D",
+    "stu": "A",
+    "vote": "D",
+    "vote_scores": {
+      "A": 10,
+      "B": 0,
+      "C": 1,
+      "D": 52
+    },
+    "margin": 0.667,
+    "stu_p": 0.45,
+    "stu_reason": "Precise v4 Vite plugin fix matching error and retrieved cases.",
+    "gold_reason": "Comprehensive v4 guidance, correct plugin approach, slightly verbose.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79758228,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 2,
+      "C": 2,
+      "D": 1
+    },
+    "margin": 0.222,
+    "stu_p": 0.45,
+    "stu_reason": "Accurate C23 context, correct advice to name parameters.",
+    "gold_reason": "Incorrectly claims impossible, ignores C23 feature.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79850711,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.85,
+    "stu_reason": "Complete, verified fix for timeout; high A3 score.",
+    "gold_reason": "Incomplete code; unverified server-side assumption; low A3 score.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79794791,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 6,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly explains memory model rules and hypothetical reordering.",
+    "gold_reason": "Invalid example; side effects prevent proposed reordering.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79023187,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 4
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Better structure, but fails zero-cost requirement.",
+    "gold_reason": "Fundamentally flawed; only generates positive integers.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79515028,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Single-pass, efficient, correct, no issues.",
+    "gold_reason": "Correct but two-pass, less efficient.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79474749,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Matches specific 45-minute schedule requirement exactly.",
+    "gold_reason": "Example schedule contradicts user's specific 45-minute requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79465757,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.9,
+    "stu_reason": "Fixes missing getRowId causing default index-based row identity.",
+    "gold_reason": "Irrelevant name prop change; fails to address root cause.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79661252,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies missing pool association causing task stall.",
+    "gold_reason": "Misses root cause; irrelevant scaling advice; syntax errors.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79758951,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Best effort for aggregation; acknowledges efficiency trade-offs.",
+    "gold_reason": "Simple re-grouping; contradicts user's goal to avoid it.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79550795,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Comprehensive fix, consistent separators, modern concat, better structure.",
+    "gold_reason": "Fixes separator but leaves deprecated ._append; less complete.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79270208,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Removes conflicting flags, allowing CLI to auto-configure correctly.",
+    "gold_reason": "Proposed change is a no-op; user already has these settings.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79662477,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 3,
+      "C": 1,
+      "D": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Correct dplyr solution, efficient, exact column names requested.",
+    "gold_reason": "Correct dplyr solution, but rowwise is inefficient.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79034768,
+    "gold": "C",
+    "stu": "B",
+    "vote": "C",
+    "vote_scores": {
+      "A": 0,
+      "B": 1,
+      "C": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly identifies Chrome 129 import bug causing the issue.",
+    "gold_reason": "Suggests update, but ignores specific Chrome 129 bug context.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79686103,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1
+    },
+    "margin": 0.6,
+    "stu_p": 0.65,
+    "stu_reason": "Clearer explanation of template instantiation and functor requirement.",
+    "gold_reason": "Repeats question text; less precise on functor requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79340152,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 4
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Verifiable code, fixes legend, avoids invented functions.",
+    "gold_reason": "Invents non-existent combineLevels function, risky.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79558000,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Robust parameterization fix; addresses data/syntax issues generally.",
+    "gold_reason": "Speculates specific reserved word; lacks evidence or code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79535776,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Version consistent, direct CSS solution despite ::ng-deep.",
+    "gold_reason": "Mixes irrelevant Angular 19, CSS variables may fail.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79192568,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 9,
+      "B": 6
+    },
+    "margin": 0.2,
+    "stu_p": 0.65,
+    "stu_reason": "Directly targets Metro cache conflict causing TreeFS error.",
+    "gold_reason": "Invasive steps; reboot unverifiable; cache clean deprecated.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79061933,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Diagnoses root cause and offers two valid fixes.",
+    "gold_reason": "Correct fix but lacks diagnostic proof of string keys.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79671752,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 8,
+      "B": 3
+    },
+    "margin": 0.455,
+    "stu_p": 0.65,
+    "stu_reason": "Directly answers limitations question with platform-specific details.",
+    "gold_reason": "Basic confirmation only; lacks specific platform details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79654624,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 3
+    },
+    "margin": 0.2,
+    "stu_p": 0.65,
+    "stu_reason": "Version compatible, multiple valid solutions despite one rejected option.",
+    "gold_reason": "Incompatible PEP 695 syntax for user's Python 3.10.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79794019,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Identifies specific property to disable log; consistent with .NET 9.",
+    "gold_reason": "Suggests .NET 10 SDK, violating stated .NET 9 constraint.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78981416,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": -1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Correct architectural fix; minor typo; best score.",
+    "gold_reason": "Infinite loop risk; uncleaned timeout; poor design.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79232925,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Correct method, but fails email requirement.",
+    "gold_reason": "Wrong decorator, fails email requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79589135,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 7,
+      "B": 2
+    },
+    "margin": 0.556,
+    "stu_p": 0.65,
+    "stu_reason": "Concise, correct, directly addresses the core transformation without unnecessary complexity.",
+    "gold_reason": "Correct but verbose with unnecessary performance claims and fragile Scanner usage.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79555705,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Firewall blocks simulator network discovery, preventing permission prompt.",
+    "gold_reason": "Restarting Mac is non-reproducible and lacks technical explanation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79245629,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.45,
+    "stu_reason": "Best relational approach, minor syntax flaw.",
+    "gold_reason": "Valid syntax, but less scalable than join.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79587101,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Verifiable code, handles both formats, uses jQuery.",
+    "gold_reason": "Invalid syntax, ignores jQuery requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79844951,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 3
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Cleaner code, avoids type mismatch, minor array trim risk.",
+    "gold_reason": "Fails type mismatch, ignores last row requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79426537,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly identifies relaxed ordering issue, despite API errors.",
+    "gold_reason": "Incorrectly claims standard guarantees finite-time visibility.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79274712,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Pure numpy solution, no scipy dependency, cleaner.",
+    "gold_reason": "Correct but requires scipy, less general.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79070496,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "SHA1 avoids invalid UUID hyphens; A fails on target name validity.",
+    "gold_reason": "UUIDs contain hyphens, invalid for CMake target names.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79936046,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 5,
+      "B": 8
+    },
+    "margin": 0.231,
+    "stu_p": 0.75,
+    "stu_reason": "Explains PVLV internals and magic mechanism thoroughly.",
+    "gold_reason": "Demonstrates usage but lacks internal mechanism details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79163488,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.9,
+    "stu_reason": "C++11 compatible, correct reference_wrapper usage, verifiable code.",
+    "gold_reason": "C++17 fold expressions invalid in C++11 context.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79228875,
+    "gold": "D",
+    "stu": "B",
+    "vote": "D",
+    "vote_scores": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 5
+    },
+    "margin": 0.429,
+    "stu_p": 0.45,
+    "stu_reason": "Correct fix, clean code, no syntax errors.",
+    "gold_reason": "Correct logic but contains syntax error in code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79916870,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 18,
+      "B": 7
+    },
+    "margin": 0.44,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly defers return type deduction, avoiding void reference error.",
+    "gold_reason": "Falsely claims add_lvalue_reference_t<void> is a valid reference type.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79645652,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Demonstrates generic suspend/resume pattern using trap -p and eval.",
+    "gold_reason": "Specific USR1 example only; lacks generic reusable pattern.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79002585,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 1,
+      "B": -1,
+      "C": 9,
+      "D": 1
+    },
+    "margin": 0.8,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly imports sys/types.h for missing types.",
+    "gold_reason": "Heavy dependency, but votes suggest it works.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79195993,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 4
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly separates awk variables from shell expansion; robust solution.",
+    "gold_reason": "Fails to preserve awk variables; incorrect escaping logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79023998,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 4,
+      "C": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.55,
+    "stu_reason": "Directly solves core scoping issue via INDIRECT.",
+    "gold_reason": "Practical workaround, but fragile and less robust.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79707963,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Attempts reset despite race condition; A fails to reset.",
+    "gold_reason": "jumpTo does not reset history; insufficient fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79897097,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Directly solves upgrade path conflict; A only explains behavior.",
+    "gold_reason": "Correctly explains side-by-side behavior but lacks solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79611490,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2,
+      "C": 1
+    },
+    "margin": 0.25,
+    "stu_p": 0.5,
+    "stu_reason": "Directly answers specific code cases with correct ownership rules.",
+    "gold_reason": "Comprehensive but includes unverified Tcl 9.0 specific APIs.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79234329,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 3
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "C++11 compatible, correct logic, minor syntax error.",
+    "gold_reason": "C++20 only, flawed multi-arg logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79585156,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Handles NULL updates; B fails core requirement.",
+    "gold_reason": "Simpler, but cannot set columns to NULL.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79102680,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Directly addresses SDK version requirement despite net8 conflict.",
+    "gold_reason": "Irrelevant fix for inproc error; assumes isolated context.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79054680,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Fixes missing argument; preserves a-table; better UI update.",
+    "gold_reason": "Fixes argument; replaces a-table with native table.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79902424,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0,
+      "C": 3
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correct Python generator, lazy, resumable, matches intent.",
+    "gold_reason": "Buggy code, not a resumable generator, analysis only.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79315126,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 2,
+      "C": 1
+    },
+    "margin": 0.286,
+    "stu_p": 0.85,
+    "stu_reason": "Valid M3 API, correct scoping, verifiable code.",
+    "gold_reason": "Invents non-existent mixins, code fails verification.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79001856,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Code compiles and works; A is ill-formed.",
+    "gold_reason": "Ill-formed code; cannot hold non-type values.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79428602,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Practical solution using Strum, despite minor code errors.",
+    "gold_reason": "Boilerplate approach fails to compile due to missing methods.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79809229,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correct API path; A has compile errors.",
+    "gold_reason": "Simpler but code likely fails to compile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79331362,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Robust queueing logic, verifiable code, handles concurrency correctly.",
+    "gold_reason": "Syntax error, TaskGroup scope mismatch, simpler but flawed.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78988703,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Code is valid and functional, unlike A's broken snippet.",
+    "gold_reason": "Correct diagnosis but contains non-existent API and logic errors.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79307242,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3,
+      "C": 3
+    },
+    "margin": 0.0,
+    "stu_p": 0.7,
+    "stu_reason": "Only functionally correct formula; ignores case properly.",
+    "gold_reason": "Fails to ignore case; logic error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79775188,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": -1,
+      "C": 1,
+      "D": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.7,
+    "stu_reason": "Correct logic, verified output, meets success criteria.",
+    "gold_reason": "Fails criteria: outputs '0010' instead of '001'.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79124153,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0,
+      "C": -1
+    },
+    "margin": 1.5,
+    "stu_p": 0.55,
+    "stu_reason": "Developer confirmation of specific obfuscator mechanism.",
+    "gold_reason": "Valid generic method, but misses specific obfuscator logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79364089,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Accurately explains export mechanism and addresses closed-source distribution.",
+    "gold_reason": "Vague, unhelpful, and contains multiple typos.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79532893,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 3
+    },
+    "margin": 0.25,
+    "stu_p": 0.75,
+    "stu_reason": "Correctly identifies misplaced const; A misidentifies return type.",
+    "gold_reason": "Correct fix but flawed explanation of const placement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79291536,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Provides working client-side code despite endpoint mismatch.",
+    "gold_reason": "Vague explanation without code; lower utility.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79246346,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Valid formula, correct logic, version caveat noted.",
+    "gold_reason": "Invalid syntax, incorrect operator usage.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79208182,
+    "gold": "A",
+    "stu": "E",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Identifies missing slash root cause; concise fix.",
+    "gold_reason": "Comprehensive error handling; code truncated.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79421277,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Directly addresses root cause; respects .NET 8 constraint.",
+    "gold_reason": "Violates .NET 8 constraint; indirect fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79436257,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "chartOverlay renders above all marks, avoiding occlusion.",
+    "gold_reason": "PointMark adds visible dot; annotation may still overlap.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79289173,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Correctly matches 4-digit strings; A has regex flaw.",
+    "gold_reason": "One-liner but regex lacks end anchor; less robust.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78978736,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": -1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Provides concrete code pattern, though generic and unverified.",
+    "gold_reason": "Only external links, no direct actionable answer.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79487004,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Complete, verifiable code; A is truncated and unverifiable.",
+    "gold_reason": "Truncated code prevents verification; complex logic unconfirmed.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79651216,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "tsibble preserves series identity; A loses names in mts.",
+    "gold_reason": "Valid mts conversion but fails to retain series names.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79805884,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 7,
+      "B": 18
+    },
+    "margin": 0.44,
+    "stu_p": 0.85,
+    "stu_reason": "Directly answers correctness question; B fails core intent.",
+    "gold_reason": "Irrelevant C++17 suggestion; ignores C++11 constraint.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79313609,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Satisfies lint rules, prevents infinite loops, valid pattern.",
+    "gold_reason": "Anti-pattern: setValue inside state updater, unstable deps.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79259225,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Fixes PATH issue; B ignores core problem.",
+    "gold_reason": "Redundant install advice; misses PATH configuration.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79142046,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Valid syntax, but fills wrong column and ignores prefix.",
+    "gold_reason": "Invalid syntax and incorrect prefix logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79466267,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Directly solves pre-recipe variable substitution using shell function.",
+    "gold_reason": "Fails core requirement; moves evaluation to recipes.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79498121,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": -1,
+      "B": -1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Provides concrete code fix despite tone issues.",
+    "gold_reason": "Correct theory but lacks specific implementation details.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79292762,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Demonstrates correct RLIKE usage and escaping, though lacks end anchor.",
+    "gold_reason": "Correct RLIKE usage, but pattern lacks end anchor.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79890844,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Skips computation; A computes a**2 despite None input.",
+    "gold_reason": "Fails core requirement of avoiding computation for None leaves.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79658237,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.55,
+    "stu_reason": "Robust context matching, clean code, no fragile DOM assumptions.",
+    "gold_reason": "Simple but fragile DOM navigation; assumes static rendering.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79606036,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correct Compose state-driven dialog pattern; A has syntax error.",
+    "gold_reason": "Workaround for clickable issue but code fails to compile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79270479,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Valid code, correct OperationQueue pattern, addresses cancellation logic.",
+    "gold_reason": "Syntactically invalid code, nested functions, fails to compile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79495075,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies modifier solution and explains automatic button behavior.",
+    "gold_reason": "Offers correct modifier but ignores user's specific context and issues.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79627269,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Robust multi-file solution; questioner explicitly adopted this approach.",
+    "gold_reason": "Incorrectly claims prerequisite order fixes variable scope.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79610941,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly identifies release events; B's binding approach is invalid.",
+    "gold_reason": "Proposes invalid binding to read-only property; overly complex.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79424647,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 6
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Miri detects UB; B contradicts premise.",
+    "gold_reason": "General UB explanation; contradicts question premise.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79530421,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Simpler, verifiable code; A has dependency and constructor errors.",
+    "gold_reason": "Fails verification due to missing jackson-databind and bad constructor.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79326256,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 3
+    },
+    "margin": 0.2,
+    "stu_p": 0.65,
+    "stu_reason": "Functional solution, though external library deviates from constraint request.",
+    "gold_reason": "Code is invalid; abstract records cannot be generic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79821500,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 8,
+      "B": 1
+    },
+    "margin": 0.778,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies native float evaluation causing precision loss.",
+    "gold_reason": "Factual error: backend argument is bits, not decimal digits.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79157362,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 3,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.5,
+    "stu_reason": "Accurate diagnosis of uncatchable timer error; hack is flawed but best explanation.",
+    "gold_reason": "Pragmatic advice to fix source; lacks immediate code solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79193735,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Directly fixes yield order; A has syntax errors.",
+    "gold_reason": "Refactor is valid but code fails verifiability checks.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79454279,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.75,
+    "stu_reason": "Correctly identifies required CLI package change and source detection.",
+    "gold_reason": "Misses critical CLI package change; incomplete solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79074538,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.7,
+    "stu_reason": "Correct logic, clean output, matches expected result exactly.",
+    "gold_reason": "Fails: diff() on groupby Series returns NaN, breaking logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79221883,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.5,
+    "stu_reason": "Directly addresses invalid manifest file path and content.",
+    "gold_reason": "Suggests updating library, a common valid fix for this.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79407753,
+    "gold": "C",
+    "stu": "B",
+    "vote": "C",
+    "vote_scores": {
+      "A": 1,
+      "B": 2,
+      "C": 3
+    },
+    "margin": 0.167,
+    "stu_p": 0.55,
+    "stu_reason": "Clean dplyr logic, handles ambiguity, highest votes.",
+    "gold_reason": "Code fails: undefined df, lapply issue.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79126825,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Best Tailwind implementation, verifiable, addresses clipping.",
+    "gold_reason": "Raw CSS, ignores Tailwind and hover requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79537241,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Masking approach better approximates requested visual effect than A.",
+    "gold_reason": "Fails to implement visible overflow; relies on fixed positioning.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79697374,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 4,
+      "C": 1,
+      "D": 2
+    },
+    "margin": 0.1,
+    "stu_p": 0.45,
+    "stu_reason": "Most efficient, no subqueries, correct output, no syntax errors.",
+    "gold_reason": "Correct, but requires Oracle 12c+ for LATERAL join.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79802076,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 5,
+      "C": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.45,
+    "stu_reason": "Practical fix using assign; minor version incompatibility noted.",
+    "gold_reason": "Detailed explanation but uses removed/invented attributes; fails verification.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79023186,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Practical script template addresses jupyter user context and data disk persistence.",
+    "gold_reason": "Correct metadata flag but incorrect user context and GCE confusion.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79620904,
+    "gold": "D",
+    "stu": "C",
+    "vote": "D",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Only candidate providing a concrete workaround for the specific .NET 6 constraint.",
+    "gold_reason": "Correctly identifies CLI/PowerShell as the creation method, despite minor factual conflict.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79321340,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Explains SSR vs Interactive auth differences; addresses root cause.",
+    "gold_reason": "Bypasses authorization entirely; does not fix JWT authentication.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79592905,
+    "gold": "D",
+    "stu": "C",
+    "vote": "D",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 2,
+      "D": 12
+    },
+    "margin": 0.667,
+    "stu_p": 0.45,
+    "stu_reason": "Best critique score; addresses blank page issue via plugin disable.",
+    "gold_reason": "Contradicts user's explicit report of blank page.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79940165,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 9,
+      "C": 2
+    },
+    "margin": 0.429,
+    "stu_p": 0.65,
+    "stu_reason": "Directly answers in_parallel usage with correct argument passing.",
+    "gold_reason": "Good explanation but truncated, less direct solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79659743,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies scientific notation cause despite minor type error.",
+    "gold_reason": "Incorrectly claims float conversion; fails to explain actual error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79819978,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Directly resolves missing libfreetype via updated base image.",
+    "gold_reason": "Recommends experimental buildpack; lacks specific installation code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79819221,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies attr() limitation; minor naming error.",
+    "gold_reason": "CSS variables fail in @page margin boxes.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79046729,
+    "gold": "C",
+    "stu": "A",
+    "vote": "C",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 2,
+      "D": 0,
+      "E": 0,
+      "F": -1
+    },
+    "margin": 0.5,
+    "stu_p": 0.45,
+    "stu_reason": "Correctly identifies missing @types/react update as root cause.",
+    "gold_reason": "Incorrect syntax and signature; ignores proper type update.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79046107,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Simpler, idiomatic Pick approach; A3 favors A.",
+    "gold_reason": "Works but unnecessarily complex; A3 penalizes.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79705619,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": -2,
+      "B": 0
+    },
+    "margin": 2.0,
+    "stu_p": 0.65,
+    "stu_reason": "Identifies missing Toaster component as root cause.",
+    "gold_reason": "Workaround ignores root cause; unnecessary if Toaster exists.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79630785,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 4,
+      "B": 8,
+      "C": 0
+    },
+    "margin": 0.333,
+    "stu_p": 0.7,
+    "stu_reason": "Correctly cites standard; addresses all constraints accurately.",
+    "gold_reason": "Misinterprets memcpy rule; incorrect logical conclusion.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79995533,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.6,
+    "stu_reason": "Correctly identifies state mutation timing flaw; A ignores explicit TextFieldState requirement.",
+    "gold_reason": "Provides code but violates user's explicit TextFieldState constraint.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79207807,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Only candidate producing correct row-wise membership results.",
+    "gold_reason": "Explode creates cartesian product; logic is fundamentally flawed.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79660954,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Fixes missing key root cause identified in question.",
+    "gold_reason": "Ignores missing key; code identical to broken setup.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79234728,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Idiomatic splat/one handles empty lists cleanly.",
+    "gold_reason": "try works but less idiomatic for this case.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79555053,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 3
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Broader version compatibility, cleaner alternative approach.",
+    "gold_reason": "Requires pandas 2.0+ for future_stack.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79087841,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Better error handling and cleanup; correct Run method.",
+    "gold_reason": "Correct Run method but lacks error handling.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79394436,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 8,
+      "B": 3,
+      "C": 0,
+      "D": 7,
+      "E": 6
+    },
+    "margin": 0.042,
+    "stu_p": 0.45,
+    "stu_reason": "Robust tag dispatch avoids ambiguity; highest critique score.",
+    "gold_reason": "Simple lambda approach; high votes but lacks exception safety.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79150834,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly excludes undefined; A produces invalid keys.",
+    "gold_reason": "Distributive logic fails for undefined union members.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79052264,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 4,
+      "C": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.5,
+    "stu_reason": "Only candidate attempting linear interpolation, despite NA flaw.",
+    "gold_reason": "Tidyverse equal split, ignores interpolation intent.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79031135,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": -1,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Robust absolute path; directly addresses failed sys.path attempt.",
+    "gold_reason": "importlib works but bypasses standard import mechanics; fragile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79126950,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Best explanation and safe alternatives; highest critique score.",
+    "gold_reason": "Assumes commit count; misses why HEAD reset failed.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79710443,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Matches multi-row intent despite column mismatch.",
+    "gold_reason": "Ignores filtered sheet; single criteria only.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79785897,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.75,
+    "stu_reason": "Complete code fix; A is explanation only.",
+    "gold_reason": "Correct diagnosis but lacks implementation code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79359442,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Directly fixes specificity conflict for top-right cell.",
+    "gold_reason": "Fragile :last-child assumption; adds unrequested styling.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79771871,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2,
+      "C": 1
+    },
+    "margin": 0.167,
+    "stu_p": 0.45,
+    "stu_reason": "Best technical solution, avoids null warnings, modern C# pattern.",
+    "gold_reason": "Directly answers question, but contains factual errors about DI.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79533224,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Provides working code workaround despite bypassing protojson.",
+    "gold_reason": "Correctly identifies spec violation but offers no solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79874563,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.25,
+    "stu_p": 0.85,
+    "stu_reason": "Correct logic, handles gaps, verified code.",
+    "gold_reason": "Fails on non-contiguous x, alias shadowing.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79150428,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2,
+      "C": 0
+    },
+    "margin": 0.333,
+    "stu_p": 0.45,
+    "stu_reason": "Correctly identifies v1 embedding removal as root cause.",
+    "gold_reason": "Unverifiable environment reset, no technical explanation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79317839,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 3
+    },
+    "margin": 0.5,
+    "stu_p": 0.7,
+    "stu_reason": "Explains root cause and offers robust fix.",
+    "gold_reason": "Workaround only, lacks root cause explanation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79392309,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Directly addresses limitation; UIKit wrapper is standard workaround.",
+    "gold_reason": "Pure SwiftUI, but alignment issues and hacky overlay.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79034916,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Complete bidirectional conversion logic, handles zero, robust.",
+    "gold_reason": "Fixes input, but omits decimal-to-hex logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79067646,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.8,
+    "stu_reason": "Only verifiable code; others fail Java record constraints.",
+    "gold_reason": "Invalid syntax; fails maintainability goal.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79404571,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 14
+    },
+    "margin": 0.75,
+    "stu_p": 0.65,
+    "stu_reason": "Accurate tier range, official source, correct access explanation.",
+    "gold_reason": "Incorrectly restricts access to Tier 3 only.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79418485,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.75,
+    "stu_reason": "Cleaner SQL logic, fixes variable scope bug, no fragile casting.",
+    "gold_reason": "Works but relies on implicit casting, less robust.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79400236,
+    "gold": "C",
+    "stu": "B",
+    "vote": "C",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Directly fixes cross-window document selection issue with code.",
+    "gold_reason": "Explains root cause but suggests architectural change, no code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79212064,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Directly addresses valid_time issue with working solution.",
+    "gold_reason": "Workaround via ncdfCF, ignores specific naming issue.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79557806,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Provides working code solution; A only explains impossibility.",
+    "gold_reason": "Correctly states limitation but fails to solve user's problem.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79501416,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": -1,
+      "B": 2,
+      "C": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Identifies INotifyPropertyChanged and blocking thread, most accurate diagnosis.",
+    "gold_reason": "Simple fix, but Task.Yield doesn't guarantee UI update.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79772436,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Directly addresses circular import; A is irrelevant.",
+    "gold_reason": "Relation type does not fix runtime error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79002892,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.95,
+    "stu_reason": "Valid Jolt logic; A uses invalid syntax.",
+    "gold_reason": "Invalid Elvis operator syntax in Jolt.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79700650,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Provides actionable setting to disable the behavior.",
+    "gold_reason": "Explains visual artifact but lacks fix.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79972616,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1
+    },
+    "margin": 0.6,
+    "stu_p": 0.65,
+    "stu_reason": "Correct column mapping; A has critical typo.",
+    "gold_reason": "Critical typo in price assignment logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79572882,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Provides actionable business-level workaround for undoing committed data.",
+    "gold_reason": "Correctly explains impossibility but lacks practical solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79572449,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Correctly identifies profiling need; A's LOD irrelevant for low-poly.",
+    "gold_reason": "Irrelevant LOD advice; truncated code; misses actual bottleneck.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79089486,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.65,
+    "stu_reason": "Explains inclusive/exclusive semantics; better conceptual clarity.",
+    "gold_reason": "Correct fix but lacks explanation of semantics.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79675899,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Direct instantiation avoids Loader complexity; simpler pre-loading approach.",
+    "gold_reason": "Loader approach valid but complex; binding push item is non-standard.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79926953,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.75,
+    "stu_reason": "Directly answers question with concrete example and simulation proof.",
+    "gold_reason": "Vague explanation lacking concrete example or simulation proof.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79467919,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 4
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Explains block vs byte mismatch clearly.",
+    "gold_reason": "Provides fix but lacks explanation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79650315,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Valid Outlook API usage, though assumes Exchange structure.",
+    "gold_reason": "Invents invalid property SentOnBehalfOfName; fails core requirement.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79041290,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 2
+    },
+    "margin": 0.429,
+    "stu_p": 0.85,
+    "stu_reason": "Correct code, no invented APIs, clean solution.",
+    "gold_reason": "Invented non-existent numpy methods in example.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79478558,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Clean merge solution, no misleading index output.",
+    "gold_reason": "Second example returns index, not value.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79922110,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Offers actionable technical fix despite speculative cause.",
+    "gold_reason": "Unverifiable workaround claim without technical explanation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78987849,
+    "gold": "C",
+    "stu": "B",
+    "vote": "C",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 3
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Best conceptual explanation, addresses user's confusion directly.",
+    "gold_reason": "Accurate technical definition, slightly less intuitive than B.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79482334,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 2
+    },
+    "margin": 0.429,
+    "stu_p": 0.65,
+    "stu_reason": "Handles all enum underlying types; robust and idiomatic.",
+    "gold_reason": "Fails for non-int enum underlying types; less robust.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79775620,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1,
+      "C": 2
+    },
+    "margin": 0.0,
+    "stu_p": 0.5,
+    "stu_reason": "Robust error handling, best A3 score, truncated but strong.",
+    "gold_reason": "Fixes Set keyword, retains unnecessary Select calls.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79134194,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 10
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Provides actionable solution despite unverifiable date claim.",
+    "gold_reason": "States feature unavailable, likely outdated or incorrect.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79761762,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Comprehensive, valid examples, addresses core question directly.",
+    "gold_reason": "Unverified syntax, likely invalid or version-specific.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79841765,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Pragmatic pip fallback; B's pin syntax is invalid.",
+    "gold_reason": "Invalid conda pin syntax; mixing pip/conda risky.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79147054,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.8,
+    "stu_reason": "Correct Oracle hierarchical query, verified output matches requirements.",
+    "gold_reason": "Missing START WITH clause, code fails to execute.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79237404,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 3
+    },
+    "margin": 0.143,
+    "stu_p": 0.75,
+    "stu_reason": "Directly answers scheduling and atomicity questions; A fails core intent.",
+    "gold_reason": "Pivots to atomicity, ignores scheduling variance; claims non-reproducibility.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78976609,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correct logic, verifiable output, meets constraints.",
+    "gold_reason": "Fails max transaction constraint, incorrect output.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79129983,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Cleaner API design, passes dynamic name, no hardcoding.",
+    "gold_reason": "Hardcodes tag names, less flexible, but complete code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79945291,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1,
+      "C": 0
+    },
+    "margin": 0.6,
+    "stu_p": 0.55,
+    "stu_reason": "Cleanest logic, correct semantics, no performance pitfalls.",
+    "gold_reason": "Correct but warns against its own alternative; slightly complex.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79529219,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.55,
+    "stu_reason": "Offers technical analysis and workaround, though unverified.",
+    "gold_reason": "Asserts bug without evidence or technical explanation.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79711874,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 3
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly identifies $(comment) as non-builtin; double-dollar defers expansion.",
+    "gold_reason": "Falsely claims $(comment) is a built-in function.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79838418,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 4,
+      "B": 12
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Comprehensive explanation, caveats, and correct filter usage.",
+    "gold_reason": "Correct code but lacks context and caveats.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79521260,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.6,
+    "stu_reason": "Verified working syntax; A's transient assumption lacks evidence.",
+    "gold_reason": "Plausible cause but unverified; error message mismatch noted.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79463127,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "Version consistent, valid API, though incomplete on system mode.",
+    "gold_reason": "Invents invalid API property and uses wrong version.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79037559,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 2,
+      "C": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.6,
+    "stu_reason": "Valid JDBC config; minor irrelevant API keys.",
+    "gold_reason": "Invalid syntax appending credentials to URL.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79669037,
+    "gold": "A",
+    "stu": "D",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": -3,
+      "C": 0,
+      "D": 0,
+      "E": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.45,
+    "stu_reason": "Direct tuple key solution, no syntax errors, concise.",
+    "gold_reason": "Correct tuple key, ignores string caveat mentioned in question.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79124416,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 4,
+      "B": 1
+    },
+    "margin": 0.6,
+    "stu_p": 0.9,
+    "stu_reason": "Correctly explains re-render reset; respects no-code constraint.",
+    "gold_reason": "Violates explicit no-code and no-useEffect constraints.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79076434,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Valid API, correct output, handles edge case.",
+    "gold_reason": "Uses non-existent pl.arange API; fails verification.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79060985,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": -1,
+      "C": 3,
+      "D": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Correct, robust, handles null/undefined, best critique score.",
+    "gold_reason": "Correct and concise, but less detailed than C.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79486294,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 4
+    },
+    "margin": 0.143,
+    "stu_p": 0.85,
+    "stu_reason": "Directly solves void return issue using if constexpr.",
+    "gold_reason": "Relies on undefined Timer behavior; fails to compile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79875888,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.85,
+    "stu_reason": "Fixes typo and quoting issues causing query failure.",
+    "gold_reason": "Explains PK index but ignores query syntax errors.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79422511,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Robust pointer arithmetic; A has invalid attribute access.",
+    "gold_reason": "Direct attribute access on CDLL is invalid.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79569112,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 1
+    },
+    "margin": 0.5,
+    "stu_p": 0.65,
+    "stu_reason": "Preserves ORDER BY; correct aggregation logic.",
+    "gold_reason": "Missing ORDER BY; minor naming issues.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79984166,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 3,
+      "B": 4
+    },
+    "margin": 0.143,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly transforms user's data frame using split function.",
+    "gold_reason": "Ignores user's data frame; redefines data instead of transforming.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79115254,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Code works; A's code is broken.",
+    "gold_reason": "Code fails; undefined variable error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79710361,
+    "gold": "B",
+    "stu": "C",
+    "vote": "B",
+    "vote_scores": {
+      "A": -1,
+      "B": 3,
+      "C": 1
+    },
+    "margin": 0.667,
+    "stu_p": 0.55,
+    "stu_reason": "Correctly confirms traversal validity and distinguishes use cases despite minor errors.",
+    "gold_reason": "Confuses tree semantics with general graphs; weak conceptual clarity.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79240905,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 8,
+      "B": 2
+    },
+    "margin": 0.6,
+    "stu_p": 0.75,
+    "stu_reason": "Cites normative standard wording and general variadic rules.",
+    "gold_reason": "Relies on speculative intent and unverifiable demo link.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79831099,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Valid code; A's code is syntactically invalid.",
+    "gold_reason": "Invalid syntax; fails to compile.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79201646,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Simpler structure, fewer syntax errors, better logic clarity.",
+    "gold_reason": "Complex nested syntax likely invalid, harder to verify.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79244473,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.65,
+    "stu_reason": "Fixes core bug; ADO/loop alternatives viable.",
+    "gold_reason": "Bypasses ExecuteMerge; fails to fix core bug.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79997630,
+    "gold": "A",
+    "stu": "C",
+    "vote": "A",
+    "vote_scores": {
+      "A": 5,
+      "B": 0,
+      "C": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.7,
+    "stu_reason": "Correctly handles non-empty subarrays with robust code and clear explanation.",
+    "gold_reason": "Incorrectly claims 0 is correct for non-empty subarrays.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79523471,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.55,
+    "stu_reason": "Detailed hardware analysis, despite Timer1 error.",
+    "gold_reason": "Complete code provided, but truncated in input.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79621627,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.75,
+    "stu_reason": "Code runs; A has undefined variable bug.",
+    "gold_reason": "Logic correct but code fails to execute.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79240456,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly demonstrates closure via projection, matching user intent.",
+    "gold_reason": "Fails to demonstrate closure; suggests non-closure alternative.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79182024,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 0
+    },
+    "margin": 1.0,
+    "stu_p": 0.85,
+    "stu_reason": "Correct solution; A's code throws the exact error asked about.",
+    "gold_reason": "Invalid code; casts enum to string causing fatal error.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79136519,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 2,
+      "B": 3,
+      "C": 1,
+      "D": 0
+    },
+    "margin": 0.167,
+    "stu_p": 0.45,
+    "stu_reason": "Correct approach (effect) but inverted logic in example.",
+    "gold_reason": "Syntactically invalid TypeScript; impossible generic constraint.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79346185,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.9,
+    "stu_reason": "Correctly distinguishes release from close; accurate pool behavior.",
+    "gold_reason": "Conflates release with close; ignores pool retention.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79622158,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Solves classloader isolation via manual deserialization.",
+    "gold_reason": "Fails to address core requirement of avoiding restarts.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79448194,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.85,
+    "stu_reason": "Correctly identifies missing @Autowired; simpler, accurate fix.",
+    "gold_reason": "Overcomplicates with required=false; less direct solution.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79942341,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Modern navigationTransition API directly solves grid expansion issue.",
+    "gold_reason": "Arbitrary anchor hack is fragile and less robust.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79892389,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.85,
+    "stu_reason": "Identifies missing searchScopes, verified fix, high confidence.",
+    "gold_reason": "Invalid predicate syntax, unverified claims, lower confidence.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79607407,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.9,
+    "stu_reason": "Verified working code, correct tactic usage.",
+    "gold_reason": "Code fails due to typos and invalid logic.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79527321,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Correctly identifies build-system requirement despite conceptual confusion.",
+    "gold_reason": "Incorrect module path 'main:main' ignores user's package structure.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79872978,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 2
+    },
+    "margin": 0.333,
+    "stu_p": 0.75,
+    "stu_reason": "Directly answers initialization question with code evidence.",
+    "gold_reason": "Conflates stateless behavior with specific initialization query.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 78979600,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 0,
+      "B": 1
+    },
+    "margin": 1.0,
+    "stu_p": 0.65,
+    "stu_reason": "reformulate is more robust and idiomatic for dynamic formulas.",
+    "gold_reason": "Works but paste/as.formula is less robust for complex names.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79812697,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Fixes root cause: xargs quote stripping.",
+    "gold_reason": "Backticks don't stop xargs quote removal.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79252345,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 1,
+      "B": 1,
+      "C": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Accurate mechanism explanation, correct config context, no speculation.",
+    "gold_reason": "Correct core reason, but unverified isolation claim.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79443208,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 2,
+      "B": 1
+    },
+    "margin": 0.333,
+    "stu_p": 0.65,
+    "stu_reason": "Correct bubbling mechanism; A has invalid event name and syntax errors.",
+    "gold_reason": "Invalid event name; syntax error in Option 2 code.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79690357,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.55,
+    "stu_reason": "Uses native MultiEffect, though shadowScale version mismatch.",
+    "gold_reason": "Qt5Compat.GraphicalEffects unavailable in Qt 6.8.2.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79189667,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": -1
+    },
+    "margin": 1.0,
+    "stu_p": 0.95,
+    "stu_reason": "Correctly identifies JOBS_BY_PROJECT view for all users.",
+    "gold_reason": "Contains critical logic bug resetting counts in loop.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79003008,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 3,
+      "B": 2
+    },
+    "margin": 0.2,
+    "stu_p": 0.55,
+    "stu_reason": "Directly addresses column separation, despite deprecation.",
+    "gold_reason": "Post-hoc fix, ignores import configuration request.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79417803,
+    "gold": "C",
+    "stu": "D",
+    "vote": "C",
+    "vote_scores": {
+      "A": 0,
+      "B": 0,
+      "C": 4,
+      "D": 3
+    },
+    "margin": 0.143,
+    "stu_p": 0.45,
+    "stu_reason": "Best score, clean base R, correct logic.",
+    "gold_reason": "Most votes, but formatting issues and extra spaces.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79575314,
+    "gold": "B",
+    "stu": "A",
+    "vote": "B",
+    "vote_scores": {
+      "A": 1,
+      "B": 4
+    },
+    "margin": 0.6,
+    "stu_p": 0.65,
+    "stu_reason": "C++11/14 compliant, though hardcodes types instead of generic.",
+    "gold_reason": "Violates C++11/14 constraint using C++17/20 features.",
+    "title": "",
+    "tags": ""
+  },
+  {
+    "qid": 79730539,
+    "gold": "A",
+    "stu": "B",
+    "vote": "A",
+    "vote_scores": {
+      "A": 0,
+      "B": 0
+    },
+    "margin": 0.0,
+    "stu_p": 0.85,
+    "stu_reason": "Valid local build workflow; A invents unsupported SSH Maven features.",
+    "gold_reason": "Invents unsupported SSH protocol for Maven repositories and GitLab.",
+    "title": "",
+    "tags": ""
+  }
+]

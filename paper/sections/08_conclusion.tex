@@ -1,0 +1,56 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked a question that multi-agent papers rarely ask: which intermediate
+modules survive when they are made optional? Building a dual-mode system
+on a single 27B base with five distilled adapters, and evaluating it on three
+communities (Stack Overflow, CrossValidated, SemEval-2017 Qatar Living), two
+base models and a controlled generation intervention, we found that the
+answer is not ``all of them'' and not ``none of them'', but a criterion.
+
+We acknowledge upfront that this paper does not propose a new architecture
+or a new training method. Its contribution is the criterion itself and the
+evidence that supports it, across datasets, base models, communities and
+tasks. Most multi-agent systems papers default to more modules being better;
+none, to our knowledge, has systematically asked the reverse question with
+enough replication to be useful to system builders.
+
+The arbiter survives because it is the only module trained on the decision
+itself; removing it costs 26 points on CrossValidated and 4.6 on Stack
+Overflow. The critic survives only in a conditional form, injected where
+votes are uninformative. The profiler and the examiner do not survive:
+their information is recoverable from the input they are given, and their
+prose reports cost more than they return---the examiner's report is net
+negative, and its four repair paths all lose to deletion. On the
+generation side the same principle appears twice: showing verification
+reports beside the answer is the worst intervention we tested ($-1.47$ as
+run, $-1.96$ under a neutral rendering, $p{<}0.0001$, replicated at
+$n{=}300$, with the answer text held fixed), while a tool gate that
+rewrites the artifact is neutral and retrieval of community-verified cases
+helps slightly.
+
+A cross-encoder control trained on exactly our training split reaches
+0.6129 on Stack Overflow test, well below the vote baseline (0.6613) and
+the pipeline (0.7188, $p{=}8.4\times10^{-13}$), which rules out the
+reading that the label is easy or our numbers inflated. A zero-shot run
+on SemEval-2017 Task 3 reaches 89.76 Acc@1, above every in-domain-trained
+system published for that benchmark, which bounds transfer to a third
+community.
+
+The system that results is smaller than the one we started from and
+better: 0.7572 on CrossValidated at 78\% of the GPU cost, 0.7215 on held-out
+Stack Overflow against a vote baseline of 0.6613, and the same top-two
+configuration pattern on a second base model and a second community. The
+generalisable claim is that a module earns its inference cost only when it
+owns an exclusive, verifiable source \emph{and} can act on the artifact. A
+module can be a good teacher and a bad colleague; the ablation, not the
+training trajectory, is the instrument that tells the difference.
+
+What we claim is a pattern and a criterion, not a checkpoint. The
+top-two pattern and the deprecation of the full chain reproduce from a
+public 14B base on a second community, the cross-encoder control is
+trained from public weights on the released split, and the SemEval run
+requires none of our weights at all---any instruction model of comparable
+size can reproduce it. The released prompts, hyper-parameters, splits and
+per-item predictions let the recipe be retrained on open weights, even
+though the 27B base we report cannot itself be redistributed.

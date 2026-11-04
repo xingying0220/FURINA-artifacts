@@ -1,0 +1,162 @@
+\section{Evaluation Protocol}
+\label{sec:setup}
+
+\subsection{Accuracy and the vote baseline}
+
+For selection, a prediction is the letter ranked first, and it is correct
+iff that letter is the accepted answer's letter (\emph{implicit accuracy},
+Sec.~\ref{sec:label}). The vote baseline ranks by score; when several
+candidates tie for the top score, the tie is broken by the first letter in
+the anonymised alphabetical order. This rule is deterministic, so the
+baseline has no sampling variance and every comparison is paired at the
+question level.
+
+Because the interesting behaviour happens where the community signal
+fails, we also report a \emph{discordant-subset} statistic: among
+questions where the student's pick differs from the vote leader, the
+accuracy of each. A system that merely imitates votes has identical picks
+and is undefined on this subset; a system that adds information is correct
+much more often than the vote leader exactly here.
+
+For generation, correctness is not binary, so we use a blind score. The
+teacher model scores each artifact 1--10 against a fixed rubric without
+knowing which configuration produced it. Each question contributes
+C1--C5 and the accepted answer (the anchor), five scores in total, and
+analysis uses $\Delta=\text{score}(\text{config})-\text{score}(\text{C1})$
+within the same question. Pairing removes question difficulty, which
+dominates the raw score variance.
+
+\subsection{Exact tests, and how the $p$-values are computed}
+\label{sec:tests}
+
+All binary comparisons use \emph{paired} tests on the same items, because
+two systems evaluated on the same questions are not independent samples.
+For methods $A$ and $B$ let $n_{10}$ be the number of questions where $A$
+is correct and $B$ is wrong, and $n_{01}$ the reverse; questions where
+both agree drop out.
+
+\paragraph{McNemar.} Let $N=n_{10}+n_{01}$. Under the null hypothesis the
+two methods are exchangeable on discordant questions, so $n_{10}$ is a draw
+from $\mathrm{Binomial}(N,0.5)$. We report the \emph{exact} two-sided
+$p$-value
+\begin{equation}
+p = 2\min\bigl\{\Pr(X\le n_{10}),\Pr(X\ge n_{10})\bigr\},
+\end{equation}
+capped at 1. This is the exact McNemar test; the usual
+$\chi^2$ approximation is unnecessary and, with discordant counts in the
+tens to hundreds, slightly anti-conservative. Example: on Stack Overflow
+test, the student beats the vote baseline with $n_{10}{=}242$ and
+$n_{01}{=}135$ over $n{=}1{,}860$ questions; the binomial tail gives
+$p{=}3.9\times10^{-8}$.
+
+\paragraph{Sign test for generation.} Per-item score direction, C2 versus
+C1, produces $(17,243,40)$ ( better, worse, tie ) on $n{=}300$. Dropping ties leaves $n_{10}{=}17$
+and $n_{01}{=}243$; the same binomial formula with $n{=}260$ gives
+$p<10^{-4}$ (reported as $p{<}0.0001$). The sign test is used instead of a
+paired $t$-test on scores because the score scale is ordinal and its
+per-question noise is not Gaussian; the sign test uses only the direction
+of each pair.
+
+\paragraph{Confidence intervals.} Accuracy intervals have half-width
+$\approx 1.96\sqrt{\hat p(1-\hat p)/n}$, i.e.\ about 2.0 percentage points
+at $n{=}1{,}858$ and 2.1 points at $n{=}1{,}800$. We therefore treat
+differences below roughly 2 points as individually inconclusive and rely
+on paired tests, which remove the shared question variance, plus
+replication across datasets and base models.
+
+\paragraph{Multiplicity.} The ablation grid was not pre-registered as a
+single family. We therefore treat individual $p$-values in the grid as
+descriptive and foreground only claims that (i) are far below any
+reasonable correction threshold (the test-set and generation-side
+comparisons are at $10^{-7}$ or smaller) or (ii) replicate on
+CrossValidated, on the 14B base, and/or at a larger sample size. The one
+comparison that is neither strong nor replicated---removing A2 on Stack
+Overflow at $p{=}0.0504$---is flagged as marginal wherever it appears.
+This leaves four claims that the paper is willing to defend as
+established: the student beats votes on held-out Stack Overflow, the
+student beats its teacher, removing the arbiter collapses selection to
+the vote baseline, and exposing the verification reports lowers blind
+scores. Every other number in the grids is presented as a description of
+what happened in this configuration, not as a significance claim.
+
+\paragraph{Calibration.} We bin the arbiter's top $p_{\text{best}}$ into
+ten equal-width bins and compute
+$\mathrm{ECE}=\sum_b (n_b/n)\,|\mathrm{acc}_b-\mathrm{conf}_b|$, where
+$\mathrm{conf}_b$ is the mean confidence in bin $b$ and $\mathrm{acc}_b$
+the observed accuracy.
+
+\subsection{A cross-encoder control}
+\label{sec:xenc}
+
+The implicit-accuracy numbers have no external reference point: 0.72 could
+mean that the system is strong for this label or that the label is easy.
+To separate those readings we train a standard supervised ranker under
+exactly the conditions the pipeline sees. A \texttt{bert-base-uncased}
+cross-encoder \citep{devlin2019bert,nogueira2019passage} is trained on the
+same Stack Overflow training split used for the adapters, with each
+question expanded into one (question, candidate) pair per candidate and a
+pointwise binary target that is 1 for the community-accepted candidate and
+0 otherwise; it is scored with binary cross-entropy, 512-token
+longest-first truncation, two epochs, learning rate $2\times10^{-5}$,
+batch size 16, and a fixed seed. At test time the candidate with the
+highest score is the prediction, and the metric is the same top-1 letter
+match. Votes, candidate text, ordering and label therefore match the
+selection pipeline exactly, and the only differences are the architecture,
+the size of the base model (110M parameters versus 27B) and the fact that
+the cross-encoder sees all candidates in a single forward pass while
+\sysname{} routes them through four calls. This controls for dataset and
+label effects; it does not control for the pre-training corpus, and we
+describe it as a reference point rather than as a system we are
+comparing against. Table~\ref{tab:xenc} reports the result: on Stack
+Overflow test the cross-encoder reaches 0.6129, below the vote baseline
+(0.6613) and well below \sysname{} (0.7188, exact McNemar
+$n_{10}{=}281$, $n_{01}{=}478$, $p{=}8.4\times10^{-13}$), which rules out the
+reading that the label is easy or that our numbers are inflated by
+dataset-specific artefacts (Sec.~\ref{sec:xenc_results}).
+
+\subsection{The judge, and a bound on its bias}
+
+The judge is the same teacher model used for distillation, which risks a
+home-team bias in its absolute scores. We bound this two ways. First, all
+generation claims are \emph{paired} differences, so any constant bias
+cancels. Second, on A5-dev we replicated the C1-versus-accepted-answer
+comparison under a relative protocol with both presentation orders:
+the accepted answer wins 51 times, the student wins 23, and 16 pairs
+disagree in direction (sign test $p{=}0.0015$). The 17.8\% direction
+disagreement rate is a direct measurement of position sensitivity, and
+the conclusion (community-verified answers are better than the student's
+drafts) is the same under both protocols. This is why we describe the
+judge as a \emph{calibrated relative instrument} rather than an absolute
+quality oracle.
+
+\subsection{Implementation and cost accounting}
+\label{sec:impl}
+
+Selection runs with greedy decoding, temperature 0, at most 1{,}024 new
+tokens per module; generation uses at most 1{,}600. The base model is
+loaded once (mxfp4, about 14\,GB for 27B parameters, leaving room for the
+KV cache and one adapter on a 24\,GB card) and adapters are swapped per
+request. Retrieval uses
+BGE-M3 embeddings over the training pool with FAISS; on the select side
+the top three cases are appended to A4's input, on the generation side to
+A5's. The select-side ablation reuses cached stage outputs whenever the
+upstream inputs are unchanged, so a removal experiment changes one
+variable; a closed-form recomputation reproduces the original decisions
+with zero mismatches at $\tau{=}0.3$.
+
+GPU cost is measured from stage-cache modification times of cold runs on a
+single RTX 4090: 9.48 GPU-hours for \texttt{full} on 1{,}800
+CrossValidated questions (four calls per question), 7.37 GPU-hours for
+\texttt{woA2+a3route} (three calls per question). Generation costs one
+call per question plus retrieval; it is not included in the select-side
+cost figures.
+
+\subsection{Reproducibility}
+
+Every number in this paper is traceable to an artifact: per-item JSONL
+files for each configuration, stage caches, evaluation logs, and summary
+JSON files that hold the aggregate values and test statistics. All splits
+use seed 42; the payload builders, the router, the generation evaluation
+driver and the analysis scripts are versioned in the project repository.
+Appendix~\ref{app:provenance} maps each table and figure to the file it
+was computed from.

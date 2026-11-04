@@ -1,0 +1,83 @@
+# FURINA-artifacts
+
+Anonymous artifact for a double-blind submission. It contains every per-item
+artifact behind the reported numbers, the prompts that produced them, the
+aggregation scripts, and the paper source.
+
+Everything here can be recomputed without re-running a single forward pass:
+each table is a deterministic function of the JSONL files in this repository,
+and the mapping from table/figure to file is reproduced below.
+
+## Layout
+
+```
+paper_data/      aggregated JSON reports used verbatim in the text
+ablation/        per-item selection results (one row per question)
+a5gen/           per-item generation drafts, gate verdicts, blind judge scores
+multi_splits/    split definition and pair counts (seed 42)
+prompts/         system prompts for A1--A5 and the judge
+scripts/         aggregation, figure generation, and training code
+figs/            figures exactly as they appear in the paper (PNG)
+paper/           LaTeX source of the submission
+router_e2e_output.jsonl, gate_e2e.jsonl   end-to-end routing run
+```
+
+`dumps/` (1.1 GB of raw decoder caches) and the source parquet snapshots
+(415 MB) are **not** included; they are only needed to re-run inference, not
+to verify a number. A DOI-minted archival deposit will be made upon
+acceptance.
+
+## Artifact map
+
+| Quantity | File |
+|---|---|
+| Split sizes and pair counts | `multi_splits/split_summary.json` |
+| SO validation accuracies, CIs, McNemar, ECE | `paper_data/stats_suite.json`; per-item files in `ablation/` |
+| SO test result | `a5gen/student_combo_test_results.jsonl`; `paper_data/so_val_test_summary.json` |
+| CV candidate-size, vote and gold-letter distributions | `paper_data/cv_payloads_report.json` |
+| CV accuracies and disagreement subsets | `ablation/student_cv_*.jsonl`; `paper_data/cv_a4only_report.json` |
+| 14B replication | `ablation/student_cv14b_*.jsonl` |
+| Tau sweep, candidate strata, cost table | `paper_data/robustness_report.json` |
+| Generation scores (n=90, n=300) | `ablation/gates.jsonl`; `a5gen/gates_expand300.jsonl` |
+| Three-dimensional scores | `a5gen/gates_expand300_d3.jsonl` |
+| C2 format control (neutral rendering) | `a5gen/gates_neutral300.jsonl`; `paper_data/neutral_notes_report.json` |
+| A5-exp composition and leak audit | `paper_data/expand300_report.json`; `a5gen/records_expand300.jsonl` |
+| End-to-end routing | `router_e2e_output.jsonl`, `gate_e2e.jsonl`, `a5gen/gates_challenge450.jsonl`, `paper_data/challenge450_summary.json` |
+| Teacher and frontier baselines; A2 audit | `ablation/`; `scripts/_baseline_author_mcnemar.py` |
+| Teacher-correctness split | `paper_data/teacher_subset_report.json`; `scripts/teacher_val_trajectories.jsonl` |
+
+## Reproducing a table
+
+```bash
+python scripts/make_paper_figs.py          # regenerates every figure in figs/
+python scripts/_challenge450_summary.py    # 2x2 and sign test for Table "routing"
+python scripts/_teacher_subset.py          # teacher-correctness split
+python scripts/_baseline_author_mcnemar.py # baseline McNemar tests
+python scripts/eval_neutral_notes.py       # raw-vs-neutral difference
+```
+
+Conventions: accuracies are reported to four decimals and differences in
+percentage points to two; differences are computed from per-item booleans,
+not from rounded accuracies, so a table can disagree with a rounded column
+in the last digit.
+
+## Integrity
+
+`CHECKSUMS.md5` lists MD5 digests of the per-item JSONL files. The submission
+quotes the first eight hex characters for the larger files (for example
+`9dc99067` for `a5gen/student_combo_test_results.jsonl`); these match the
+first eight characters of the digests below.
+
+## What is deliberately absent
+
+- Raw Stack Exchange snapshots and model weights (redistribution terms, see
+  Sec. "Reproducibility" of the paper).
+- Human ratings: a 200-question, two-annotator set was collected but is
+  outside the scope of this submission; the generation results here are
+  evaluator-relative.
+
+## License
+
+Code and derived artifacts: CC BY 4.0 (see `LICENSE`). The underlying Stack
+Exchange content remains under CC BY-SA 4.0 and is only redistributed here in
+derived, aggregated form.

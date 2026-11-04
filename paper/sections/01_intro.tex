@@ -1,0 +1,160 @@
+\section{Introduction}
+\label{sec:intro}
+
+Community question-answering (CQA) sites such as Stack Overflow and CrossValidated
+face two workloads that look alike but are not. When a question already has
+several answers, the platform must \emph{rank} them and surface the one that
+actually solves the asker's problem. When a question has no answer, the platform
+must \emph{write} one. The two workloads share an input distribution and a notion
+of correctness---does the answer remove the asker's blocker?---but they admit
+different evidence, different failure modes, and different costs.
+
+The scale of the second workload is easy to underestimate. In our snapshot of
+207{,}280 Stack Overflow questions, 116{,}380 (56.0\%) carry a single answer and
+18{,}633 (9.0\%) carry an accepted answer, but 20{,}312 (9.8\%) carry several
+answers with \emph{no} accepted answer, and 52{,}415 (25.2\%) carry no answer at
+all. That is 72{,}727 questions---35\% of the corpus---on which community
+curation has failed, in one of two ways. \emph{No consensus:} of the 38{,}945
+multi-answer questions, 52.2\% never received an accepted answer, roughly
+15{,}000 of them were created in 2024--2025 and are mature rather than
+merely awaiting curation, and the median vote score across candidates is zero,
+so the incumbent signal (vote order) cannot separate them. Readers must read
+answers in vote order, askers can never close the question, and mutually
+contradictory answers are arbitrated by nobody. \emph{No answer:} one question
+in four is simply abandoned; these are long-tail, low-traffic questions that
+stay open for years while still being viewed, so the missing knowledge is
+demanded and the gap is permanent.
+
+Existing research mirrors the split rather than the failure. The answer-selection
+literature \citep{nakov2016semEval,zhang2022ccqa} assumes a fixed candidate set
+and trains ranking models over it. The answer-generation literature
+\citep{lewis2020rag,gao2023hyde} conditions on a question and retrieved context
+but ignores the candidates that the platform already has. Recent work on
+developer support covers the \emph{no-answer} form with adaptive
+Hypothetical-Document-Embedding retrieval \citep{lei2025rag}; as far as we can
+see, the \emph{no-consensus} form---several answers, no accepted one, votes
+uninformative---has not been studied as a serving problem, and no system
+addresses both forms with one deployment. A deployed platform must do both,
+and must decide which mode to invoke without an extra model call.
+Multi-agent pipelines are a natural implementation choice for such a system,
+yet their empirical record is uncomfortable: adding modules usually helps in
+the jointly-trained configuration, so ablations mostly confirm that every
+module contributes \citep{du2024debate}. What is missing is a study that asks
+the reverse question---which modules fail, why, and under what intervention---
+with enough statistical power and enough replication to be useful to system
+builders.
+
+This paper reports such a study. We build \sysname, a dual-mode system in which
+one base model (Qwen3.8-27B) serves five LoRA adapters: a profiler (A1), an
+examiner (A2), a critic (A3), an arbiter (A4), and a writer (A5). A deterministic
+router sends questions with at least two candidates to the A1--A4 arbitration
+chain and questions without candidates to the retrieval-plus-A5 generation
+chain. Every adapter is distilled from the same teacher pipeline
+(DeepSeek-Flash) by supervised fine-tuning on teacher trajectories, with
+rejection sampling removing teacher errors. The system is evaluated on two
+datasets that differ in community, time window, and candidate distribution
+(Sec.~\ref{sec:data}), and the select-side conclusions are replicated on a
+second base model.
+
+We organize the paper around three questions.
+\textbf{(Q1)} Does distillation transfer across domains and base models?
+\textbf{(Q2)} Which intermediate modules are worth their inference cost?
+\textbf{(Q3)} What property distinguishes a module that helps from one that
+hurts?
+
+Short answers. \textbf{(Q1)} Yes: the selector reaches 0.7188 on held-out
+Stack Overflow against 0.6613 for votes, and 0.7433 zero-shot on
+CrossValidated against 0.7072. \textbf{(Q2)} No---the full chain is not the
+best configuration: deleting the examiner and routing the critic to weak-vote
+questions gives the best or statistically tied best point estimate on both
+communities (0.7572 on CrossValidated at both base models, 0.7215 on Stack
+Overflow). \textbf{(Q3)} The property is a two-part criterion, stated below.
+On the generation side, exposing the examiner's and critic's reports beside an
+otherwise identical answer costs 1.47 points (Sec.~\ref{sec:a5results}),
+whereas rewriting the artifact is neutral. Sec.~\ref{sec:so_ablation} reports
+the full grid, the controls (a same-split cross-encoder, a zero-shot
+SemEval-2017 run, and a teacher-versus-student comparison), and the
+multiplicity correction.
+
+These outcomes share one explanation. An intermediate module is useful when it
+(i) owns information that is not recoverable from the raw input (an exclusive,
+verifiable source) and (ii) can convert that information into an action on the
+artifact (a decision, a rewrite, a gate) rather than into a prose report for a
+downstream reader. A2 owns no exclusive source (its checks can be re-derived
+from the answer text) and has no action outlet, so its report is a lossy
+re-encoding that anchors the arbiter; the effect is net negative and cannot be
+repaired by quoting rules, evidence gates, or tool injection (Sec.~\ref{sec:so_ablation}).
+A3 owns no exclusive source either, but its output can be \emph{routed}: it
+helps in weak-vote segments and hurts in strong-consensus segments, so a
+conditional gate extracts a small gain. A4 owns the only supervised decision
+signal and holds the action, so it is indispensable. A5 owns retrieved,
+community-verified cases and must produce a concrete answer, so it is useful
+when it is not overloaded with reports.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A criterion for keeping an intermediate module.} A module pays
+for itself only when it owns an \emph{exclusive, verifiable information
+source} and can convert it into an \emph{action on the artifact} rather than
+into prose. We state the criterion, place four modules and two negative cases
+in its 2$\times$2 (Table~\ref{tab:criterion}), and test each half separately:
+inject-only tooling has the source but no outlet and loses to deletion
+(0.7104 vs 0.7228), while a veto-only gate has a partial outlet and yields a
+partial gain (0.7137). This is the paper's primary contribution; the system
+is the vehicle for it.
+\item \textbf{A dual-mode system and its distillation checks.} One 27B base,
+five LoRA adapters, one deterministic router, serving both curation
+failures---selection where candidates exist without consensus (9.8\% of
+questions) and generation where no candidate exists (25.2\%). Reviewer
+adapters are trained independently of the writer, which removes the usual
+self-preference confound, and the student is correct on 54.9\% of the items
+where its teacher is wrong, so the gain is not trajectory copying
+(Sec.~\ref{sec:method}).
+\item \textbf{A module-level ablation with replication.} Paired inference-time
+ablations with exact tests on two communities and two base models; the
+top-two pattern and the deprecation of the full chain recur across all of
+them, and the arbiter alone accounts for the gain over votes (removing it
+drops CrossValidated selection to 0.4789, mechanically the vote baseline).
+No single removal survives a multiplicity correction, so we lean on the
+replication rather than on any one comparison
+(Secs.~\ref{sec:so_ablation}, \ref{sec:cv}, \ref{sec:route}).
+\item \textbf{A presentation experiment on the generation side.} Attaching
+verification reports to a byte-identical answer lowers its blind score by
+1.47 points ($-1.96$ in neutral prose), while artifact-level intervention is
+neutral; because the text is fixed, the effect is evaluator-relative and is
+measured rather than assumed (Sec.~\ref{sec:a5results}).
+\end{enumerate}
+
+Section~\ref{sec:guide} turns these into five deployment rules for system
+builders.
+
+\paragraph{Scope and honesty.}
+The criterion depends on \emph{votes as an external prior with identifiable
+failure segments}, which StackExchange provides, so our conclusions apply
+directly to StackOverflow-style communities where voting is the dominant
+quality signal. Vote-less settings (many Q\&A products, ticketing systems,
+enterprise knowledge bases) collapse to the no-consensus case where A4 must
+carry the decision alone; legal or medical Q\&A change what ``accepted''
+means, and we do not know whether the criterion survives the change of label.
+The multi-candidate regime ($\ge$5 candidates, where accuracy drops to
+0.59--0.63) is covered by one dataset. We state this upfront rather than
+hiding it in a limitations section. As future validation we plan a
+vote-masked control---hiding votes on held-out items to emulate a vote-less
+platform---and a pilot on a licensed specialist forum; neither is in this
+paper.
+
+We also acknowledge that this paper does not propose a new architecture or a
+new training method: its contribution is the criterion and its evidence.
+All accuracies are \emph{implicit} (top-ranked letter against the
+community-accepted answer), a strong but imperfect proxy
+(Sec.~\ref{sec:limits}). We do not benchmark against in-domain-trained
+ranking systems, which are trained per site and use a different label
+protocol; the references a platform would actually deploy---votes, the
+teacher pipeline, and frontier zero-shot models---are what we compare against,
+and per-item artifacts are released so future systems can be compared on
+identical items. The ablation grid is exploratory on validation; the held-out
+test was evaluated once under a pre-declared configuration; CrossValidated and
+the 14B base are replication sets. Four comparisons survive a multiplicity
+correction and carry the argument; the rest of the grid describes what
+happened under each configuration, and we ask the reader to accept the
+pattern rather than any single comparison.

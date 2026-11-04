@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "qid": 79266971,
+  "gold": "A",
+  "scores": {
+   "A": 0,
+   "B": 6
+  },
+  "dates": {
+   "A": "2024-12-11",
+   "B": "2024-12-10"
+  },
+  "top_vote_letter": "B",
+  "vote_gap": 6,
+  "p1": 0.7,
+  "p2": 0.3,
+  "margin": 0.4,
+  "n_cands": 2,
+  "q_title": "",
+  "q_date": "2024-12-10",
+  "q_score": -9,
+  "q_views": 121
+ },
+ "user_text": "Title: std::map comparison behave weirdly\nTags: <c++><stdmap>\nQuestion body:\nRecently, I've been working on a Leetcode problem. In this problem, I tried to create a `std::map<string, int>` and instead of comparing the string based on alphabetical order, I want to compare them based on their lengths. However, the map ends up having weird entries count.\n\n```\nint maximumLength(string s) {\n int n = (int)s.length(); \n auto comp = [&](const string& s1, const string& s2) { return (int)s1.length() < (int)s2.length(); };\n map<string, int, decltype(comp)> msi(comp);\n // map<string, int, LengthComparator> msi;\n for (auto i = 0; i < n; i++) {\n for (auto j = 1; j < n - i + 1; j++) {\n string tmp = s.substr(i, j);\n cout << tmp << endl;\n msi[tmp] += 1;\n }\n debug(msi);\n }\n int res = -1;\n for (auto it = rbegin(msi); it != rend(msi); it++) {\n cout << it->first << \" \" << it->second << endl;\n // if (it->second >= 3) {\n // res = (int)it->first.length();\n // break;\n // }\n }\n return res;\n}\n\nint32_t main() {\n \n string input{\"abcdef\"};\n cout << maximumLength(input) << endl;\n\n return 0;\n}\n\n```\n\nThe output:\n\n```\na\nab\nabc\nabcd\nabcde\nabcdef\n[msi] = [{(\"a\",1),(\"ab\",1),(\"abc\",1),(\"abcd\",1),(\"abcde\",1),(\"abcdef\",1)}]\nb\nbc\nbcd\nbcde\nbcdef\n[msi] = [{(\"a\",2),(\"ab\",2),(\"abc\",2),(\"abcd\",2),(\"abcde\",2),(\"abcdef\",1)}]\nc\ncd\ncde\ncdef\n[msi] = [{(\"a\",3),(\"ab\",3),(\"abc\",3),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\nd\nde\ndef\n[msi] = [{(\"a\",4),(\"ab\",4),(\"abc\",4),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\ne\nef\n[msi] = [{(\"a\",5),(\"ab\",5),(\"abc\",4),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\nf\n[msi] = [{(\"a\",6),(\"ab\",5),(\"abc\",4),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\nabcdef 1\nabcde 2\nabcd 3\nabc 4\nab 5\na 6\n-1\n\n```\n\nThere's no way there are 6 `a`'s in my string. So, I wonder where it went wrong. If I remove the `comp` function it behaves as expected.\n\nI'm using C++23 (Leetcode default). I tried to run with C++14 onward, but same problem.\n\nCandidates (anonymized; votes, time, order and length carry no meaning and must be ignored):\n[Candidate A]\n(here is the essence of my original comment posted as an answer, as requested)\n\nYour custom comparator is not able to distinguish between two strings of the same length, because nowhere do you compare the actual contents of the string.\n\nFor ordered containers, the definition of equality is `!comp(x, y) && !comp(y, x)`. In other words: when neither `x` or `y` is less than the other, they are deemed equal.\n\nThat means every string of the same length will resolve to the same map node, and the key for that node will be whatever string resulted in the node being created. That's why you're seeing a count of 6 for `\"a\"` and so on. It's not that you encountered `\"a\"` 6 times, but you did encounter 6 strings of length 1.\n\nHere is how you can define an ordering that uses length as the primary criteria, followed by content as the secondary criteria:\n\n```\nauto comp = [](const string& s1, const string& s2) {\n return s1.length() < s2.length()\n || s1.length() == s2.length() && s1 < s2;\n};\n\n```\n\n[Candidate B]\nYour code works as expected -- your comparator compares strings (solely) based on the length, so any two strings of the same length will compare equal, regardless of the string contents.\n\nAs a result, your map ends up holding counts of occurences of any string with a given length, where the key stored is just the first string of that length seen. You have 6 strings of length 1, the first of which is `\"a\"`, so you get a count of 6 with it. Similarly, you have 5 strings of length 2, the first of which is `\"ab\"`.",
+ "cand_map": {
+  "A": 79270350,
+  "B": 79267031
+ },
+ "accepted": 79270350,
+ "trajectory": {
+  "profile": {
+   "intent_type": "bug_fix",
+   "version_constraints": [
+    "C++23",
+    "C++14 onward"
+   ],
+   "success_criteria": "Understand why std::map with length-only comparator produces wrong counts and how to fix it",
+   "xy_problem_suspected": false,
+   "evidence": "instead of comparing the string based on alphabetical order, I want to compare them based on their lengths",
+   "confidence": "high"
+  },
+  "examinations": {
+   "A": {
+    "code_verifiable": "pass",
+    "issues": [],
+    "version_consistency": "version-agnostic, correct"
+   },
+   "B": {
+    "code_verifiable": "pass",
+    "issues": [],
+    "version_consistency": "version-agnostic, correct"
+   }
+  },
+  "critiques": {
+   "A": {
+    "scores": {
+     "A": 3,
+     "B": 3,
+     "C": 4,
+     "D": 4,
+     "E": 3,
+     "F": 3
+    },
+    "evidence": {
+     "C": "explains equivalence rule !comp(x,y)&&!comp(y,x)",
+     "D": "provides corrected comparator with tie-break"
+    },
+    "top_concern": "None significant; thorough and includes fix"
+   },
+   "B": {
+    "scores": {
+     "A": 3,
+     "B": 3,
+     "C": 3,
+     "D": 2,
+     "E": 3,
+     "F": 3
+    },
+    "evidence": {
+     "D": "no fix or corrected comparator provided"
+    },
+    "top_concern": "Explains cause but offers no solution"
+   }
+  },
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 0.7,
+    "reason": "Explains cause and supplies corrected comparator"
+   },
+   {
+    "candidate": "B",
+    "p_best": 0.3,
+    "reason": "Correct diagnosis but lacks fix"
+   }
+  ],
+  "disputed": false,
+  "dispute_reason": ""
+ },
+ "cand_bodies": {
+  "A": {
+   "answer_id": 79270350,
+   "body": "<p><em>(here is the essence of my original <a href=\"https://stackoverflow.com/questions/79266971/stdmap-comparison-behave-weirdly/79270350#comment139777981_79266971\">comment</a> posted as an answer, as requested)</em></p>\n<p>Your custom comparator is not able to distinguish between two strings of the same length, because nowhere do you compare the actual contents of the string.</p>\n<p>For ordered containers, the definition of equality is <code>!comp(x, y) &amp;&amp; !comp(y, x)</code>. In other words: when <em>neither</em> <code>x</code> or <code>y</code> is less than the other, they are deemed equal.</p>\n<p>That means every string of the same length will resolve to the same map node, and the key for that node will be whatever string resulted in the node being created. That's why you're seeing a count of 6 for <code>&quot;a&quot;</code> and so on. It's not that you encountered <code>&quot;a&quot;</code> 6 times, but you <em>did</em> encounter 6 strings of length 1.</p>\n<p>Here is how you can define an ordering that uses length as the primary criteria, followed by content as the secondary criteria:</p>\n<pre><code>auto comp = [](const string&amp; s1, const string&amp; s2) {\n    return s1.length() &lt; s2.length()\n        || s1.length() == s2.length() &amp;&amp; s1 &lt; s2;\n};\n</code></pre>\n"
+  },
+  "B": {
+   "answer_id": 79267031,
+   "body": "<p>Your code works as expected -- your comparator compares strings (solely) based on the length, so any two strings of the same length will compare equal, regardless of the string contents.</p>\n<p>As a result, your map ends up holding counts of occurences of any string with a given length, where the key stored is just the first string of that length seen.  You have 6 strings of length 1, the first of which is <code>&quot;a&quot;</code>, so you get a count of 6 with it.  Similarly, you have 5 strings of length 2, the first of which is <code>&quot;ab&quot;</code>.</p>\n"
+  }
+ }
+}

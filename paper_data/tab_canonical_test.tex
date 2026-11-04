@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+System & Acc & $\Delta$ vs votes & $n_{10}/n_{01}$ (canonical vs full) & $p$ \\
+\midrule
+\texttt{woA2+a3route} & \textbf{0.7215} & $+6.0\pp$ & 33/28 & 0.6089 \\
+full chain & 0.7188 & --- & --- & --- \\
+votes & 0.6613 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Stack Overflow test ($n{=}1{,}860$) for the canonical
+\texttt{woA2+a3route} configuration. This configuration was selected on
+the validation grid, so the row is a post-selection check rather than an
+unbiased held-out estimate; the pre-declared full chain is the held-out
+number. $n_{10}/n_{01}$ counts questions where the canonical variant is
+right and the full chain wrong (or the reverse), and $p$ is the exact
+McNemar test on those discordant pairs.}
+\label{tab:canonical_test}
+\end{table}

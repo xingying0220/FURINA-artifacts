@@ -1,0 +1,108 @@
+{
+ "QuestionId": 79144840,
+ "meta": {
+  "title": "Accessing Main-Actor isolated properties from a nonisolated, synchronous context?",
+  "tags": "<swift><swift-concurrency><swift6>",
+  "score": 6,
+  "views": 4577,
+  "date": "2024-10-31",
+  "answer_count": 0,
+  "body_text": "I'm trying to migrate the code of an old github project to Swift6 language and I'm facing the following issue:\n\nI have a nonisolated, non mainactor class that uses a `MPVolumeView`, whose initialiser is main actor isolated. This means that the following code results in an error in Swift 6:\n\n```\ninternal final class MyClass: Sendable {\n private let volumeView: MPVolumeView = .init(frame: zero)\n}\n\n```\n\nSo in an attempt to fix, I mark this property as @MainActor:\n\n```\ninternal final class MyClass: Sendable {\n @MainActor private let volumeView: MPVolumeView = .init(frame: zero)\n}\n\n```\n\nThis solves the warning but forces main-actor isolation whenever I need to access `volumeView` or any of its property.\n\nNow say that I want to forward `volumeView` properties:\n\n```\ninternal final class MyClass: Sendable {\n @MainActor private let volumeView: MPVolumeView = .init(frame: zero)\n\n internal var isAirPlayConnected: Bool {\n get async {\n let result = await self.volumeView.isWirelessRouteActive\n return result\n }\n }\n}\n\n```\n\nThis way I can forward the `volumeView.isWirelessRouteActive` without forcing main-actor isolation (which I don't want to).\n\nAssume that I need to access this property whose getter is marked as `async` from a synchronous context that I can't change to be asynchronous in any way. For example inside a `deinit { }` block or inside a delegate method (for example `UIScrollViewDelegate` or `UIPageViewControllerDelegate`).\n\nWhat I tried was the following:\n\n```\nlet taskLock = DispatchSemaphore(value: 0)\nTask { @MainActor in\n await someAsyncMethodThatUsesAsyncGetter()\n taskLock.signal()\n}\n \ntaskLock.wait()\n\n```\n\nThe unfortunate occurrence with this method is that when called from the main thread (that is my use case), it results in a deadlock, since the thread waits for a signal that should come from another task running on the same thread.\n\nSo what's the correct way to handle this kind of situation when migrating code from Swift 5 to Swift 6?"
+ },
+ "a1_traj": {
+  "profile": {
+   "intent_type": "how_to",
+   "version_constraints": [
+    "Swift 6"
+   ],
+   "success_criteria": "Synchronously read a @MainActor-isolated property from a nonisolated sync context (deinit, delegate) without deadlock",
+   "xy_problem_suspected": true,
+   "evidence": "from a synchronous context that I can't change to be asynchronous",
+   "confidence": "high"
+  },
+  "examinations": {},
+  "critiques": {},
+  "ranking": [],
+  "disputed": false,
+  "dispute_reason": "no candidates provided"
+ },
+ "draft": "Assuming you want to read a `@MainActor`-isolated property from a synchronous, nonisolated context (a `deinit` or a delegate callback) without deadlocking the main thread.\n\n**What is happening**\n\n`Task { @MainActor in ... }` enqueues work onto the main actor's executor, but if you are already running on the main thread, that executor cannot make progress while your synchronous code blocks it with `DispatchSemaphore.wait()`. The main thread is both the thing waiting and the only thread that could satisfy the wait, so it deadlocks. There is no way to synchronously *await* main-actor work from the main thread itself; you must either not block, or read the value without crossing an actor boundary.\n\n**Fix**\n\n```swift\nimport UIKit\nimport MediaPlayer\n\ninternal final class MyClass: Sendable {\n\n    // Keep the view main-actor isolated, since MPVolumeView's init is @MainActor.\n    @MainActor private let volumeView: MPVolumeView = .init(frame: .zero)\n\n    // Cache the value you need on the nonisolated side.\n    // `nonisolated(unsafe)` is the Swift 6 escape hatch for a stored property\n    // that you guarantee is only touched in a safe way (see \"Why it works\").\n    nonisolated(unsafe) private var _isAirPlayConnected: Bool = false\n\n    // Nonisolated, synchronous accessor — safe to call from deinit / delegates.\n    internal var isAirPlayConnected: Bool {\n        return _isAirPlayConnected\n    }\n\n    // Refresh the cached value from a context that is allowed to await.\n    // Call this from viewDidLoad / viewWillAppear / a KVO or notification\n    // callback that is already async-capable, NOT from deinit.\n    @MainActor\n    internal func refreshAirPlayState() async {\n        let result = await self.volumeView.isWirelessRouteActive\n        self._isAirPlayConnected = result\n    }\n}\n```\n\nIf you genuinely cannot restructure the call site and must read the value synchronously from a nonisolated context, the only deadlock-free option is to *not* hop to the main actor at all — read a value that was already published to a nonisolated location:\n\n```swift\nimport UIKit\nimport MediaPlayer\nimport os\n\ninternal final class MyClass: Sendable {\n\n    @MainActor private let volumeView: MPVolumeView = .init(frame: .zero)\n\n    // A lock-protected box readable from any thread without awaiting.\n    private let state = OSAllocatedUnfairLock(initialState: false) // unverified: OSAllocatedUnfairLock availability/API shape not covered by retrieved cases\n\n    internal var isAirPlayConnected: Bool {\n        return state.withLock { $0 }\n    }\n\n    @MainActor\n    internal func refreshAirPlayState() async {\n        let result = await self.volumeView.isWirelessRouteActive\n        state.withLock { $0 = result }\n    }\n}\n```\n\n**Why it works**\n\nThe deadlock comes from blocking the main thread while waiting on work that the main actor can only run *on* the main thread. By moving the read of `volumeView.isWirelessRouteActive` out of the synchronous path and into an `async`/`@MainActor` refresh that runs when the main thread is free, the synchronous accessor only ever touches a plain stored value that carries no actor isolation, so `deinit` and delegate callbacks can read it without hopping actors. `nonisolated(unsafe)` (or a lock-protected box) is what lets that cached value live on a `Sendable` class without the compiler rejecting it; you are responsible for ensuring the write happens-before the read, which the `@MainActor` refresh method plus your call-site ordering provides. Note that `deinit` cannot `await`, so any value you need there must already have been cached before deallocation — there is no supported way to synchronously pull a fresh main-actor value from `deinit`.",
+ "review_traj": {
+  "profile": {
+   "intent_type": "how_to",
+   "version_constraints": [
+    "Swift 6"
+   ],
+   "success_criteria": "Read @MainActor-isolated property synchronously from nonisolated context without deadlock",
+   "xy_problem_suspected": true,
+   "evidence": "correct way to handle this kind of situation when migrating code from Swift 5 to Swift 6",
+   "confidence": "high"
+  },
+  "examinations": {
+   "A": {
+    "code_verifiable": "unverifiable",
+    "issues": [
+     "Truncated; cannot verify full solution",
+     "nonisolated(unsafe) cache may be stale"
+    ],
+    "version_consistency": "Swift 6 syntax consistent"
+   }
+  },
+  "critiques": {
+   "A": {
+    "scores": {
+     "A": 4,
+     "B": 3,
+     "C": 4,
+     "D": 3,
+     "E": 4,
+     "F": 3
+    },
+    "evidence": {
+     "A": "Explains deadlock mechanism directly",
+     "C": "Explains why main thread deadlocks",
+     "E": "Offers cache alternative approach"
+    },
+    "top_concern": "Cached value may be stale; deinit read unsafe"
+   }
+  },
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 1.0,
+    "reason": "Only candidate; explains deadlock and offers cache workaround"
+   }
+  ],
+  "disputed": false,
+  "dispute_reason": ""
+ },
+ "gate": {
+  "score": 5,
+  "pass": false,
+  "blockers": [
+   "Draft truncated; solution incomplete",
+   "Cached value may be stale",
+   "nonisolated(unsafe) read in deinit unsafe"
+  ],
+  "reason": "Explains deadlock well but solution truncated and cache staleness unresolved."
+ },
+ "tokens": {
+  "a1": {
+   "prompt": 997,
+   "completion": 121
+  },
+  "a5": {
+   "prompt": 1018,
+   "completion": 861
+  },
+  "review": {
+   "prompt": 1522,
+   "completion": 301
+  },
+  "gate": {
+   "prompt": 1010,
+   "completion": 64
+  }
+ },
+ "model": "deepseek-flash"
+}

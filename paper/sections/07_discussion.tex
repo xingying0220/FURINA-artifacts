@@ -1,0 +1,364 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{A criterion for keeping an intermediate module}
+
+The results admit a compact rule. An intermediate module pays for itself
+when two conditions hold jointly:
+\begin{enumerate}
+\item \textbf{Exclusive, verifiable source.} The module must consume
+information that is neither in the raw input nor reliably recoverable from
+it, and that information must be checkable against something outside the
+model (a compiler, a syntax tree, a library index, a retrieved solved
+case, or a community label).
+\item \textbf{Action outlet.} Its output must be convertible into an
+action on the artifact---a decision, a rewrite, a veto---rather than into
+prose for another model to read.
+\end{enumerate}
+The four modules in our system occupy the four cells of this 2$\times$2
+(Table~\ref{tab:criterion}), and the measured contributions line up with
+the cells.
+
+\begin{table*}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}
+                 >{\raggedright\arraybackslash}p{0.36\textwidth}
+                 >{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+ & \textbf{Has an action outlet} & \textbf{No action outlet} \\
+\midrule
+\textbf{Exclusive source} &
+A4 arbiter (supervised); A5 with retrieval & --- (none in our system) \\
+\textbf{No exclusive source} &
+A3 critic (routed only); tool gate & A1 profiler; A2 examiner; A3 critic (always on); C2 report exposure \\
+\bottomrule
+\end{tabular}
+\caption{The criterion, with each module placed by its measured behaviour.
+A4 and retrieval-backed A5 are positive; A3 is positive only when routed;
+A1 and A2 are neutral or negative; report exposure is strongly negative.}
+\label{tab:criterion}
+\end{table*}
+
+\paragraph{A2: no source, no outlet, negative---and the repairs confirm why.}
+A2's checks are re-derivable from the answer text (80.7\% of its verdicts
+add nothing), its \texttt{fail} verdicts are mostly unverifiable (82\%),
+and its output is a prose report that the arbiter reads. The report
+therefore can only hurt: it compresses the answer into a judgement, loses
+the evidence that would allow the arbiter to disagree, and anchors the
+arbiter on a verdict that is wrong 13.8\% of the time even on the gold
+candidate.
+
+The strongest evidence is that \emph{every repair we tried failed to beat
+deletion}, and the pattern of failures maps onto the two halves of our
+criterion. \texttt{a2guard} (evidence gate) fixes neither half---still a
+prose report with no new source---and reaches 0.7126, 1.02 points below
+deletion (0.7228). \texttt{a2probe} (narrower scope) also fixes neither
+half, reaching 0.7169, still 0.59 points below deletion.
+
+\texttt{a2tool} and \texttt{a2tool\_gate} are the revealing pair.
+We replaced A2's LLM-written prose report with a deterministic static
+verification pipeline (Python AST parsing for syntax errors, plus
+regex-based language-defect detection across twelve languages) that emits
+per-candidate verdicts of \texttt{static\_defect},
+\texttt{checked\_clean}, or \texttt{unverifiable}. Two configurations
+test exactly one half of the criterion each.
+
+\texttt{a2tool} (\emph{inject-only}) feeds the tool verdicts into A2's
+LLM prompt but leaves A2's output channel unchanged---the LLM still
+writes a prose examination report that downstream stages read. This gives
+the module an \emph{exclusive, verifiable source} (tool output is
+deterministic and independently checkable) but \emph{no action outlet}:
+the tool verdict never acts on an artifact; it is context for an LLM that
+still writes prose. The criterion predicts this should not help. Result:
+0.7104, slightly below the full chain (0.7115) and 1.24 points below
+deletion (0.7228). The half-fix is insufficient.
+
+\texttt{a2tool\_gate} (\emph{inject + gate}) adds the missing outlet in
+partial form: if A2's LLM emits a \texttt{fail} verdict for a candidate
+that the tool found \texttt{checked\_clean}, the gate demotes the LLM's
+verdict to \texttt{unverifiable} before A3 sees it. The tool cannot
+\emph{promote} a candidate to \texttt{pass} on its own; it can only
+\emph{veto} an LLM-emitted fail that lacks tool evidence. The criterion
+predicts that a partial outlet should produce a partial improvement, not
+match deletion. Result: 0.7137 (+0.22 over full, $-0.91$ vs deletion),
+exactly where a half-outlet should land.
+
+\texttt{woA2} is the only intervention that removes both halves at once,
+and it is the only one that works (0.7228, +1.13 over full). No prompt
+rewrite, evidence gate, scope narrowing, or tool injection can compensate
+for the absence of a genuine action outlet. This is why we frame the
+criterion as retroactively predictive: the four repair experiments were
+designed before the criterion was written, and every one of them landed
+exactly where the criterion says it should land---from the complete
+failure of inject-only tooling to the partial success of a
+veto-only gate.
+
+\paragraph{A3: no source, but a usable outlet when the prior is weak.}
+A3's six-axis critique is also derivable from the answer text, so it has
+no exclusive information. Its value comes from \emph{timing}: when votes
+are informative, the community has already made the decision and A3's
+critique is noise; when votes are uninformative (all zeros or a tie),
+A3's critique is the only analysis available, and its within-segment
+counterfactual is $+5.2$ points. This is why the useful form of A3 is a
+conditional injection keyed on an observable property of the input, not a
+better prompt.
+
+\paragraph{A4: the only supervised decision, hence the only
+irreplaceable module.} A4 is trained on the decision itself, and the
+ablation shows what happens without it: the system falls back to the vote
+leader and drops to 0.4789 on CrossValidated. The asymmetry is stark---
+the other modules are trained on teacher \emph{analysis}, A4 on teacher
+\emph{decisions}---and it explains why the removal of A4 is an order of
+magnitude larger than any other effect in the grid. The hard vote router
+is a complement, not a substitute: it is accurate where consensus exists
+and silent where it does not.
+
+\paragraph{A5 and retrieval: new content, and it must enter the artifact.}
+The generation results obey the same criterion from the other side.
+Retrieval supplies community-verified cases, i.e.\ content that is not in
+the question, and the writer must turn it into an answer: a small but
+reliable gain (0.27 points). The tool gate has an exclusive source and an
+action outlet, yet its net effect is zero, because the action is
+performed by the same model that produced the defect; the gate can
+identify a problem but cannot guarantee a better repair. Report exposure, C2, fails both conditions: the reports carry no new
+information and their only outlet is the reader's view of the answer. It is
+the largest negative effect we measure ($-1.47$ as run, $-1.96$ when the
+same findings are rendered as neutral prose), and it is the one result
+whose magnitude is a property of the evaluator rather than of the artifact,
+because the artifact does not change.
+
+\subsection{Why this differs from the usual multi-agent ablation}
+
+Jointly trained pipelines report that every module helps, because the
+modules' prompts and outputs co-adapt. Our training recipe is fixed and
+shared, and the ablations are performed at inference time; the question
+is not whether the modules were useful during training (they were---they
+produced the trajectories), but whether they are useful during inference.
+The distinction explains an apparent paradox in our own data: A2 is
+essential to \emph{training} (the teacher trajectory contains its
+examinations, and the student learns from them) while being harmful at
+\emph{inference}. Distillation moves information from the trajectory into
+the weights; keeping the module at inference adds a lossy copy of
+information that is already in the weights. This is, in our view, the
+general lesson for distilled multi-module systems: a module can be a
+good teacher and a bad colleague.
+
+\subsection{Practical guidance}
+\label{sec:guide}
+
+For a system builder facing a similar pipeline, the results translate into
+five rules:
+\begin{enumerate}
+\item Keep the module that owns the supervised decision. Removing it costs
+tens of points; nothing else comes close.
+\item Delete modules whose output a competent reader of the input could
+reconstruct. Measure this with a paired ablation, not with feature
+importance: a feature can look important and still be harmful.
+\item If a source-free module has a useful segment, condition it on an
+observable property of the input rather than on its own confidence. Our
+condition---``votes are uninformative''---is computable before any model
+runs.
+\item Keep hard rules for priors you trust and let the model handle the
+rest. The router's threshold and the prompt's consensus band are the same
+number, so the two mechanisms cannot disagree.
+\item On the generation side, pass \emph{content} into the prompt and pass
+\emph{decisions} through the artifact. Reports are neither.
+\end{enumerate}
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\paragraph{The label is a proxy.} Implicit accuracy measures agreement
+with the asker's choice, not correctness. It cannot establish that the
+system produces better answers than the community, only that it predicts
+the community's choice better than votes do. On questions where the
+accepted answer is wrong, a correct student prediction is counted as an
+error. We therefore never claim superiority over human answers on
+selection; the generation comparison against the anchor is a quality
+claim, and it goes the other way (the accepted answer wins).
+
+\paragraph{Judge bias.} The generation judge is the same teacher model
+used for distillation, and a judge-preference account of the
+generation-side magnitudes cannot be ruled out. We did not run a human
+evaluation, and the 1--10 scale is ordinal. However, two design choices
+bound this threat considerably.
+
+First, every comparison is \emph{paired on the same items}. For C2
+(report-exposure) the judge scores the same draft twice---once alone
+(C1) and once with reports attached---on the same rubric, in a randomised
+order. A systematic judge preference for conciseness, depth, code style,
+or any other answer feature \emph{other than} report exposure affects
+both versions equally and cancels in the paired difference. The only
+bias that survives is one that the judge exercises specifically because
+it sees verification reports alongside the answer. That is the anchor
+effect we hypothesise, not an artefact.
+
+Second, we ran a format control (Sec.~\ref{sec:a5results}): the same C1
+draft with reports rendered as neutral prose (four short natural-language
+lines, not raw JSON) produces a \emph{larger} penalty ($-1.96$ vs
+$-1.47$), and the two renderings themselves differ by only $-0.49$
+(95\% CI $[-0.56,-0.42]$). This directly rules out the alternative that
+the judge simply dislikes the format we chose; if anything, the raw JSON
+dampens the effect.
+
+Documented anchoring and position effects in LLM judges
+\citep{zheng2023judge,wang2024fair} are real concerns, but they predict
+effects proportional to the strength of the anchor and consistent across
+presentation orders. Our finding---a byte-identical answer that loses
+1.47 points when reports are shown, loses even more in a neutral
+format---is exactly what an anchoring account predicts and hard for a
+pure preference account to explain. The selection-side result (A2 is net
+negative) rests on ground-truth community-accept labels rather than a
+judge, so it is unaffected by this bound.
+
+\paragraph{Reproducibility without the base weights.} The 27B base cannot
+be redistributed, so an independent group cannot rerun our 27B numbers
+bit-for-bit, and the teacher is likewise an external service. Three
+substitutes are in the paper: the 14B path is trained from a public
+checkpoint and reproduces the configuration pattern; the cross-encoder
+control is trained from \texttt{bert-base-uncased} on the released
+training split (Sec.~\ref{sec:xenc}) and reaches 0.6129 on the same test
+items; and the SemEval-2017 zero-shot run (Sec.~\ref{sec:semeval})
+requires \emph{no} weights of ours---any instruction-tuned model of
+comparable size can map the threads to our payload format and reproduce
+the 89.76 Acc@1. Combined with per-item predictions for every
+configuration, this lets a reader check every comparison and retrain the
+pipeline on open weights; it does not let a reader verify the 27B
+accuracies themselves, and we do not claim that it does.
+
+\paragraph{One training run per configuration.} All adapters were trained
+once with seed 42. The reported differences between configurations are
+inference-time ablations of fixed adapters, so they are paired and do not
+include training variance; decoding is greedy at temperature 0, so the
+paired comparisons carry no sampling noise either. What is unmeasured is
+\emph{training} variance: a second seed could move the absolute
+accuracies, and it is the configuration \emph{ordering} that our argument
+rests on, so a seed-induced swap of two adjacent configurations would
+weaken the claim. We did not run multiple seeds, but three independent
+training tracks bound the risk: the original 27B run on Stack Overflow,
+the 27B run on CrossValidated (zero-shot transfer), and the 14B rerun on
+CrossValidated. The top-two configuration pattern (\texttt{woA2+a3route}
+or \texttt{a4only}) and the \texttt{woA4} collapse survive all three,
+which is a stronger bound than multiple seeds on a single split. Claims
+about the training recipe (e.g.\ that rejection sampling is better than
+not filtering) rest on a single run and should be read as such.
+
+\paragraph{Dataset scope.} CrossValidated is a statistics community with
+small candidate sets (78.5\% have two candidates) and a 2019--2021 window.
+The zero-shot transfer is therefore demonstrated for a domain with easy
+candidate structure and a temporal shift; the multi-candidate regime,
+where Stack Overflow accuracy drops to 0.59--0.63, is not covered by a
+second dataset. The \texttt{a4only} configuration has since been run on
+CrossValidated (0.7528, second of eight, tied with the best at
+$p{=}0.456$), so the claim that \texttt{woA2+a3route} is the best
+CrossValidated configuration now covers the full grid; the residual gap
+is that the multi-candidate regime itself is covered by only one
+dataset.
+
+\paragraph{Community scope.} Both training datasets are StackExchange
+communities, and the SemEval-2017 run is a third community but still a
+forum-style CQA site. The mechanism this paper relies on---votes as an
+external prior with identifiable failure segments---presupposes a platform
+that \emph{has} votes. Sites without them (many Q\&A products, ticketing
+systems, and enterprise knowledge bases) reduce to the no-consensus case
+with no prior at all, where A4 must carry the decision alone; domains with
+high stakes and expert disagreement (legal and medical Q\&A) additionally
+change what ``accepted'' means, and we do not know whether the criterion
+we identify (exclusive, verifiable source plus action on the artifact)
+survives the change of label. We therefore claim the mechanism for
+StackExchange-style communities and mark legal, medical and vote-less
+settings as open; no experiment in this paper tests them.
+
+\paragraph{Generation scope.} The generation quality scores come from one
+judge family, the teacher model used for distillation, so the absolute
+magnitudes are \emph{evaluator-relative} and only a human rating can fix
+them. We designed a 200-item blind set (student's clean answer versus the
+community-accepted answer, two independent annotators, 20 overlapping items
+for inter-rater agreement), but those ratings are not part of this
+submission, so no human-score claim is made here. Two properties keep the
+\emph{comparison} valid nonetheless. First, every comparison is paired on
+identical items: C2 shows the same draft with and without reports, so any
+judge preference for length, depth or style cancels in the paired
+difference, leaving only a bias triggered \emph{by the reports themselves}.
+Second, a format control---same judge, same draft, findings rewritten as
+plain natural-language lines---moves the penalty \emph{up} by 0.49 points,
+so the effect is not an artifact of raw JSON. The bound bites hardest on
+C2's size: the answer text there is byte-identical to C1, so the $-1.47$
+($-1.96$ with neutral prose) measures what the \emph{evaluator} is shown,
+not a change in the answer. The deployment reading---do not surface
+verification output in the answer channel---holds whichever evaluator is
+used; the number should be re-measured with human raters before it is quoted
+as a quality loss. The tool gate covers code only (syntax parsing and
+compile checks), so C3's null is a null for \emph{our} gate and rewrite
+policy, not for artifact-level intervention in general. The selection-side
+A2 result rests on ground-truth labels rather than a judge, and is
+unaffected by this bound.
+
+\paragraph{Multiple comparisons.} The ablation grid was not pre-registered.
+Under a Holm correction across the validation-grid comparisons, the
+headline claims survive at family-wise 0.05 (student versus teacher,
+student versus votes, the \texttt{woA4} removal, and the C2 report-exposure
+effect), while the two finer-grained claims---\texttt{a4only} versus
+\texttt{full} ($p{=}0.027$) and \texttt{woA2} versus \texttt{full}
+($p{=}0.0504$)---do not; we therefore present those two as suggestive and
+lean on the CrossValidated and 14B replications, where the same top-two
+pattern and the deprecation of the full chain reappear (the middle of the
+ranking differs, Sec.~\ref{sec:cv}). The canonical \texttt{woA2+a3route}
+configuration was selected after seeing the validation grid, so its
+Stack Overflow test score (0.7215) is a post-selection estimate and
+not a held-out one; the held-out evidence we report for that
+configuration is the CrossValidated grid and the 14B replication, and the
+Stack Overflow held-out number is the pre-declared full chain fixed
+before test was touched (0.7188). We report both and label them
+accordingly, because the post-selection number is the honest description
+of the deployed system while the pre-registered one is the honest test of
+the claim.
+
+\paragraph{Deployment shape.} The five-adapter grid is the study
+instrument, not the serving configuration. The deployed selector needs
+only the arbiter plus the deterministic router: \texttt{a4only} reaches
+0.7260 on Stack Overflow and 0.7528 zero-shot on CrossValidated, and the
+14B base matches the 27B within noise, so a single commodity GPU serves
+the production shape.
+
+\paragraph{Why keep a chain if one generator matches it?} Forcing the
+generation path on a mixed workload yields gate scores statistically
+indistinguishable from the arbitration path ($p{=}0.656$,
+Fig.~\ref{fig:a5}). That is a statement about the text a user would
+\emph{read}, not about the decision the platform needs. When a question
+already carries candidates, the deliverable is a choice among them---a
+letter that no generator can produce---and that decision is where the
+chain's measured gain lives (0.72 against 0.66 for votes). When the
+candidate set is empty, only generation can act. The equality therefore
+bounds what we should \emph{not} claim: we do not claim that the
+multi-module path writes better answers than a single retrieval-augmented
+writer, and the generation-side evidence we do report is the negative
+result on report exposure, not a quality gain. It also feeds the cost
+argument: on questions that already have an answer, the routed path spends
+one short scoring call per candidate and no long generation.
+
+\paragraph{Status of the 2$\times$2 criterion.} The criterion stated above
+--- a module pays for itself when it has a source it exclusively reads and
+an outlet that acts on the artifact---was induced from the Stack Overflow
+grid. It is a \emph{retroactively predictive frame}, not a formal theory:
+we do not claim that the four repair experiments (\texttt{a2guard},
+\texttt{a2probe}, \texttt{a2tool}, \texttt{woA2}) were pre-registered
+around the criterion, or that we could predict every tool gate variant
+it. What the frame buys is compactness and post-hoc explanatory power:
+it places four interventions with different mechanisms under one sentence,
+it explains why the tool-gate repair (which fixes the source half but not
+the outlet half, reaching 0.7104) still loses to deletion (0.7228), and
+it explains why more prompting cannot repair A2---the module already
+reads the right text and still cannot act. Its scope ends where a module
+emits no verdict, which is why A5 and retrieval behave differently. We
+report the negative cases as first-class results rather than as
+scaffolding, because a reader deciding whether to build a multi-module
+pipeline needs to know which modules fail to pay, not only how the best
+configuration scores.
+
+\paragraph{Cost.} GPU-hours are measured on one RTX 4090 with vLLM and
+greedy decoding; absolute numbers will differ on other hardware, and
+relative comparisons are what the cost table supports.

@@ -1,0 +1,14 @@
+{
+  "dataset": "SemEval-2017 Task 3 Subtask A (English, Qatar Living)",
+  "n_threads": 293,
+  "n_scored": 293,
+  "n_missing": 0,
+  "n_scorable_with_good": 287,
+  "acc_at_1": 0.8976,
+  "acc_at_1_scorable": 0.9164,
+  "random_expected_acc": 0.5198,
+  "order_first_acc": 0.7338,
+  "map_at_1": 0.2194,
+  "predicted_bad_rate": 0.1024,
+  "ceiling_acc": 0.9795
+}

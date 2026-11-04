@@ -1,0 +1,192 @@
+{
+ "QuestionId": 79144840,
+ "meta": {
+  "title": "Accessing Main-Actor isolated properties from a nonisolated, synchronous context?",
+  "tags": "<swift><swift-concurrency><swift6>",
+  "score": 6,
+  "views": 4577,
+  "date": "2024-10-31",
+  "answer_count": 0,
+  "body_text": "I'm trying to migrate the code of an old github project to Swift6 language and I'm facing the following issue:\n\nI have a nonisolated, non mainactor class that uses a `MPVolumeView`, whose initialiser is main actor isolated. This means that the following code results in an error in Swift 6:\n\n```\ninternal final class MyClass: Sendable {\n private let volumeView: MPVolumeView = .init(frame: zero)\n}\n\n```\n\nSo in an attempt to fix, I mark this property as @MainActor:\n\n```\ninternal final class MyClass: Sendable {\n @MainActor private let volumeView: MPVolumeView = .init(frame: zero)\n}\n\n```\n\nThis solves the warning but forces main-actor isolation whenever I need to access `volumeView` or any of its property.\n\nNow say that I want to forward `volumeView` properties:\n\n```\ninternal final class MyClass: Sendable {\n @MainActor private let volumeView: MPVolumeView = .init(frame: zero)\n\n internal var isAirPlayConnected: Bool {\n get async {\n let result = await self.volumeView.isWirelessRouteActive\n return result\n }\n }\n}\n\n```\n\nThis way I can forward the `volumeView.isWirelessRouteActive` without forcing main-actor isolation (which I don't want to).\n\nAssume that I need to access this property whose getter is marked as `async` from a synchronous context that I can't change to be asynchronous in any way. For example inside a `deinit { }` block or inside a delegate method (for example `UIScrollViewDelegate` or `UIPageViewControllerDelegate`).\n\nWhat I tried was the following:\n\n```\nlet taskLock = DispatchSemaphore(value: 0)\nTask { @MainActor in\n await someAsyncMethodThatUsesAsyncGetter()\n taskLock.signal()\n}\n \ntaskLock.wait()\n\n```\n\nThe unfortunate occurrence with this method is that when called from the main thread (that is my use case), it results in a deadlock, since the thread waits for a signal that should come from another task running on the same thread.\n\nSo what's the correct way to handle this kind of situation when migrating code from Swift 5 to Swift 6?"
+ },
+ "retrieved_cases": [
+  {
+   "qid": 79288114,
+   "sim": 0.744,
+   "title": "Access actor isolated value from another actor isolated context in Swift 6",
+   "accepted_excerpt": "Let me write out your code a bit more explicitly:\n\n```\nif let p = myProtocol {\n await p.doSomething()\n}\n\n```\n\nThere are three important facts here:\n\n`p` is a reference that exists in the ControllerActor context\n\n`p.doSomething()` implicitly passes `p` to `doSomething` as `self`.\n\n`doSomething` executes in the GlobalActor context.\n\nThis means that `p` is transferred between contexts. It therefore must be Sendable. The good news is that this is already true, since all MyProtocol-conforming types are isolated to a global actor. Swift really should be able to infer this automatically, but currently cannot.\n\nThe fix is to explicitly require Sendable:\n\n```\n@GlobalActor\nprotocol MyProtocol: Sendabl\n...[truncated, 147 more chars]"
+  },
+  {
+   "qid": 79795184,
+   "sim": 0.699,
+   "title": "In Swift how to resolve warning about main actor-isolated conformance cannot be used in nonisolated context?",
+   "accepted_excerpt": "The trouble is that Post is main actor isolated by default. One obvious solution is to declare Post `nonisolated`:\n\n```\nnonisolated \nstruct Post: Identifiable, Decodable {\n\n```\n\nSince Post, as you have it, is eminently sendable, this should not pose any new issues: Post will simply work both when it is used from the main actor and when it is used from a background actor.\n\nAnother approach, if you know you are always going to decode Post on a background thread, is to declare Post's conformance to `Decodable` as itself `nonisolated`:\n\n```\nstruct Post: Identifiable, nonisolated Decodable {\n\n```\n\nThat might be simpler, and I rather prefer it, as being closer to following the SWYM rule (Say What \n...[truncated, 923 more chars]"
+  },
+  {
+   "qid": 79346898,
+   "sim": 0.685,
+   "title": "Swift GlobalActor assumeIsolated like MainActor",
+   "accepted_excerpt": "`assumeIsolated` is a method declared specifically for `MainActor`. It's not declared in the `GlobalActor` protocol. In fact, you cannot declare such a method with the current language features. The closure parameter that this hypothetical method takes, needs to be isolated to \"whatever global actor `Self` is\". There is no way of expressing that.\n\nYou can write such an `assumeIsolated` for your own global actor too, by looking at how `MainActor.assumeIsolated` is implemented in the standard library (source).\n\n```\npublic static func assumeIsolated<T : Sendable>(\n _ operation: @MainActor () throws -> T,\n file: StaticString = #fileID, line: UInt = #line\n) rethrows -> T {\n typealias YesActor = @\n...[truncated, 2592 more chars]"
+  }
+ ],
+ "a1_traj": {
+  "profile": {
+   "intent_type": "how_to",
+   "version_constraints": [
+    "Swift 6"
+   ],
+   "success_criteria": "Synchronously read a @MainActor-isolated property from a nonisolated sync context (deinit, delegate) without deadlock",
+   "xy_problem_suspected": true,
+   "evidence": "from a synchronous context that I can't change to be asynchronous",
+   "confidence": "high"
+  },
+  "examinations": {},
+  "critiques": {},
+  "ranking": [],
+  "disputed": false,
+  "dispute_reason": "No candidates provided; zero answers."
+ },
+ "draft": "Assuming you want to read a `@MainActor`-isolated property synchronously from a nonisolated synchronous context (a `deinit` or a delegate callback) that is *already running on the main thread*, and you cannot make that context `async`.\n\n**What is happening**\n\nYour `DispatchSemaphore` + `Task { @MainActor in ... }` pattern deadlocks because the synchronous caller is blocking the main thread, and the `@MainActor` task you enqueued needs that same main thread to run — so the signal can never be sent. The correct tool for \"I am synchronously on the main thread and need to read main-actor state\" is `MainActor.assumeIsolated`, which asserts the current isolation instead of hopping to it.\n\n**Fix**\n\n```swift\nimport UIKit\nimport MediaPlayer\n\ninternal final class MyClass: Sendable {\n\n    @MainActor private let volumeView: MPVolumeView = .init(frame: .zero)\n\n    // Async accessor for callers that can await.\n    internal var isAirPlayConnected: Bool {\n        get async {\n            await self.volumeView.isWirelessRouteActive\n        }\n    }\n\n    // Synchronous accessor for callers that are already on the main thread\n    // (deinit, UIScrollViewDelegate, UIPageViewControllerDelegate, ...).\n    internal var isAirPlayConnectedSync: Bool {\n        MainActor.assumeIsolated {\n            self.volumeView.isWirelessRouteActive\n        }\n    }\n}\n```\n\nUsage from a synchronous, main-thread context:\n\n```swift\n// Inside a UIScrollViewDelegate method, UIPageViewControllerDelegate method,\n// or any other synchronous callback that runs on the main thread:\nlet connected = myClass.isAirPlayConnectedSync\n```\n\nIf you must call it from `deinit`, note that `deinit` is `nonisolated` and is *not* guaranteed to run on the main thread, so `assumeIsolated` will trap there. In that case, capture the value you need *before* deallocation, or read it from a main-thread callback instead:\n\n```swift\n// Do NOT do this in deinit — deinit is not guaranteed to be on the main thread:\n// deinit { _ = self.isAirPlayConnectedSync }  // unverified: traps if deinit runs off the main thread\n```\n\n**Why it works**\n\n`MainActor.assumeIsolated` is a `MainActor`-specific API (it is not part of the `GlobalActor` protocol) that checks at runtime whether the current thread is the main thread and, if so, executes the closure with `@MainActor` isolation without suspending or hopping actors. Because your delegate callbacks and other synchronous main-thread entry points already satisfy that precondition, the closure runs inline, the property read completes immediately, and there is no task to schedule — so no deadlock. The `async` getter remains available for callers that can `await`, and both accessors read the same `@MainActor`-isolated `volumeView`.",
+ "review_traj": {
+  "profile": {
+   "intent_type": "how_to",
+   "version_constraints": [
+    "Swift 6"
+   ],
+   "success_criteria": "Synchronously read @MainActor-isolated MPVolumeView property from nonisolated sync context (deinit/delegate) without deadlock",
+   "xy_problem_suspected": false,
+   "evidence": "migrate the code of an old github project to Swift6",
+   "confidence": "high"
+  },
+  "examinations": {
+   "A": {
+    "code_verifiable": "pass",
+    "issues": [
+     "deinit not guaranteed main thread; assumeIsolated traps",
+     "assumeIsolated requires actual main-thread isolation"
+    ],
+    "version_consistency": "Swift 6 MainActor.assumeIsolated valid"
+   },
+   "B": {
+    "code_verifiable": "unverifiable",
+    "issues": [],
+    "version_consistency": ""
+   },
+   "C": {
+    "code_verifiable": "unverifiable",
+    "issues": [],
+    "version_consistency": ""
+   },
+   "D": {
+    "code_verifiable": "unverifiable",
+    "issues": [],
+    "version_consistency": ""
+   }
+  },
+  "critiques": {
+   "A": {
+    "scores": {
+     "A": 5,
+     "B": 4,
+     "C": 5,
+     "D": 5,
+     "E": 4,
+     "F": 3
+    },
+    "evidence": {
+     "A": "directly addresses deadlock root cause",
+     "B": "assumeIsolated is general main-actor tool",
+     "C": "explains why semaphore deadlocks",
+     "D": "flags deinit trap failure mode",
+     "E": "mentions capture-before-dealloc alternative"
+    },
+    "top_concern": "deinit caveat may still leave user without working solution"
+   },
+   "B": {
+    "scores": {
+     "A": 3,
+     "B": 3,
+     "C": 3,
+     "D": 3,
+     "E": 3,
+     "F": 3
+    },
+    "evidence": {},
+    "top_concern": "insufficient content to assess"
+   },
+   "C": {
+    "scores": {
+     "A": 3,
+     "B": 3,
+     "C": 3,
+     "D": 3,
+     "E": 3,
+     "F": 3
+    },
+    "evidence": {},
+    "top_concern": "insufficient content to assess"
+   },
+   "D": {
+    "scores": {
+     "A": 3,
+     "B": 3,
+     "C": 3,
+     "D": 3,
+     "E": 3,
+     "F": 3
+    },
+    "evidence": {},
+    "top_concern": "insufficient content to assess"
+   }
+  },
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 0.85,
+    "reason": "only candidate with verifiable, on-point fix"
+   },
+   {
+    "candidate": "B",
+    "p_best": 0.05,
+    "reason": "no assessable content"
+   },
+   {
+    "candidate": "C",
+    "p_best": 0.05,
+    "reason": "no assessable content"
+   },
+   {
+    "candidate": "D",
+    "p_best": 0.05,
+    "reason": "no assessable content"
+   }
+  ],
+  "disputed": false,
+  "dispute_reason": ""
+ },
+ "gate": {
+  "score": 6,
+  "pass": true,
+  "blockers": [],
+  "reason": "Correct assumeIsolated fix with deinit caveat; caveat may leave deinit case unsolved"
+ },
+ "tokens": {
+  "a1": {
+   "prompt": 997,
+   "completion": 125
+  },
+  "a5": {
+   "prompt": 1621,
+   "completion": 652
+  },
+  "review": {
+   "prompt": 1544,
+   "completion": 675
+  },
+  "gate": {
+   "prompt": 1051,
+   "completion": 41
+  }
+ },
+ "model": "deepseek-flash"
+}

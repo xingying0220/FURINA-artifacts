@@ -1,0 +1,105 @@
+{
+ "qid": 79776773,
+ "user_text": "Title: How is the memory allocation done for vectors declared static\nTags: <c++>\nQuestion body:\nI guess my question boils down to: What is the problem `std::inplace_vector` solves, but here is a bit more details:\n\nI have a `std::vector` as part of my singleton, which, since it is `static`, should be allocated static memory at compile time. However since the vector is essentially a dynamic array (it might not be that simple, but the analogy works in this case so give me some leeway), how is the memory allocated? How much memory is allocated at compile time? What happens when I insert more elements to the vector and it needs to resize, considering the static memory is already allocated and limited?\n\n```\nclass SingletonClass\n{\n public:\n static SingletonClass& getInstance()\n {\n static SingletonClass instance;\n return instance;\n }\n std::vector<int> singletonVector;\n};\n\n```\n\nCandidates (anonymized; votes, time, order and length carry no meaning and must be ignored):\n[Candidate A]\nmy question boils down to: What is the problem `std::inplace_vector` solves ...\n\nThat can be found in p0843r14:\n\nMotivation and Scope\n\nThe `inplace_vector` container is useful when:\n\nmemory allocation is not possible, e.g., embedded environments without a free store, where only automatic storage and static memory are available;\n\nmemory allocation imposes an unacceptable performance penalty, e.g., in terms of latency;\n\nallocation of objects with complex lifetimes in the static-memory segment is required;\nthe storage location of the `inplace_vector` elements is required to be within the inplace_vector object itself, e.g., for serialization purposes (e.g. via `memcpy`);\n\n`std::array` is not an option, e.g., if non-default constructible objects must be stored; or\n\na dynamically-resizable array is needed during constant evaluation.\n\n[Candidate B]\nThe keyword `static` has multiple meanings, but none of them refer to how memory for your data - rather than the owner variable - is allocated. It can specify linkage (that a global variable, free function etc is only visible from the current translation unit), storage duration and lifetime (that a variable survives for the whole duration of your program after being initialised the first time control passes over its declaration) or a static member function. You're using meanings 2 and 3.\n\nNote the wording though: the variable `instance` and therefore its member `instance.singletonVector` is static, but the contents of `singletonVector` are purely whatever `std::vector` specifies, you can't affect it by making that `singletonVector` `static`.\n\nWhen `instance` is \"statically\" constructed, its `singletonVector` is \"statically\" constructed, and it \"dynamically\" allocates space for its data on the heap. There's no fundamental difference from reallocations happening if you modify `instance.singletonVector` - all allocations that happen inside `std::vector` (with default `std::allocator`) work dynamically, including any that happen when its constructor is called, even if that call happens only once in the whole run of the program for a `static std::vector`.\n\nRecall that a `std::vector` occupies only pointer-sized space, unlike the data it manages. Static storage duration refers to this space.\n\nIf you want statically allocated data inside, you can use `std::array` with the specific size you want instead. That has to be known at compile time and can't change. You can also choose this memory manually (linker script, manual `new[]`, ...) and wrap it in a `std::span` for a nicer interface. What `std::inplace_vector` does is similar, but instead of fixed-size buffer API, you have a container with API that resembles `std::vector` including resizes... as long as they don't exceed capacity.\n\nIf some space is statically allocated, you can't change it. You can't mix static and dynamic; you're confused because you assumed it was somehow possible in this case, but it's not.",
+ "gold": "B",
+ "accepted": 79780198,
+ "cand_map": {
+  "A": 79776811,
+  "B": 79780198
+ },
+ "trajectory": {
+  "profile": {
+   "intent_type": "conceptual",
+   "version_constraints": [],
+   "success_criteria": "Understand how std::vector memory is allocated when the vector is a static member, and what std::inplace_vector solves",
+   "xy_problem_suspected": false,
+   "evidence": "What is the problem `std::inplace_vector` solves",
+   "confidence": "high"
+  },
+  "examinations": {
+   "A": {
+    "code_verifiable": "unverifiable",
+    "issues": [
+     "No code; cites proposal text only"
+    ],
+    "version_consistency": "No version claims made"
+   },
+   "B": {
+    "code_verifiable": "pass",
+    "issues": [
+     "'occupies only pointer-sized space' imprecise, typically 3 pointers"
+    ],
+    "version_consistency": "No version claims made"
+   }
+  },
+  "critiques": {
+   "A": {
+    "scores": {
+     "A": 3,
+     "B": 2,
+     "C": 2,
+     "D": 2,
+     "E": 2,
+     "F": 3
+    },
+    "evidence": {
+     "B": "Only addresses inplace_vector, not vector allocation",
+     "C": "Quotes motivation, no explanation of mechanism",
+     "D": "No failure modes or resize behavior explained",
+     "E": "No alternatives like array or span"
+    },
+    "top_concern": "Answers only the inplace_vector sub-question, ignores main allocation question"
+   },
+   "B": {
+    "scores": {
+     "A": 3,
+     "B": 4,
+     "C": 4,
+     "D": 4,
+     "E": 4,
+     "F": 3
+    },
+    "evidence": {
+     "B": "Explains static vs dynamic generally",
+     "C": "Explains why static storage refers to vector object",
+     "D": "Covers resize, static storage limits, alternatives",
+     "E": "Mentions array, span, linker script, new[]"
+    },
+    "top_concern": "Minor imprecision on vector object size"
+   }
+  },
+  "ranking": [
+   {
+    "candidate": "B",
+    "p_best": 0.9,
+    "reason": "Directly answers allocation and resize questions"
+   },
+   {
+    "candidate": "A",
+    "p_best": 0.1,
+    "reason": "Only quotes proposal, misses core question"
+   }
+  ],
+  "disputed": false,
+  "dispute_reason": ""
+ },
+ "q_meta": {
+  "Score": "5",
+  "CreationDate": "2025-09-27 12:58:06+00:00",
+  "ViewCount": "330.0"
+ },
+ "cands": {
+  "A": {
+   "answer_id": 79776811,
+   "score": 8,
+   "creation": "2025-09-27 14:17:21+00:00",
+   "body": "<blockquote>\n<p>my question boils down to: What is the problem <code>std::inplace_vector</code> solves ...</p>\n</blockquote>\n<p>That can be found in <a href=\"https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p0843r14.html\" rel=\"nofollow noreferrer\">p0843r14</a>:</p>\n<blockquote>\n<h4>Motivation and Scope</h4>\n<p>The <code>inplace_vector</code> container is useful when:</p>\n<ul>\n<li>memory allocation is not possible, e.g., embedded environments without a free store, where only automatic storage and static memory are available;</li>\n<li>memory allocation imposes an unacceptable performance penalty, e.g., in terms of latency;</li>\n<li>allocation of objects with complex lifetimes in the static-memory segment is required;\nthe storage location of the <code>inplace_vector</code> elements is required to be within the inplace_vector object itself, e.g., for serialization purposes (e.g. via <code>memcpy</code>);</li>\n<li><code>std::array</code> is not an option, e.g., if non-default constructible objects must be stored; or</li>\n<li>a dynamically-resizable array is needed during constant evaluation.</li>\n</ul>\n</blockquote>\n"
+  },
+  "B": {
+   "answer_id": 79780198,
+   "score": 4,
+   "creation": "2025-10-01 14:45:04+00:00",
+   "body": "<p>The keyword <code>static</code> has multiple meanings, but none of them refer to how memory for your data - rather than the owner variable - is allocated. It can specify linkage (that a global variable, free function etc is only visible from the current translation unit), storage duration and lifetime (that a variable survives for the whole duration of your program after being initialised the first time control passes over its declaration) or a static member function. You're using meanings 2 and 3.</p>\n<p>Note the wording though: the variable <code>instance</code> and therefore its member <code>instance.singletonVector</code> is static, but the contents of <code>singletonVector</code> are purely whatever <code>std::vector</code> specifies, you can't affect it by making that <code>singletonVector</code> <code>static</code>.</p>\n<p>When <code>instance</code> is &quot;statically&quot; constructed, its <code>singletonVector</code> is &quot;statically&quot; constructed, and it &quot;dynamically&quot; allocates space for its data on the heap. There's no fundamental difference from reallocations happening if you modify <code>instance.singletonVector</code> - all allocations that happen inside <code>std::vector</code> (with default <code>std::allocator</code>) work dynamically, including any that happen when its constructor is called, even if that call happens only once in the whole run of the program for a <code>static std::vector</code>.</p>\n<p>Recall that a <code>std::vector</code> occupies only pointer-sized space, unlike the data it manages. Static storage duration refers to this space.</p>\n<p>If you want statically allocated data inside, you can use <code>std::array</code> with the specific size you want instead. That has to be known at compile time and can't change. You can also choose this memory manually (linker script, manual <code>new[]</code>, ...) and wrap it in a <code>std::span</code> for a nicer interface. What <code>std::inplace_vector</code> does is similar, but instead of fixed-size buffer API, you have a container with API that resembles <code>std::vector</code> including resizes... as long as they don't exceed capacity.</p>\n<p>If some space is statically allocated, you can't change it. You can't mix static and dynamic; you're confused because you assumed it was somehow possible in this case, but it's not.</p>\n"
+  }
+ }
+}

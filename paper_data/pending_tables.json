@@ -1,0 +1,76 @@
+{
+ "xenc": {
+  "report": {
+   "model": "bert-base-uncased",
+   "epochs": 2,
+   "train_pairs": 33390,
+   "train_questions": 14868,
+   "splits": {
+    "val": {
+     "n": 1858,
+     "acc": 0.5813
+    },
+    "test": {
+     "n": 1860,
+     "acc": 0.6129
+    }
+   }
+  },
+  "val": {
+   "xenc_acc": 0.5813,
+   "full_acc": null,
+   "n_xenc": 1858
+  },
+  "test": {
+   "xenc_acc": 0.6129,
+   "full_acc": 0.7188,
+   "n_full": 1860,
+   "n10": 281,
+   "n01": 478,
+   "p": 8.424352575686761e-13,
+   "n_xenc": 1860
+  }
+ },
+ "canonical_test": {
+  "canonical": {
+   "acc": 0.7215,
+   "n": 1860,
+   "hit": 1342,
+   "votes_acc": 0.6613,
+   "parse_failures": 0
+  },
+  "full": {
+   "acc": 0.7188,
+   "n": 1860,
+   "n10": 33,
+   "n01": 28,
+   "p": 0.6089207154048287,
+   "joint": 1860
+  }
+ },
+ "semeval": {
+  "ours_acc1": 89.76,
+  "report": {
+   "dataset": "SemEval-2017 Task 3 Subtask A (English, Qatar Living)",
+   "n_threads": 293,
+   "n_scored": 293,
+   "n_missing": 0,
+   "n_scorable_with_good": 287,
+   "acc_at_1": 0.8976,
+   "acc_at_1_scorable": 0.9164,
+   "random_expected_acc": 0.5198,
+   "order_first_acc": 0.7338,
+   "map_at_1": 0.2194,
+   "predicted_bad_rate": 0.1024,
+   "ceiling_acc": 0.9795
+  },
+  "published_acc1": {
+   "KeLP": 89.08,
+   "Beihang-MSRA": 88.4,
+   "IIT-UHH": 87.03,
+   "ECNU": 87.03,
+   "bunji": 86.69
+  },
+  "ir_acc1": 73.38
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "n": 450,
+ "rows_total": 450,
+ "both": 236,
+ "select_only": 94,
+ "gen_only": 87,
+ "neither": 33,
+ "select_acc": 0.7333333333333333,
+ "generate_acc": 0.7177777777777777,
+ "delta": -0.015555555555555545,
+ "p": 0.6557342476089655,
+ "gate_mean": 7.133333333333334,
+ "gate_pass_rate": 0.8688888888888889,
+ "gate_n": 450,
+ "source": "gates_challenge450.jsonl"
+}

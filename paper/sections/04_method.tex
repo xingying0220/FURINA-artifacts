@@ -1,0 +1,310 @@
+\section{System and Prompts}
+\label{sec:method}
+
+\subsection{One base, five adapters, one dispatcher}
+
+\sysname{} runs on a single base model, Qwen3.8-27B\footnote{Names such as
+Qwen3.8-27B, DeepSeek-Flash and DeepSeek V4-Pro are the deployment
+identifiers of our serving stack, not public checkpoint names:
+Qwen3.8-27B is a 27B-parameter instruct model of the Qwen3 family, served
+at 4-bit precision (mxfp4 weights in vLLM, 4-bit NF4 QLoRA for the
+adapters), where ``3.8'' is the internal release label, and
+DeepSeek-Flash is the teacher that generated the training trajectories.
+The 27B base is served under a licence that does not permit weight
+redistribution, so it cannot be released; the second base, Qwen3-14B, is a
+public checkpoint, and the CrossValidated grid is rerun on it with the
+same pipeline, prompts and hyper-parameters (its adapters are retrained,
+not transplanted), reproducing the top-two pattern and the deprecation of
+the full chain (Sec.~\ref{sec:route}). What we release is therefore the
+part that makes replication possible: the prompt templates, adapter
+hyper-parameters, split definitions and per-item predictions, so the full
+recipe can be retrained on any comparable open model, and every reported
+comparison can be recomputed from the artifacts without the base weights.}, with five LoRA
+adapters \citep{hu2021lora}: a profiler (A1), an examiner (A2), a critic
+(A3), an arbiter (A4) and a writer (A5). All five are trained by
+supervised fine-tuning on trajectories produced by one teacher pipeline
+(DeepSeek-Flash), so they share an input distribution and a notion of
+what a good answer is. At inference a single vLLM engine holds the base
+model and swaps the requested adapter per call; there is no second
+model, no routing classifier, and no orchestration prompt.
+
+Dispatch is deterministic and needs no model call (Fig.~\ref{fig:arch}):
+a question with at least two candidates goes to the selection chain
+(A1$\to$A2$\to$A3$\to$A4); a question with fewer than two goes to the
+generation chain (retrieval$\to$A5). The dispatcher reads the candidate
+count from the request, which is metadata the platform already has. This
+is a deliberate choice: a learned router would add a failure mode and a
+call, and the two regimes are separable by a property that is known
+before any inference happens.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_architecture.pdf}
+\caption{Architecture. Top: selection chain for questions with
+$\ge 2$ candidates. A3 is injected into A4 only when the vote signal is
+uninformative (zero votes or a tie at the top); a deterministic hard router
+overrides A4 when the normalised vote margin is $\ge 0.3$. Bottom:
+generation chain for questions without candidates, with a tool gate that
+can trigger at most one rewrite and a blind quality gate that decides
+release. The gates exchange the artifact only---no intermediate report
+crosses from the tool gate to the quality gate.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Distillation and rejection sampling}
+
+The teacher pipeline solves each training question end to end and emits a
+trajectory: one JSON object per module plus a final decision. We keep a
+trajectory only if the teacher's final decision equals the accepted
+answer. This filter discards 38.5\% of trajectories. Each module's
+segment of the surviving trajectories then becomes supervised data for
+the corresponding adapter; A5 is trained on accepted answers only, with
+QLoRA \citep{dettmers2023qlora} for 2 epochs (9{,}950 optimizer steps,
+final loss 1.19, mean token accuracy 0.7324).
+
+Two consequences of this recipe are worth stating explicitly, because
+they shape the prompt design. First, the student never sees a teacher
+error, so it cannot imitate one; it can still be worse than the teacher
+where the teacher was right for reasons the student fails to represent.
+Second, every module is trained on \emph{inputs that contain the upstream
+reports} in exactly the format used at inference
+(Sec.~\ref{sec:a1}--\ref{sec:a4}); this is what makes inference-time
+report injection meaningful rather than distributionally foreign.
+
+\subsection{A1: Profiler}
+\label{sec:a1}
+
+\paragraph{What it outputs.} A compact JSON with intent type
+(bug fix / how-to / conceptual / code review / other), explicit or
+strongly implied version constraints, success criteria, an X--Y-problem
+flag, one quoted evidence span of at most 15 words, and a confidence
+level.
+
+\paragraph{Why the prompt is written this way.} Four choices carry the
+design:
+\begin{enumerate}
+\item \emph{Separating the blocking need from the ideal solution.} The
+prompt asks the model to distinguish ``error gone / code runs / problem
+unblocked'' from ``the semantically perfect solution'', and states that an
+answer removing the blocker is acceptable even if imperfect. Without this
+clause the profiler marks technically valid fixes as failures whenever a
+more elegant answer is conceivable, which then propagates into A2's
+verdicts.
+\item \emph{The X--Y-problem flag.} A large fraction of Stack Overflow
+questions ask about a symptom of a different problem. Flagging it is
+cheap and gives A4 a reason to prefer an answer that addresses the
+underlying issue.
+\item \emph{One quoted evidence span.} The quote requirement is a
+grounding device: the profile must point at the question text it used,
+which makes hallucinated intents visible in the log.
+\item \emph{Confidence.} It is emitted so that downstream behaviour can be
+conditioned on it, and so that calibration can be audited. In the final
+configuration it is not used as a gate, which is consistent with our
+finding that A1's marginal contribution is zero
+(Sec.~\ref{sec:so_ablation}): everything A1 reports is recoverable from
+the question text by a competent reader.
+\end{enumerate}
+
+A1 exists in the system for two reasons that are not about accuracy:
+it is the only module that reads the question without reading the
+candidates (so its report is a clean statement of the need), and its
+intent label is the input to A4's intent modifier
+(Sec.~\ref{sec:a4}). Its cost is one call per question.
+
+\subsection{A2: Examiner}
+\label{sec:a2}
+
+\paragraph{What it outputs.} For every candidate, a tri-state verdict
+(\texttt{pass}, \texttt{fail}, \texttt{unverifiable}), at most two issues
+of at most 12 words each with a quoted snippet, and a short
+version-consistency note.
+
+\paragraph{Why the prompt is written this way.} A2 is the module whose
+prompt received the most engineering, and the audit data explain why.
+Three rules do most of the work:
+\begin{enumerate}
+\item \emph{The strong-claim rule.} Asserting ``API does not exist'',
+``fails to compile'', ``syntax error'', ``logic error'' or ``wrong
+output'' requires a verbatim quote from the candidate that proves it.
+If no quote can be produced, the verdict must be \texttt{unverifiable},
+not \texttt{fail}. This rule targets the dominant failure mode we
+measured: among A2's \texttt{fail} verdicts, 82\% were defects that could
+not be located in the answer text---i.e.\ hallucinated defects.
+\item \emph{Fail severity.} \texttt{fail} is reserved for blocking
+defects proven by a quote; style, robustness, edge cases, incompleteness
+and depth are explicitly non-blocking. Before this rule, A2 downgraded
+otherwise-correct answers for being unfashionable. In the audit, 13.8\%
+of \texttt{fail} verdicts landed on the accepted (gold) candidate.
+\item \emph{``Retrieved cases are not evidence.''} Similar-question
+excerpts are context; an API's existence in a retrieved case does not
+establish its existence in the current candidate. This rule stops
+cross-contamination between the retrieval block and per-candidate
+verification.
+\end{enumerate}
+
+A fourth, structural fact matters more than any rule: 80.7\% of A2's
+verdicts are information-free in the sense that they restate something a
+reader of the answer could check directly, and the score separation
+between correct and incorrect candidates is only 1.44$\times$. The prompt
+makes A2 terse and evidence-bound, but terseness cannot create an
+exclusive information source. For this reason we also ran four
+\emph{repair} interventions, each of which keeps the module but changes
+how its output is used: an evidence gate that demotes \texttt{fail}
+verdicts lacking a quoted defect (\texttt{a2guard}); the gate combined
+with A3 routing (\texttt{guard+a3route}); a probe that only examines a
+subset of candidates (\texttt{a2probe}); and injection of real,
+deterministic tool reports instead of LLM-written ones (\texttt{a2tool}).
+All four fail to beat simply deleting A2
+(Sec.~\ref{sec:so_ablation}); the problem is the report channel, not the
+report's honesty.
+
+\subsection{A3: Devil's Advocate}
+\label{sec:a3}
+
+\paragraph{What it outputs.} A 1--5 score per candidate along six
+dimensions (timeliness, generality, depth/why, completeness and failure
+modes, alternatives, sycophancy), plus one concern of at most 25 words.
+
+\paragraph{Why the prompt is written this way.} The six axes are named so
+that the score is decomposable: when A3 disagrees with A4 we can see
+which axis drove the disagreement. The concern length limit forces one
+weakness rather than a list, which keeps the injected block short and
+prevents it from crowding out the candidate text. The clause ``if the
+answer directly removes the user's blocker per A1, note that even if flaws
+exist'' aligns A3 with A1's blocking/ideal distinction; without it, A3
+systematically prefers elegant answers over working ones.
+
+A3 is not always injected. The router keeps A3 out of A4's prompt when
+the vote signal is informative (a unique positive vote leader) and injects
+it when votes are uninformative (all-zero scores or a tie at the top).
+This rule is a direct consequence of the segment analysis
+(Sec.~\ref{sec:so_ablation}): A3's critique helps where the external prior
+is absent and adds noise where the community already agrees. A3 is
+therefore the clearest example of a module whose value depends on a
+condition that is observable before the module runs.
+
+\subsection{A4: Arbiter}
+\label{sec:a4}
+
+\paragraph{What it outputs.} A ranking of candidates with $p_{\text{best}}$
+summing to 1, a short reason per candidate, and a \texttt{disputed} flag
+when the top two probabilities differ by less than 0.15.
+
+\paragraph{Why the prompt is written this way.} A4 is the only module with
+direct supervision on the decision: its training targets are the
+teacher's rankings, which are accepted-answer-consistent. Its prompt is
+correspondingly the most rule-dense, and each rule encodes a measured
+failure or a measured regularity:
+\begin{itemize}
+\item \emph{Explicit vote-margin arithmetic.} The prompt defines
+$\text{vote\_margin}=(\text{top}-\text{second})/\max(\text{total},1)$ and
+prescribes behaviour at $\ge 0.3$ (strong consensus: top-voted gets
+$p_{\text{best}}\ge 0.7$ unless A2 proves a quoted defect), $<0.15$
+(dead heat: votes carry no information, rank by analysis), and in between
+(analysis primary, votes as tie-breaker when the top two are within 0.1).
+The margin is the same quantity the external router uses, so prompt and
+router cannot disagree about what ``consensus'' means.
+\item \emph{Zero votes as negative evidence.} The prompt says never to
+rank a zero-vote candidate first unless it is the only A2 pass. This is
+supported by the author-feature baseline: metadata signals hurt most
+precisely in the zero-vote segment ($-10.0\pp$ on test,
+Sec.~\ref{sec:so_ablation}), i.e.\ that segment is where fabricated
+evidence is most tempting and most costly.
+\item \emph{Arity effect.} With four or more candidates, $p_{\text{best}}$
+spreads thin and the model is told to lean on the vote ranking in the
+middle band. This is a calibration instruction, not a preference: it
+prevents a spurious 0.9 on a question where eight candidates are all
+plausible.
+\item \emph{Intent modifier.} If A1 says \texttt{conceptual}, the vote
+prior is stronger (community consensus on factual questions is reliable);
+if \texttt{bug\_fix}, A2 verification weighs more. This is the only place
+where A1's output changes behaviour.
+\item \emph{Single-pass and A2-priority rules.} If exactly one candidate
+is an A2 pass, give it $p_{\text{best}}\ge 0.6$ even against the vote
+prior; and do not demote an A2 pass on A3's elegance concerns alone.
+These rules protect verified correctness from stylistic pressure.
+\item \emph{Confidence cap.} If both candidates have defensible points,
+cap the top probability at 0.75. This is a calibration constraint; we
+measure its effect with ECE.
+\end{itemize}
+
+\paragraph{The hard router.} A LoRA adapter's compliance with a numeric
+rule in its prompt is soft. We therefore add a deterministic post-rule:
+if $\text{vote\_margin}\ge \tau$ and the arbiter's top choice differs from
+the vote leader, the vote leader is selected. We set $\tau{=}0.3$
+\emph{in advance}, matching the prompt's consensus threshold, and we
+report a full sweep over $\tau$ (Sec.~\ref{sec:route}) so that the
+conclusion does not depend on this choice. In the ablation, removing A4
+but keeping this rule yields 0.4789 on CrossValidated, which is the
+clearest demonstration that the rule is a fallback and the arbiter is the
+decision source: 41.6\% of questions fall below the threshold and receive
+the vote leader, which is correct only about half the time.
+
+\subsection{A5: Writer, and two gates}
+\label{sec:a5}
+
+\paragraph{Writer input.} Title (200 characters), question body
+(1{,}500 characters) and the top three retrieved solved cases, where
+retrieval uses BGE-M3 \citep{chen2024bge} with cosine similarity
+$\ge 0.6$. Each case shows the question title and an excerpt of its
+\emph{accepted} answer, i.e.\ community-verified content.
+
+\paragraph{Why the prompt is written this way.}
+\begin{enumerate}
+\item \emph{One pass, stated in the prompt.} The user message says the
+draft goes through review and a gate but \emph{no revision round}, so it
+must be complete on the first attempt. This suppresses the two
+degenerate behaviours of answer models: asking for more information and
+hedging. Both are failures on a platform where the asker is blocked now.
+\item \emph{Grounding rule with an escape hatch.} Every API, flag,
+parameter and version-sensitive detail must match the retrieved cases;
+if a detail is not covered, the line must carry
+\texttt{\# unverified: <why>}. The escape hatch is the important half.
+A rule that only says ``never guess'' produces confident guesses anyway;
+giving the model a legal way to mark uncertainty makes the uncertainty
+observable and auditable.
+\item \emph{Anti-fabrication clauses.} Never fabricate error messages,
+benchmarks, or ``I tested this'' claims. These are the failure modes that
+make generated answers useless to a reader who cannot verify them.
+\item \emph{Completeness criterion.} The fix must be runnable code with
+imports, and a reader with only this answer must be able to apply it.
+This turns ``quality'' into something the model can check against the
+artifact rather than against its own prose.
+\end{enumerate}
+
+\paragraph{Two gates, one rule about information flow.} The draft passes a
+\emph{tool gate}: tree-sitter parsing, static checks (pyflakes, tsc),
+compilation (gcc/node), and an index of 60 popular libraries' APIs. Only a
+deterministic \texttt{static\_defect} verdict can send the draft back to
+A5 for at most one rewrite; no report text is attached to the rewrite.
+The rewritten draft then faces a \emph{quality gate}: the teacher model
+blind-scores it 1--10, and a score $\ge 6$ releases it. The two gates
+exchange the artifact only. This is deliberately the opposite of the A2
+failure mode, where a prose report is handed to a downstream reader:
+here, information that changes the answer must change the answer itself.
+
+\subsection{Ablation grid}
+\label{sec:grid}
+
+The select-side grid removes one module at a time while holding the
+training recipe fixed (\texttt{full}, \texttt{woA1}, \texttt{woA2},
+\texttt{woA3}, \texttt{woRET}, \texttt{woA4}), adds the A3 conditional
+injection (\texttt{a3route}), combines the two interventions
+(\texttt{woA2+a3route}), and includes a minimal configuration
+(\texttt{a4only}) in which A4 consumes only candidates, votes and
+retrieved cases. The repair variants for A2 are
+\texttt{a2guard}, \texttt{guard+a3route}, \texttt{a2probe},
+\texttt{a2tool}. Cached stage outputs are reused wherever the upstream
+inputs are identical, so each comparison differs in exactly one variable;
+all closed-form re-computations reproduce the original per-item decisions
+at $\tau{=}0.3$ with zero mismatches.
+
+The generation grid holds the question and the writer fixed and changes
+only the conditioning: C1 single pass; C2 the \emph{same} draft presented
+together with the A2 examination and A3 critique that the pipeline produces
+for it (the answer text is byte-identical, so C2 isolates the effect of
+showing verification output alongside an answer); C3 with the tool gate and
+one rewrite; C4 without
+retrieved cases; C5 with HyDE-style re-retrieval (the C1 draft is used as
+the query). The quality gate scores C1--C5 and the accepted answer
+(the anchor).

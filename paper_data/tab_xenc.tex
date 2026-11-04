@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+Split & Cross-encoder & Full chain & $n_{10}/n_{01}$ & $p$ \\
+\midrule
+Val & 0.5813 & --- & --- & --- \\
+Test & 0.6129 & 0.7188 & 281/478 & $8.4\mathrm{e}{-}13$ \\
+\bottomrule
+\end{tabular}
+\caption{A cross-encoder ranker trained on exactly the training split,
+scored on the same items with the same label as the selection pipeline.
+The cross-encoder sees all candidates in one forward pass and has no
+modules; $n_{10}/n_{01}$ counts questions where the cross-encoder is right and the
+pipeline wrong (or the reverse), and $p$ is the exact McNemar test on
+those discordant pairs.}
+\label{tab:xenc}
+\end{table}

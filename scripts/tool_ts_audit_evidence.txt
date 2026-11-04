@@ -1,0 +1,619 @@
+
+===== Q79295327 cand B (gold=A) block#1 lang=javascript
+  FLAG L7: syntax error | let same = [... new Set(seated)].length == seated.length; Checks for duplicates
+    5|  //e.source.toast(`gate1 e.value = ${e.value}`)
+    6|  let seated = sh.getRange(2,2,3,3).getValues().flat().filter(e => e);
+    7|  let same = [... new Set(seated)].length == seated.length; Checks for duplicates
+    8|  if(seated && !same){
+    9|  e.range.setValue("");
+  ...
+
+===== Q79962797 cand B (gold=B) block#2 lang=javascript
+  FLAG L1: syntax error | return {
+  FLAG L3: syntax error | BulletList = function (...)
+  FLAG L6: syntax error | },
+    1| return {
+    2|  {
+    3|  BulletList = function (...)
+  ...
+    1| return {
+    2|  {
+    3|  BulletList = function (...)
+    4|  return nil
+    5|  end
+  ...
+    4|  return nil
+    5|  end
+    6|  },
+    7|  {
+    8|  Link = function (link)
+  ...
+
+===== Q79143162 cand G (gold=A) block#1 lang=tsx
+  FLAG L9: syntax error | export default async function LocaleLayout({
+  FLAG L14: syntax error | params: Promise<{ locale: string }>;
+  FLAG L17: syntax error | const { locale } = await params;
+    7| import initTranslations from "../i18n";
+    8| 
+    9| export default async function LocaleLayout({
+   10|  children,
+   11|  params,
+  ...
+   12| }: {
+   13|  children: React.ReactNode;
+   14|  params: Promise<{ locale: string }>;
+   15| }) {
+   16| 
+  ...
+   15| }) {
+   16| 
+   17|  const { locale } = await params;
+   18| 
+   19|  const { resources } = await initTranslations(locale, ["header", "footer"]);
+  ...
+
+===== Q79349388 cand B (gold=B) block#2 lang=javascript
+  FLAG L4: missing token | points.put( rectangles[ i ].getA();
+  FLAG L5: missing token | points.put( rectangles[ i ].getB();
+  FLAG L8: missing token | points.put( rectangles[ i ].getD();
+    2| points = [];
+    3| for( let i = 0; i < rectangles.length; i++ ) {
+    4|  points.put( rectangles[ i ].getA();
+    5|  points.put( rectangles[ i ].getB();
+    6| }
+  ...
+    3| for( let i = 0; i < rectangles.length; i++ ) {
+    4|  points.put( rectangles[ i ].getA();
+    5|  points.put( rectangles[ i ].getB();
+    6| }
+    7| for( let i = rectangles.length - 1; i >= 0 ; i-- ) {
+  ...
+    6| }
+    7| for( let i = rectangles.length - 1; i >= 0 ; i-- ) {
+    8|  points.put( rectangles[ i ].getD();
+    9|  points.put( rectangles[ i ].getC();
+   10| }
+  ...
+
+===== Q79534881 cand B (gold=D) block#1 lang=javascript
+  FLAG L1: missing token | let result = services.currentPlaylist.list.async.filter {
+  FLAG L3: syntax error | await services.download.isDownloaded(song: $0)
+    1| let result = services.currentPlaylist.list.async.filter {
+    2| // ^^^^^^
+    3|  await services.download.isDownloaded(song: $0)
+  ...
+    1| let result = services.currentPlaylist.list.async.filter {
+    2| // ^^^^^^
+    3|  await services.download.isDownloaded(song: $0)
+    4| }
+    5| 
+  ...
+
+===== Q78999966 cand A (gold=C) block#1 lang=typescript
+  FLAG L1: syntax error | readonly isLoadingRouteConfig$ = this.router.events.pipe(
+  FLAG L5: missing token | ? timer(250).pipe(map(() => true)
+    1| readonly isLoadingRouteConfig$ = this.router.events.pipe(
+    2|  filter((ev) => (ev instanceof RouteConfigLoadStart) || (ev instanceof RouteConfigLoadEnd)),
+    3|  switchMap((ev) => 
+  ...
+    3|  switchMap((ev) => 
+    4|  (ev instanceof RouteConfigLoadStart)
+    5|  ? timer(250).pipe(map(() => true)
+    6|  : of(false)
+    7|  ),
+  ...
+
+===== Q78999966 cand C (gold=C) block#1 lang=typescript
+  FLAG L1: syntax error | readonly isLoadingRouteConfig$ = this.router.events.pipe(
+    1| readonly isLoadingRouteConfig$ = this.router.events.pipe(
+    2|  filter(ev => ev instanceof RouteConfigLoadStart || ev instanceof RouteConfigLoadEnd),
+    3|  switchMap(ev => (ev instanceof RouteConfigLoadStart ? timer(250).pipe(map(() => true)) : of(false))));
+  ...
+
+===== Q79726908 cand B (gold=B) block#1 lang=tsx
+  FLAG L1: syntax error | @page "/markup-strings"
+  FLAG L3: syntax error | <PageTitle>Markup Strings</PageTitle>
+  FLAG L7: syntax error | @((MarkupString)myMarkup)
+    1| @page "/markup-strings"
+    2| 
+    3| <PageTitle>Markup Strings</PageTitle>
+  ...
+    1| @page "/markup-strings"
+    2| 
+    3| <PageTitle>Markup Strings</PageTitle>
+    4| 
+    5| <h1>Markup Strings Example</h1>
+  ...
+    5| <h1>Markup Strings Example</h1>
+    6| 
+    7| @((MarkupString)myMarkup)
+    8| 
+    9| @code {
+  ...
+
+===== Q79485045 cand C (gold=C) block#2 lang=javascript
+  FLAG L1: syntax error | body {
+  FLAG L2: syntax error | font-size: 100%;
+  FLAG L3: syntax error | font-family: sans-serif;
+    1| body {
+    2|  font-size: 100%;
+    3|  font-family: sans-serif;
+  ...
+    1| body {
+    2|  font-size: 100%;
+    3|  font-family: sans-serif;
+    4| }
+  ...
+    1| body {
+    2|  font-size: 100%;
+    3|  font-family: sans-serif;
+    4| }
+    5| 
+  ...
+
+===== Q79117219 cand B (gold=A) block#3 lang=tsx
+  FLAG L7: missing token | onPageChange(pageSize: number) {
+    5|  this.apiService.getData(this.pageNumber(), this.pageSize()))();
+    6| 
+    7| onPageChange(pageSize: number) {
+    8|  this.pageSize.set(pageSize);
+    9|  // How to set data to dataResponse reactively to signal without manually unsubscribe?
+  ...
+
+===== Q79326256 cand B (gold=B) block#2 lang=tsx
+  FLAG L1: syntax error | public record IntParameter : Parameter<int>
+  FLAG L3: syntax error | public IntParameter(Parameter<int> original) : base(original)
+  FLAG L7: syntax error | public IntParameter(string name, int value) : base(name, value)
+    1| public record IntParameter : Parameter<int>
+    2| {
+    3|  public IntParameter(Parameter<int> original) : base(original)
+  ...
+    1| public record IntParameter : Parameter<int>
+    2| {
+    3|  public IntParameter(Parameter<int> original) : base(original)
+    4|  {
+    5|  //As you are using record, you may need this constructor to clone your records
+  ...
+    5|  //As you are using record, you may need this constructor to clone your records
+    6|  }
+    7|  public IntParameter(string name, int value) : base(name, value)
+    8|  {
+    9|  }
+  ...
+
+===== Q79507497 cand B (gold=A) block#1 lang=javascript
+  FLAG L9: syntax error | (tc, likes) => new
+    7|  tc => tc.thread.FrameworkId, 
+    8|  like => like.ThreadId, 
+    9|  (tc, likes) => new 
+   10|  {
+   11|  Thread = tc.thread,
+  ...
+
+===== Q79820232 cand A (gold=A) block#3 lang=javascript
+  FLAG L1: syntax error | function over 100 addresses => 8.5ms
+    1| function over 100 addresses => 8.5ms
+    2| 
+  ...
+
+===== Q79449340 cand A (gold=B) block#1 lang=javascript
+  FLAG L2: syntax error | string environmentName = Environment1ComboBox.SelectedItem;
+  FLAG L7: syntax error | var environment = document.Root?
+  FLAG L9: syntax error | .FirstOrDefault(env => (string) env.Element("Name") == environmentName);
+    1| // Cast if you need to...
+    2| string environmentName = Environment1ComboBox.SelectedItem;
+    3| string applicationName = Application1ComboBox.SelectedItem;
+    4| 
+  ...
+    5| // First get the matching environment.
+    6| var document = XDocument.Load("Environments.xml");
+    7| var environment = document.Root?
+    8|  .Elements("Environment")
+    9|  .FirstOrDefault(env => (string) env.Element("Name") == environmentName);
+  ...
+    7| var environment = document.Root?
+    8|  .Elements("Environment")
+    9|  .FirstOrDefault(env => (string) env.Element("Name") == environmentName);
+   10| if (environment is null)
+   11| {
+  ...
+
+===== Q79182024 cand B (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | array_reduce($all, function ($carry, $case) use ($filtered) {
+  FLAG L3: missing token | $carry[] = $case;
+    1| array_reduce($all, function ($carry, $case) use ($filtered) {
+    2|  if (!in_array($case, $filtered, true)) {
+    3|  $carry[] = $case;
+  ...
+    1| array_reduce($all, function ($carry, $case) use ($filtered) {
+    2|  if (!in_array($case, $filtered, true)) {
+    3|  $carry[] = $case;
+    4|  }
+    5|  return $carry;
+  ...
+
+===== Q78998696 cand B (gold=B) block#1 lang=jsx
+  FLAG L1: syntax error | <Dropdown
+    1| <Dropdown
+    2|  options={voucherOptions}
+    3|  placeholder={intl.formatMessage({ ...messages.voucherOptions.placeholder })}
+  ...
+
+===== Q79073512 cand B (gold=A) block#1 lang=typescript
+  FLAG L1: syntax error | public sealed class Product
+  FLAG L4: syntax error | public required double Price1 { get; init; }
+  FLAG L7: syntax error | public required double Price2 { get; init; }
+    1| public sealed class Product
+    2| {
+    3|  [JsonProperty(PropertyName = "price1")]
+  ...
+    2| {
+    3|  [JsonProperty(PropertyName = "price1")]
+    4|  public required double Price1 { get; init; }
+    5| 
+    6|  [JsonProperty(PropertyName = "price2")]
+  ...
+    5| 
+    6|  [JsonProperty(PropertyName = "price2")]
+    7|  public required double Price2 { get; init; }
+    8| }
+    9| 
+  ...
+
+===== Q79416253 cand A (gold=A) block#2 lang=javascript
+  FLAG L3: syntax error | new object[] { _duplicateCount },
+  FLAG L4: syntax error | out var template,
+  FLAG L5: missing token | out var properties);
+    1| Log.Logger.BindMessageTemplate(
+    2|  "The previous message occurred {DuplicateCount} times",
+    3|  new object[] { _duplicateCount },
+    4|  out var template,
+    5|  out var properties);
+  ...
+    2|  "The previous message occurred {DuplicateCount} times",
+    3|  new object[] { _duplicateCount },
+    4|  out var template,
+    5|  out var properties);
+    6| 
+  ...
+    3|  new object[] { _duplicateCount },
+    4|  out var template,
+    5|  out var properties);
+    6| 
+  ...
+
+===== Q79378053 cand C (gold=C) block#2 lang=javascript
+  FLAG L1: syntax error | var outputData = ['first', 'second', 'third', ..., 'thank you'];
+    1| var outputData = ['first', 'second', 'third', ..., 'thank you'];
+    2| $('span').click(function() {
+    3|  counter = $(this).index('article div span.reveal');
+  ...
+
+===== Q79790619 cand B (gold=A) block#2 lang=jsx
+  FLAG L3: missing token | return <div>{choices.map((v, index) => <DropdownItem index={index} selectedIndex={selectedIndex}>{v}</DropDownItem>}</di
+    1| function Dropdown({choices}) {
+    2|  const [selectedIndex, setSelectedIndex] = useState(0);
+    3|  return <div>{choices.map((v, index) => <DropdownItem index={index} selectedIndex={selectedIndex}>{v}</DropDow
+    4| }
+    5| 
+  ...
+
+===== Q79200763 cand A (gold=B) block#1 lang=tsx
+  FLAG L1: syntax error | @Component({...})
+  FLAG L4: syntax error | protected dataStream$!: Observable<{ result1: number; result2: number }>;
+  FLAG L6: syntax error | ngOnInit(): void {
+    1| @Component({...})
+    2| export Class ParentComponent implements OnInit {
+    3|  protected loading = signal<boolean>(false);
+  ...
+    2| export Class ParentComponent implements OnInit {
+    3|  protected loading = signal<boolean>(false);
+    4|  protected dataStream$!: Observable<{ result1: number; result2: number }>;
+    5| 
+    6|  ngOnInit(): void {
+  ...
+    4|  protected dataStream$!: Observable<{ result1: number; result2: number }>;
+    5| 
+    6|  ngOnInit(): void {
+    7|  this.getData();
+    8|  }
+  ...
+
+===== Q79626706 cand B (gold=B) block#1 lang=javascript
+  FLAG L1: syntax error | struct MyStruct
+  FLAG L3: syntax error | union {
+  FLAG L5: syntax error | int *const element;
+    1| struct MyStruct
+    2| {
+    3|  union {
+  ...
+    1| struct MyStruct
+    2| {
+    3|  union {
+    4|  typeof(int [4]) *elements;
+    5|  int *const element;
+  ...
+    3|  union {
+    4|  typeof(int [4]) *elements;
+    5|  int *const element;
+    6|  };
+    7| }
+  ...
+
+===== Q79490041 cand A (gold=B) block#1 lang=javascript
+  FLAG L1: syntax error | = Table.ReplaceValue(
+  FLAG L2: syntax error | #"Renamed Columns",
+  FLAG L5: syntax error | (x,y,z)as text=>"""" & Text.Trim(y,"""") & """",
+    1| = Table.ReplaceValue(
+    2|  #"Renamed Columns",
+    3|  each [FileName],
+  ...
+    1| = Table.ReplaceValue(
+    2|  #"Renamed Columns",
+    3|  each [FileName],
+    4|  null,
+  ...
+    3|  each [FileName],
+    4|  null,
+    5|  (x,y,z)as text=>"""" & Text.Trim(y,"""") & """",
+    6|  {"FileName"})
+    7| 
+  ...
+
+===== Q79611483 cand B (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | "screens": [
+    1|  "screens": [
+    2|  {
+    3|  "data": {
+  ...
+
+===== Q79724358 cand A (gold=B) block#1 lang=javascript
+  FLAG L1: syntax error | import “dotenv/config”;
+  FLAG L2: syntax error | import path from “node:path”;
+  FLAG L3: syntax error | import { defineConfig } from “prisma/config”;
+    1| import “dotenv/config”;
+    2| import path from “node:path”;
+    3| import { defineConfig } from “prisma/config”;
+  ...
+    1| import “dotenv/config”;
+    2| import path from “node:path”;
+    3| import { defineConfig } from “prisma/config”;
+    4| 
+  ...
+    1| import “dotenv/config”;
+    2| import path from “node:path”;
+    3| import { defineConfig } from “prisma/config”;
+    4| 
+    5| export default defineConfig({
+  ...
+
+===== Q79493246 cand B (gold=A) block#1 lang=jsx
+  FLAG L4: syntax error | return (
+    2| 
+    3| export default function ProgressBar() {
+    4|  return (
+    5|  <Box color="progress.501">
+    6|  <LinearProgress
+  ...
+
+===== Q79127269 cand B (gold=B) block#2 lang=javascript
+  FLAG L1: syntax error | let note1 = NotificationCenter.default.notifications(named: .noteOne)
+  FLAG L2: syntax error | .syncMap { _ in () }
+  FLAG L3: syntax error | let note2 = NotificationCenter.default.notifications(named: .noteTwo)
+    1| let note1 = NotificationCenter.default.notifications(named: .noteOne)
+    2|  .syncMap { _ in () }
+    3| let note2 = NotificationCenter.default.notifications(named: .noteTwo)
+  ...
+    1| let note1 = NotificationCenter.default.notifications(named: .noteOne)
+    2|  .syncMap { _ in () }
+    3| let note2 = NotificationCenter.default.notifications(named: .noteTwo)
+    4|  .syncMap { _ in () }
+  ...
+    1| let note1 = NotificationCenter.default.notifications(named: .noteOne)
+    2|  .syncMap { _ in () }
+    3| let note2 = NotificationCenter.default.notifications(named: .noteTwo)
+    4|  .syncMap { _ in () }
+    5| 
+  ...
+
+===== Q79182024 cand B (gold=A) block#3 lang=javascript
+  FLAG L1: syntax error | array_filter($all, fn($case) => !in_array($case, $filtered, true));
+    1| array_filter($all, fn($case) => !in_array($case, $filtered, true));
+    2| 
+  ...
+
+===== Q79726269 cand B (gold=B) block#2 lang=typescript
+  FLAG L1: syntax error | =MAP(E3:E6, LAMBDA(_x,
+  FLAG L2: syntax error | TEXTJOIN(", ", , FILTER(A3:A9,
+  FLAG L3: syntax error | (_x=B3:B9)*
+    1| =MAP(E3:E6, LAMBDA(_x, 
+    2|  TEXTJOIN(", ", , FILTER(A3:A9, 
+    3|  (_x=B3:B9)*
+  ...
+    1| =MAP(E3:E6, LAMBDA(_x, 
+    2|  TEXTJOIN(", ", , FILTER(A3:A9, 
+    3|  (_x=B3:B9)*
+    4|  (C3:C9<TODAY()), 
+  ...
+    1| =MAP(E3:E6, LAMBDA(_x, 
+    2|  TEXTJOIN(", ", , FILTER(A3:A9, 
+    3|  (_x=B3:B9)*
+    4|  (C3:C9<TODAY()), 
+    5|  "Oops Not Found"))))
+  ...
+
+===== Q79843901 cand B (gold=B) block#3 lang=javascript
+  FLAG L1: syntax error | # pipeline-templates/some-lib/azure-pipelines.yml
+  FLAG L2: syntax error | parameters:
+  FLAG L4: syntax error | default: repo-lib
+    1| # pipeline-templates/some-lib/azure-pipelines.yml
+    2| parameters:
+    3| - name: repositoryAlias
+  ...
+    1| # pipeline-templates/some-lib/azure-pipelines.yml
+    2| parameters:
+    3| - name: repositoryAlias
+    4|  default: repo-lib
+  ...
+    2| parameters:
+    3| - name: repositoryAlias
+    4|  default: repo-lib
+    5| 
+    6| steps:
+  ...
+
+===== Q79454758 cand A (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | # Removing trailing slashes from non-directory URLs
+  FLAG L2: syntax error | RewriteCond %{REQUEST_FILENAME} !-d
+  FLAG L3: syntax error | RewriteCond ${REQUEST_URI} ^/(.+)/$
+    1| # Removing trailing slashes from non-directory URLs
+    2| RewriteCond %{REQUEST_FILENAME} !-d
+    3| RewriteCond ${REQUEST_URI} ^/(.+)/$
+  ...
+    1| # Removing trailing slashes from non-directory URLs
+    2| RewriteCond %{REQUEST_FILENAME} !-d
+    3| RewriteCond ${REQUEST_URI} ^/(.+)/$
+    4| RewriteRule ./$ https://example.net/%1 [R=301,L]
+  ...
+    1| # Removing trailing slashes from non-directory URLs
+    2| RewriteCond %{REQUEST_FILENAME} !-d
+    3| RewriteCond ${REQUEST_URI} ^/(.+)/$
+    4| RewriteRule ./$ https://example.net/%1 [R=301,L]
+    5| 
+  ...
+
+===== Q79512762 cand A (gold=C) block#1 lang=javascript
+  FLAG L1: syntax error | C[i*N + k] += A[j*N + k]*B[i*N + j] => 4 sum e 4 multiplication
+    1| C[i*N + k] += A[j*N + k]*B[i*N + j] => 4 sum e 4 multiplication
+    2| 
+  ...
+
+===== Q78993127 cand C (gold=C) block#1 lang=javascript
+  FLAG L1: syntax error | export PYTHONPATH="${PYTHONPATH}:/path/to/your/myproject.myfolder.mymodule"
+    1| export PYTHONPATH="${PYTHONPATH}:/path/to/your/myproject.myfolder.mymodule"
+    2| 
+  ...
+
+===== Q79267570 cand A (gold=B) block#1 lang=javascript
+  FLAG L1: syntax error | fn main() {
+  FLAG L2: syntax error | let my_vec = vec!['a', 'b', 'c', 'd'];
+  FLAG L4: syntax error | let my_string: String = my_vec
+    1| fn main() {
+    2|  let my_vec = vec!['a', 'b', 'c', 'd'];
+    3| 
+  ...
+    1| fn main() {
+    2|  let my_vec = vec!['a', 'b', 'c', 'd'];
+    3| 
+    4|  let my_string: String = my_vec
+  ...
+    2|  let my_vec = vec!['a', 'b', 'c', 'd'];
+    3| 
+    4|  let my_string: String = my_vec
+    5|  .into_iter()
+    6|  .map(|c| c.to_string())
+  ...
+
+===== Q79507497 cand B (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | # linq Example
+  FLAG L2: syntax error | var commentGroups = from thread in ctx.TblThreads
+  FLAG L3: syntax error | join comment in ctxTblThreadComments on comment.ThreadId equals thread.FrameworkId into commentGroup
+    1| # linq Example
+    2| var commentGroups = from thread in ctx.TblThreads 
+    3|  join comment in ctxTblThreadComments on comment.ThreadId equals thread.FrameworkId into commentGroup 
+  ...
+    1| # linq Example
+    2| var commentGroups = from thread in ctx.TblThreads 
+    3|  join comment in ctxTblThreadComments on comment.ThreadId equals thread.FrameworkId into commentGroup 
+    4|  select commentGroup; 
+  ...
+    1| # linq Example
+    2| var commentGroups = from thread in ctx.TblThreads 
+    3|  join comment in ctxTblThreadComments on comment.ThreadId equals thread.FrameworkId into commentGroup 
+    4|  select commentGroup; 
+    5| var threadsData = commentGroup in commentGroups
+  ...
+
+===== Q79563229 cand B (gold=A) block#1 lang=javascript
+  FLAG L5: syntax error | SizeSelectionCallback.Invoke(gvWnd, new object[] { index, null! });
+    3|  var SizeSelectionCallback = gvWndType.GetMethod("SizeSelectionCallback",
+    4|  BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+    5|  SizeSelectionCallback.Invoke(gvWnd, new object[] { index, null! });
+    6| 
+  ...
+
+===== Q79844581 cand B (gold=A) block#1 lang=typescript
+  FLAG L1: syntax error | private const Int64 ONE_GIG = 1024 * 1024 * 1024;
+  FLAG L2: syntax error | private const Int64 MAX_TOTAL_SIZE = 100 * ONE_GIG;
+  FLAG L3: syntax error | private readonly Int64 MAX_FILE_SIZE = 5 * ONE_GIG;
+    1|  private const Int64 ONE_GIG = 1024 * 1024 * 1024;
+    2|  private const Int64 MAX_TOTAL_SIZE = 100 * ONE_GIG;
+    3|  private readonly Int64 MAX_FILE_SIZE = 5 * ONE_GIG;
+  ...
+    1|  private const Int64 ONE_GIG = 1024 * 1024 * 1024;
+    2|  private const Int64 MAX_TOTAL_SIZE = 100 * ONE_GIG;
+    3|  private readonly Int64 MAX_FILE_SIZE = 5 * ONE_GIG;
+    4| 
+  ...
+    1|  private const Int64 ONE_GIG = 1024 * 1024 * 1024;
+    2|  private const Int64 MAX_TOTAL_SIZE = 100 * ONE_GIG;
+    3|  private readonly Int64 MAX_FILE_SIZE = 5 * ONE_GIG;
+    4| 
+    5|  [RequestSizeLimit(MAX_TOTAL_SIZE)]
+  ...
+
+===== Q79662477 cand B (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | > cbind(X, sapply(v, function(i) f(X[-1], i)))
+  FLAG L2: syntax error | ID X1 X2 X3 X4 X5 1 2 3 4 5
+  FLAG L3: syntax error | 1 1 1 2 NA 4 5 1 1 1 0 1
+    1| > cbind(X, sapply(v, function(i) f(X[-1], i)))
+    2|  ID X1 X2 X3 X4 X5 1 2 3 4 5
+    3| 1 1 1 2 NA 4 5 1 1 1 0 1
+  ...
+    1| > cbind(X, sapply(v, function(i) f(X[-1], i)))
+    2|  ID X1 X2 X3 X4 X5 1 2 3 4 5
+    3| 1 1 1 2 NA 4 5 1 1 1 0 1
+    4| 2 2 NA 1 NA 2 NA 1 1 0 0 0
+  ...
+    1| > cbind(X, sapply(v, function(i) f(X[-1], i)))
+    2|  ID X1 X2 X3 X4 X5 1 2 3 4 5
+    3| 1 1 1 2 NA 4 5 1 1 1 0 1
+    4| 2 2 NA 1 NA 2 NA 1 1 0 0 0
+    5| 3 3 NA 1 NA NA 2 1 1 0 0 0
+  ...
+
+===== Q79566689 cand B (gold=B) block#1 lang=typescript
+  FLAG L5: syntax error | fun connectionFactoryCustomizer(): ConnectionFactoryCustomizer {
+  FLAG L9: syntax error | }
+    3|  @Bean
+    4|  @ConditionalOnProperty(name = ["spring.rabbitmq.ssl.enabled"], havingValue = "true", matchIfMissing = false)
+    5|  fun connectionFactoryCustomizer(): ConnectionFactoryCustomizer {
+    6|  return ConnectionFactoryCustomizer { 
+    7|  it.saslConfig = DefaultSaslConfig.EXTERNAL
+  ...
+    7|  it.saslConfig = DefaultSaslConfig.EXTERNAL
+    8|  }
+    9|  }
+   10| }
+   11| 
+  ...
+
+===== Q79423223 cand A (gold=B) block#4 lang=typescript
+  FLAG L1: syntax error | (?: \\\\ )* # escapes
+  FLAG L2: syntax error | \\ [\S\s]
+  FLAG L4: syntax error | \[ [^\]\\]* # class
+    1|  (?: \\\\ )* # escapes
+    2|  \\ [\S\s] 
+    3| | 
+  ...
+    1|  (?: \\\\ )* # escapes
+    2|  \\ [\S\s] 
+    3| | 
+    4|  \[ [^\]\\]* # class
+  ...
+    2|  \\ [\S\s] 
+    3| | 
+    4|  \[ [^\]\\]* # class
+    5|  (?: \\ [\S\s] [^\]\\]* )*
+    6|  \] 
+  ...

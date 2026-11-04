@@ -1,0 +1,136 @@
+\section{Provenance of every reported number}
+\label{app:provenance}
+
+Every aggregate in this paper is computed from a per-item artifact. This
+appendix maps each table and figure to the file it was derived from, so that
+a reader can re-run the aggregation without re-running inference. Paths are
+relative to the project root; JSONL artifacts contain one record per
+question and are the primary source, summary JSON files contain the
+aggregates used in the text.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{p{0.26\linewidth}p{0.34\linewidth}p{0.36\linewidth}}
+\toprule
+Quantity & Artifact & How it is computed \\
+\midrule
+Split sizes and pair counts (Table~\ref{tab:data}) &
+\path{multi_splits/split_summary.json} &
+counts recorded by the split builder (seed 42); pairs = one positive plus
+$|c|-1$ negatives per question \\
+\midrule
+SO validation accuracies, CIs, McNemar, ECE (Table~\ref{tab:so},
+Fig.~\ref{fig:so}) &
+\path{paper_data/stats_suite.json}; per-item files under
+\path{ablation/} &
+accuracy over \texttt{status=ok} rows; $n_{10}/n_{01}$ from per-item
+correctness; exact binomial $p$; ECE with ten equal-width bins over top
+$p_{\text{best}}$ \\
+\midrule
+SO test result (Table~\ref{tab:test}) &
+\path{a5gen/student_combo_test_results.jsonl} (md5 9dc99067);
+\path{paper_data/so_val_test_summary.json} &
+1{,}337 correct of 1{,}860; vote baseline from the parquet score map;
+router flag from the per-item routed field \\
+\midrule
+CV candidate-size, vote and gold-letter distributions &
+\path{paper_data/cv_payloads_report.json} &
+counts over the 1{,}800 written payloads; zero-vote = maximum score 0;
+tied-top = more than one candidate at the maximum positive score \\
+\midrule
+CV accuracies and disagreement subsets (Table~\ref{tab:cv},
+Fig.~\ref{fig:cv}) &
+\path{ablation/student_cv_full.jsonl} and the sibling
+\texttt{student\_cv\_*} files (including \texttt{student\_cv\_a4only},
+md5 da5055a4); \texttt{a4only} CI and McNemar in
+\path{paper_data/cv_a4only_report.json} &
+accuracy over all 1{,}800 rows (parse failures counted wrong); disagreement
+subset = picks differ from the vote argmax, then per-system accuracy on that
+subset \\
+\midrule
+14B replication &
+\path{ablation/student_cv14b_full.jsonl} and siblings &
+same aggregation on 1{,}799 parsed rows \\
+\midrule
+$\tau$ sweep, candidate strata, cost table (Fig.~\ref{fig:route},
+Fig.~\ref{fig:cost}, Table~\ref{tab:cost}) &
+\path{paper_data/robustness_report.json} &
+closed-form recomputation from per-item vote counts and picks, verified by
+zero mismatches against the original decisions at $\tau{=}0.3$; GPU-hours
+from stage-cache modification times of cold runs \\
+\midrule
+Generation scores, $n{=}90$ and $n{=}300$ (Table~\ref{tab:a5},
+Fig.~\ref{fig:a5}) &
+\path{ablation/gates.jsonl} (90);
+\path{a5gen/gates_expand300.jsonl} (md5 1e84cdb2) &
+mean blind score per configuration; paired $\Delta$ and better/worse/tie
+against C1 within question; sign test on discordant pairs \\
+\midrule
+Three-dimensional scores (Table~\ref{tab:dims}) &
+\path{a5gen/gates_expand300_d3.jsonl} (md5 dbeb964c) &
+per-dimension mean and paired sign test, same pairing as above \\
+\midrule
+C2 format control (neutral rendering, $n{=}300$) &
+\path{a5gen/gates_neutral300.jsonl} (md5 54e7889b);
+\path{paper_data/neutral_notes_report.json} (md5 23951e49) &
+same 300 records, same judge and system prompt; the A2/A3 findings
+rewritten as four natural-language lines; paired $\Delta$ against C1 and
+raw-vs-neutral $\Delta$ computed by
+\path{scripts/eval_neutral_notes.py} \\
+\midrule
+A5-exp composition and leak audit &
+\path{paper_data/expand300_report.json};
+\path{a5gen/records_expand300.jsonl} (md5 70b39a2c) &
+180 code and 120 non-code; 19{,}910 training items and 90 prior items
+excluded; 20{,}000 excluded positions checked \\
+\midrule
+End-to-end routing (Fig.~\ref{fig:e2e}) &
+\path{router_e2e_output.jsonl}, \path{gate_e2e.jsonl} (mixed workload);
+\path{gen_challenge450_output.jsonl}, \path{gates_challenge450.jsonl}
+(md5 a88e38d2), summary \path{paper_data/challenge450_summary.json} &
+select accuracy over 150 routed questions; 2$\times$2 and the sign test are
+recomputed by \path{scripts/_challenge450_summary.py} from the per-item
+judge verdicts joined to the select results \\
+\midrule
+Teacher and frontier baselines; A2 audit &
+baseline files under \path{ablation/};
+\path{scripts/_baseline_author_mcnemar.py} and its log &
+same accuracy aggregation; audit rates are counts over A2 verdicts in the
+saved per-item outputs \\
+\midrule
+Teacher-correctness split (Sec.~\ref{sec:so_ablation}) &
+\path{paper_data/teacher_subset_report.json}; per-item
+\texttt{teacher\_val\_trajectories.jsonl} and
+\texttt{student\_woA2\_a3route.jsonl} &
+validation split by whether the teacher's pick is correct; student
+accuracy per split; sign test on the disagree-with-teacher subset
+(\path{scripts/_teacher_subset.py}) \\
+\bottomrule
+\end{tabular}
+\caption{Artifact map. ``SO'' = Stack Overflow; ``CV'' = CrossValidated.
+All JSONL files carry one row per question with the fields used by the
+aggregation.}
+\label{tab:prov}
+\end{table*}
+
+\paragraph{Rounding and recomputation.} Accuracies are reported to four
+decimals, differences in percentage points to two, and $p$-values either
+exactly as returned by the binomial tail or as an order of magnitude when
+smaller than $10^{-4}$. Differences are computed from the per-item
+booleans, not from the rounded accuracies, so a table can show a
+difference that disagrees with the rounded column by 0.01 in the last
+digit.
+
+\paragraph{Audit protocol.} This appendix exists so that no number needs
+to be taken on trust: every table is regenerated from the per-item
+artifacts above by the scripts named in the table. The protocol caught
+two values that had circulated in internal progress notes but have no
+artifact behind them, and both were dropped. (i) The Stack Overflow
+validation accuracy of the full chain is 0.7115 on 1{,}857 parsed rows; a
+figure of 0.7398 that appeared in one note is not reproducible and is not
+used. (ii) The CrossValidated payload is not ``all two-candidate'':
+78.5\% of questions have two candidates and the rest have three or more,
+as reported in Sec.~\ref{sec:data}. All tables in this paper are
+generated from the artifacts above, not from the notes.

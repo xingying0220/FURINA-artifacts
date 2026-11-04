@@ -1,0 +1,222 @@
+[
+ {
+  "qid": "79434138",
+  "votes": {
+   "A": 3,
+   "B": 2
+  },
+  "gold": "A",
+  "student": "B",
+  "conf": 0.9,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "B",
+    "p_best": 0.9,
+    "reason": "A2 pass; A fails syntax check."
+   },
+   {
+    "candidate": "A",
+    "p_best": 0.1,
+    "reason": "A2 fail; invalid MySQL syntax."
+   }
+  ],
+  "question": "Title: MySQL MAX() function returns NULL on empty table - How to get an empty result set instead? Tags: <sql><mysql> Question body: I'm working with a MySQL database and have a table named orders. This table includes columns such as order_number and customer_number. I need to retrieve the maximum customer_number from the orders table. To achieve this, I'm using the following SQL query: ``` SELECT MAX(customer_number) ...",
+  "gold_body": "<p>Use a <code>HAVING</code> condition to filter the result set:</p> <pre><code>SELECT MAX(customer_number) AS customer_number FROM orders HAVING COUNT(*) &gt; 0; </code></pre> <p>But normally you should expect an aggregated query without <code>GROUP BY</code> to return a single row. When processing the result, is it r ...",
+  "pick_body": "<p>You can group by a constant such as <code>''</code> or <code>(SELECT 1)</code></p> <pre class=\"lang-sql prettyprint-override\"><code>SELECT MAX(customer_number) AS customer_number FROM orders GROUP BY ''; </code></pre> <p>The logic is that without a <code>GROUP BY</code> at all then you have a scalar aggregate, where ..."
+ },
+ {
+  "qid": "79538394",
+  "votes": {
+   "A": 6,
+   "B": 7
+  },
+  "gold": "B",
+  "student": "A",
+  "conf": 0.85,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 0.85,
+    "reason": "A2 pass, correct standard citation, B fails verification."
+   },
+   {
+    "candidate": "B",
+    "p_best": 0.15,
+    "reason": "A2 fail, contradicts standard UB rules."
+   }
+  ],
+  "question": "Title: Is dereferencing std::span::end always undefined? Tags: <c++><iterator><language-lawyer><undefined-behavior><std-span> Question body: While browsing cppreference to see if there is any container (or adapter or view) whose `end` can be dereferenced, I stumbled upon `std::span::end`. The article has the usual note saying: Returns an iterator to the element following the last element of the span. This element act ...",
+  "gold_body": "<p>I think it is implementation-defined as to whether dereferencing <code>std::span::end()</code> is <em>always</em> unsafe or <em>sometimes</em> defined behaviour. Pedantically that isn't the same as undefined behaviour, but it is very close.</p> <p><code>std::span&lt;T&gt;::iterator</code> is an implementation define ...",
+  "pick_body": "<p>I believe the answer is yes. It is undefined. In <a href=\"https://eel.is/c++draft/span.iterators\" rel=\"nofollow noreferrer\">span.iterators#4</a>, the iterator is specified to return the past-the-end value.</p> <blockquote> <p><code>constexpr iterator end() const noexcept;</code><br /> Returns: An iterator which is t ..."
+ },
+ {
+  "qid": "79834938",
+  "votes": {
+   "A": 3,
+   "B": 4
+  },
+  "gold": "B",
+  "student": "A",
+  "conf": 0.85,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 0.85,
+    "reason": "A2 pass; B fails compilation; direct solution."
+   },
+   {
+    "candidate": "B",
+    "p_best": 0.15,
+    "reason": "A2 fail; references non-existent property; model change required."
+   }
+  ],
+  "question": "Title: How to get the list of attribute codes for each item? Tags: <c#><asp.net-core><entity-framework-core><ef-core-8.0> Question body: I am writing a Web API endpoint, data comes from SQL Server, and I'm using EF Core 8.0. I have a table of products and another table that maps the product codes to product attributes (one-to-many) with these models: ``` public class Product { public string Code { get; set; } public  ...",
+  "gold_body": "<p>The product and product attribute are not related in your model. You need to add <a href=\"https://learn.microsoft.com/en-us/ef/core/modeling/relationships/one-to-many\" rel=\"nofollow noreferrer\">navigational properties</a> of you want to model relationships. Normally this would look like:</p> <pre><code>public class  ...",
+  "pick_body": "<p>The 2nd parameter of the last delegate of the <code>GroupJoin</code> method is a group (<code>IEnumerable&lt;ProductAttribute&gt;</code>), not a single <code>ProductAttribute</code> instance, so you just need to:</p> <pre><code>var products2 = dbContext.Products .GroupJoin(dbContext.ProductAttributes, p =&gt; p.Code ..."
+ },
+ {
+  "qid": "79895376",
+  "votes": {
+   "A": 3,
+   "B": 2,
+   "C": 0
+  },
+  "gold": "A",
+  "student": "C",
+  "conf": 0.85,
+  "margin_votes_gold_minus_pick": 3,
+  "ranking": [
+   {
+    "candidate": "C",
+    "p_best": 0.85,
+    "reason": "Only A2 pass; complete code; verified performance gain."
+   },
+   {
+    "candidate": "B",
+    "p_best": 0.1,
+    "reason": "Unverifiable; truncated code; incomplete implementation details."
+   },
+   {
+    "candidate": "A",
+    "p_best": 0.05,
+    "reason": "Unverifiable; lacks Java implementation; incomplete solution."
+   }
+  ],
+  "question": "Title: Slow performance with SQL Server MERGE using Spring JdbcTemplate batchUpdate for ~14k records Tags: <java><sql-server><spring-boot><jdbc><spring-jdbc> Question body: I am experiencing significant performance issues when performing an \"upsert\" operation on a SQL Server table using Spring Boot's `JdbcTemplate.batchUpdate` in my Java 17, springboot 3.2.5 version app. I have a table called `fund_return` with a Clu ...",
+  "gold_body": "<p>It would go a lot faster doing this using a single <code>MERGE</code> against a Table Valued Parameter. I'm not entirely sure the syntax for this in Java, but <a href=\"https://learn.microsoft.com/en-us/sql/connect/jdbc/using-table-valued-parameters?view=sql-server-ver17\" rel=\"nofollow noreferrer\">there's documentati ...",
+  "pick_body": "<p>Thanks to the commenters, I realized that using JdbcTemplate.batchUpdate with a MERGE statement falls back to RBAR (row-by-row) execution. The JDBC driver doesn't translate complex MERGE statements into true bulk operations like it does for simple INSERTs, resulting in ~22,000 separate db operations.</p> <p>The Solu ..."
+ },
+ {
+  "qid": "79774482",
+  "votes": {
+   "A": 3,
+   "B": 2
+  },
+  "gold": "A",
+  "student": "B",
+  "conf": 0.7,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "B",
+    "p_best": 0.7,
+    "reason": "SQL solution matches existing query structure and intent."
+   },
+   {
+    "candidate": "A",
+    "p_best": 0.3,
+    "reason": "PHP-side calculation requires code rewrite; less direct."
+   }
+  ],
+  "question": "Title: Displaying about to expire items Tags: <php><codeigniter><codeigniter-3> Question body: I'm displaying Expired Items using this (codeigniter 3) ``` $qs6=\"SELECT a.item_name,a.item_code,b.category_name,a.expire_date from db_items as a,db_category as b where b.id=a.category_id and a.expire_date<='\".date(\"Y-m-d\").\"' and a.status=1 limit 10\"; $q6=$this->db->query($qs6); if($q6->num_rows()>0){ $i=1; foreach ($q6->r ...",
+  "gold_body": "<p>You found the answer almost yourself. The key is the &quot;date()&quot; function.</p> <p>date(&quot;Y-m-d&quot;) accepts yet another parameter: the timestamp. Without this timestamp, date() assumes the date of today. But you certainly can specify the timestamp to be any other date.</p> <p>date(&quot;Y-m-d&quot;, str ...",
+  "pick_body": "<p>You probably want to use BETWEEN to select all records with an expiry date between today and the date 4 months from now:</p> <pre><code>SELECT a.item_name,a.item_code,b.category_name,a.expire_date from db_items as a,db_category as b where b.id=a.category_id and a.expire_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), ..."
+ },
+ {
+  "qid": "79301929",
+  "votes": {
+   "A": 4,
+   "B": 0,
+   "C": 5
+  },
+  "gold": "C",
+  "student": "A",
+  "conf": 0.7,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "A",
+    "p_best": 0.7,
+    "reason": "A2 pass, safe native bash, handles spaces"
+   },
+   {
+    "candidate": "C",
+    "p_best": 0.2,
+    "reason": "A2 unverifiable, truncated, complex quoting"
+   },
+   {
+    "candidate": "B",
+    "p_best": 0.1,
+    "reason": "A2 fail, does not declare variables"
+   }
+  ],
+  "question": "Title: Bash declare not liking values with spaces Tags: <bash><shell><awk><declare> Question body: This is a continuation of awk gsub not replacing all instances of period in field. I have some input: ``` $ cat ./ipv4settings.txt ipv4.gateway: 192.168.2.1 ipv4.routes: -- ipv4.route-metric: -1 ipv4.route-table: 0 (unspec) ``` I'm able to generate the desired output (somewhat): ``` $ awk 'BEGIN{FS=\":[[:space:]]+\";OFS=\" ...",
+  "gold_body": "<p>Modifying my <a href=\"https://stackoverflow.com/a/79301926\">answer</a> to OP's previous question:</p> <pre><code>$ cat ipv4.awk BEGIN { sq = &quot;\\x27&quot; } ####### # if 1st field will convert to an invalid variable name then print # a message to stderr (printing to stdout will cause problems with # the follow-on ...",
+  "pick_body": "<p>In native bash, avoiding the security issues implicit with <code>source</code> or <code>eval</code>:</p> <pre><code>#!/usr/bin/env bash regex='^([[:alnum:]._-]+)[:][[:space:]]+([^[:space:]].*)$' while IFS= read -r line; do [[ $line =~ $regex ]] || { echo &quot;WARNING: Unrecognized line: $line&quot; &gt;&amp;2 conti ..."
+ },
+ {
+  "qid": "79860245",
+  "votes": {
+   "A": 3,
+   "B": 2
+  },
+  "gold": "A",
+  "student": "B",
+  "conf": 0.65,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "B",
+    "p_best": 0.65,
+    "reason": "Directly addresses array formula request; A uses map() instead."
+   },
+   {
+    "candidate": "A",
+    "p_best": 0.35,
+    "reason": "Provides array formula but primary solution is map()"
+   }
+  ],
+  "question": "Title: Google Sheets array formula not working across multiple columns Tags: <google-sheets><google-sheets-formula> Question body: Question - short version In Google Sheets, how can you apply `ARRAYFORMULA` to the formula ``` =IF(ISBLANK(B3), , SUM(SPLIT(B3, \" \"))) ``` across all following columns? Question - long version I'm playing a game called Banished. You build a small village with people. It's fun and challeng ...",
+  "gold_body": "<blockquote> <p><em>across all following columns?</em></p> </blockquote> <p>That can be done with an array formula, but it's easier to use <code>map()</code>, like this:</p> <pre><code>=map(B3:3, lambda(t, iferror(sum(split(t, &quot; &quot;))))) </code></pre> <p>To do the same with an array formula, wrap the array in < ...",
+  "pick_body": "<p>Instead of the <code>ARRAYFORMULA</code>, use the <code>BYCOL</code> function</p> <pre><code>=BYCOL(B3:E3,LAMBDA(input, SUM(SPLIT(input,&quot; &quot;)))) </code></pre> <p>Replace <code>B3:E3</code> with the corresponding range reference. Based on the data shown in the screenshot, <code>B3:L3</code>, but considering  ..."
+ },
+ {
+  "qid": "79942671",
+  "votes": {
+   "A": 3,
+   "B": 2
+  },
+  "gold": "A",
+  "student": "B",
+  "conf": 0.65,
+  "margin_votes_gold_minus_pick": 1,
+  "ranking": [
+   {
+    "candidate": "B",
+    "p_best": 0.65,
+    "reason": "Clean public API, A2 pass, A3 score 5."
+   },
+   {
+    "candidate": "A",
+    "p_best": 0.35,
+    "reason": "A2 pass, but uses undocumented internal methods."
+   }
+  ],
+  "question": "Title: Trying to use a graphic to mask another graphic then count pixel colors from the result, but count is wrong Tags: <javascript><html><canvas><createjs> Question body: I'm using a black colored circle as the mask of a red rectangle that's 100x100, which is 10,000 pixels. The mask looks great and gives a nice red circle, but when I try to count all the red pixels in the result, I get 10,000 (the original rectangl ...",
+  "gold_body": "<p>As Yogi said in the comments, there's no need for the <code>create.js</code> wrappers to achieve what you want here. The standard canvas API is enough and its use is as simple as create.js.</p> <p>Now, for the case that you are working with a large codebase and can't change it all, and since I've already dived deep  ...",
+  "pick_body": "<p>You can also wrap the shape in a <code>Container</code> and call <code>cache</code> on that. This will ensure that the mask is applied via <code>shape.updateContext</code> as kikon has mentioned.</p> <p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-rea ..."
+ }
+]

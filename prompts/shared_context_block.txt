@@ -1,0 +1,22 @@
+# ============================================================
+# Retriever 注入段（公共前缀） · v1.1 · 2026-09-19
+# 用法：拼接在 A1/A2/A3 的 user message 顶部，{K} 默认 3；
+#       相似度阈值自适应：0.7 起步，检不到每次 -0.1，下限 0.5。
+# 变更：v1.1 增加防偏袒第二句（防止 A4 偏袒与案例同源的候选）。
+# ============================================================
+
+Below are {K} historical resolved cases retrieved by semantic similarity (descending), provided as REFERENCE ONLY. They are NOT answers to the current question. Do not copy them, and do not favor any candidate answer merely because it resembles a retrieved case.
+
+[Case 1] similarity {s1}
+Q: {case1_title} — {case1_summary}
+Accepted answer (key points): {case1_answer_truncated_500tok}
+
+[Case 2] similarity {s2}
+Q: {case2_title} — {case2_summary}
+Accepted answer (key points): {case2_answer_truncated_500tok}
+
+[Case 3] similarity {s3}
+Q: {case3_title} — {case3_summary}
+Accepted answer (key points): {case3_answer_truncated_500tok}
+
+--- End of retrieved cases ---

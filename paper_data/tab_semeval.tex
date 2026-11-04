@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+System & Acc@1 & MAP \\
+\midrule
+KeLP (primary, in-domain) & 89.08 & 88.43 \\
+Beihang-MSRA (primary, in-domain) & 88.40 & 88.24 \\
+IIT-UHH (primary, in-domain) & 87.03 & 86.88 \\
+ECNU (primary, in-domain) & 87.03 & 86.72 \\
+bunji (primary, in-domain) & 86.69 & 86.58 \\
+\midrule
+IR baseline (official) & 73.38 & 72.61 \\
+All-Good baseline (official) & 51.19 & --- \\
+\midrule
+\sysname{} (zero-shot) & 89.76 & --- \\
+\bottomrule
+\end{tabular}
+\caption{SemEval-2017 Task 3 Subtask A (English, Qatar Living;
+293 threads, 287 with at least one
+\emph{Good} comment, so the attainable ceiling is
+97.95). Officially published systems are ranked by
+MAP and were trained on the task's own training data; our row is
+zero-shot with no in-domain training and with all votes set to zero,
+so the comparison bounds transfer rather than claims parity. Acc@1 is
+the official ACC@01 column (top-ranked comment is \emph{Good});
+the classification-accuracy column of the official table is a
+per-comment label accuracy and is therefore not comparable and not
+reported here.}
+\label{tab:semeval}
+\end{table}

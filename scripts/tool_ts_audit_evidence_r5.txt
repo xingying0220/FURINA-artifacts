@@ -1,0 +1,288 @@
+
+===== Q79278385 cand A (gold=B) block#2 lang=jsx
+  FLAG L2: syntax error | lapply(1:2, function(i){
+  FLAG L4: syntax error | DTmtcars[, .(
+  FLAG L6: syntax error | DISP = sum(disp)/.N ,
+    1| rbindlist(
+    2|  lapply(1:2, function(i){
+    3|  if(i == 1){
+    4|  DTmtcars[, .(
+  ...
+    2|  lapply(1:2, function(i){
+    3|  if(i == 1){
+    4|  DTmtcars[, .(
+    5|  QSEC = mean(qsec) ,
+    6|  DISP = sum(disp)/.N ,
+  ...
+    4|  DTmtcars[, .(
+    5|  QSEC = mean(qsec) ,
+    6|  DISP = sum(disp)/.N ,
+    7|  VS = sum(vs !=0)), 
+    8|  by = gear]
+  ...
+
+===== Q79117219 cand B (gold=A) block#3 lang=tsx
+  FLAG L7: missing token | onPageChange(pageSize: number) {
+    5|  this.apiService.getData(this.pageNumber(), this.pageSize()))();
+    6| 
+    7| onPageChange(pageSize: number) {
+    8|  this.pageSize.set(pageSize);
+    9|  // How to set data to dataResponse reactively to signal without manually unsubscribe?
+  ...
+
+===== Q79295327 cand B (gold=A) block#1 lang=javascript
+  FLAG L7: syntax error | let same = [... new Set(seated)].length == seated.length; Checks for duplicates
+    5|  //e.source.toast(`gate1 e.value = ${e.value}`)
+    6|  let seated = sh.getRange(2,2,3,3).getValues().flat().filter(e => e);
+    7|  let same = [... new Set(seated)].length == seated.length; Checks for duplicates
+    8|  if(seated && !same){
+    9|  e.range.setValue("");
+  ...
+
+===== Q78998696 cand B (gold=B) block#1 lang=jsx
+  FLAG L1: syntax error | <Dropdown
+    1| <Dropdown
+    2|  options={voucherOptions}
+    3|  placeholder={intl.formatMessage({ ...messages.voucherOptions.placeholder })}
+  ...
+
+===== Q78999966 cand A (gold=C) block#1 lang=typescript
+  FLAG L1: syntax error | readonly isLoadingRouteConfig$ = this.router.events.pipe(
+  FLAG L5: missing token | ? timer(250).pipe(map(() => true)
+    1| readonly isLoadingRouteConfig$ = this.router.events.pipe(
+    2|  filter((ev) => (ev instanceof RouteConfigLoadStart) || (ev instanceof RouteConfigLoadEnd)),
+    3|  switchMap((ev) => 
+  ...
+    3|  switchMap((ev) => 
+    4|  (ev instanceof RouteConfigLoadStart)
+    5|  ? timer(250).pipe(map(() => true)
+    6|  : of(false)
+    7|  ),
+  ...
+
+===== Q79650103 cand A (gold=B) block#3 lang=javascript
+  FLAG L1: syntax error | ["omnisharp"] = function()
+  FLAG L4: syntax error | cmd = { vim.fn.stdpath("data") .. "/mason/packages/omnisharp/run" },
+  FLAG L6: syntax error | })
+    1| ["omnisharp"] = function()
+    2|  lspconfig.omnisharp.setup({
+    3|  capabilities = capabilities,
+  ...
+    2|  lspconfig.omnisharp.setup({
+    3|  capabilities = capabilities,
+    4|  cmd = { vim.fn.stdpath("data") .. "/mason/packages/omnisharp/run" },
+    5|  enable_import_completion = true,
+    6|  })
+  ...
+    4|  cmd = { vim.fn.stdpath("data") .. "/mason/packages/omnisharp/run" },
+    5|  enable_import_completion = true,
+    6|  })
+    7|  end,
+    8| 
+  ...
+
+===== Q78999966 cand C (gold=C) block#1 lang=typescript
+  FLAG L1: syntax error | readonly isLoadingRouteConfig$ = this.router.events.pipe(
+    1| readonly isLoadingRouteConfig$ = this.router.events.pipe(
+    2|  filter(ev => ev instanceof RouteConfigLoadStart || ev instanceof RouteConfigLoadEnd),
+    3|  switchMap(ev => (ev instanceof RouteConfigLoadStart ? timer(250).pipe(map(() => true)) : of(false))));
+  ...
+
+===== Q79282351 cand A (gold=C) block#3 lang=tsx
+  FLAG L1: syntax error | final class LinkedValues extends AbstractCollection<V> implements
+    1| final class LinkedValues extends AbstractCollection<V> implements 
+    2|  SequencedCollection<V> {
+    3| 
+  ...
+
+===== Q79200763 cand A (gold=B) block#2 lang=jsx
+  FLAG L3: syntax error | @let input1 = (dataStream$ | async)?.result1;
+  FLAG L4: syntax error | @let input2 = (dataStream$ | async)?.result2;
+  FLAG L6: syntax error | <child
+    1| <h1>Parent Component</h1>
+    2| 
+    3| @let input1 = (dataStream$ | async)?.result1;
+    4| @let input2 = (dataStream$ | async)?.result2;
+    5|  
+  ...
+    2| 
+    3| @let input1 = (dataStream$ | async)?.result1;
+    4| @let input2 = (dataStream$ | async)?.result2;
+    5|  
+    6| <child 
+  ...
+    4| @let input2 = (dataStream$ | async)?.result2;
+    5|  
+    6| <child 
+    7|  [ngStyle]="{ 'visibility': loading() ? 'hidden' : 'unset' }" 
+    8|  [input1]="input1" 
+  ...
+
+===== Q78981416 cand B (gold=A) block#2 lang=jsx
+  FLAG L2: missing token | handleCloseToast={() => setToast(prev => ({...prev,isShowed:false})}
+    1| <Toast
+    2|  handleCloseToast={() => setToast(prev => ({...prev,isShowed:false})}
+    3|  color={toast.color}
+    4|  message={toast. Message}
+  ...
+
+===== Q79200763 cand A (gold=B) block#1 lang=tsx
+  FLAG L1: syntax error | @Component({...})
+  FLAG L4: syntax error | protected dataStream$!: Observable<{ result1: number; result2: number }>;
+  FLAG L6: syntax error | ngOnInit(): void {
+    1| @Component({...})
+    2| export Class ParentComponent implements OnInit {
+    3|  protected loading = signal<boolean>(false);
+  ...
+    2| export Class ParentComponent implements OnInit {
+    3|  protected loading = signal<boolean>(false);
+    4|  protected dataStream$!: Observable<{ result1: number; result2: number }>;
+    5| 
+    6|  ngOnInit(): void {
+  ...
+    4|  protected dataStream$!: Observable<{ result1: number; result2: number }>;
+    5| 
+    6|  ngOnInit(): void {
+    7|  this.getData();
+    8|  }
+  ...
+
+===== Q79611483 cand B (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | "screens": [
+    1|  "screens": [
+    2|  {
+    3|  "data": {
+  ...
+
+===== Q79434477 cand B (gold=B) block#1 lang=tsx
+  FLAG L1: syntax error | fun <T : TripManagerModule> getModule(moduleType: KClass<T>): T? =
+    1| fun <T : TripManagerModule> getModule(moduleType: KClass<T>): T? =
+    2|  modules
+    3|  .filterIsInstance(moduleType.java)
+  ...
+
+===== Q79735735 cand A (gold=A) block#1 lang=typescript
+  FLAG L2: syntax error | public decimal _count;
+  FLAG L3: syntax error | public int DecimalPlaces => DecimalPlacesHelper.GetDecimalPlaces(this);
+  FLAG L4: syntax error | public string CountDisplay => Count.ToString($"F{DecimalPlaces }");
+    1| [ObservableProperty]
+    2| public decimal _count;
+    3| public int DecimalPlaces => DecimalPlacesHelper.GetDecimalPlaces(this);
+    4| public string CountDisplay => Count.ToString($"F{DecimalPlaces }");
+  ...
+    1| [ObservableProperty]
+    2| public decimal _count;
+    3| public int DecimalPlaces => DecimalPlacesHelper.GetDecimalPlaces(this);
+    4| public string CountDisplay => Count.ToString($"F{DecimalPlaces }");
+    5| 
+  ...
+    2| public decimal _count;
+    3| public int DecimalPlaces => DecimalPlacesHelper.GetDecimalPlaces(this);
+    4| public string CountDisplay => Count.ToString($"F{DecimalPlaces }");
+    5| 
+    6| partial void OnCountChanged(decimal value)
+  ...
+
+===== Q79143162 cand I (gold=A) block#1 lang=typescript
+  FLAG L1: syntax error | export default async function RootLayout({children, params }: { children: React.ReactNode; params: Promise<{ locale: str
+  FLAG L3: syntax error | return()
+    1| export default async function RootLayout({children, params }: { children: React.ReactNode; params: Promise<{ l
+    2|  const { locale } = await params;
+    3|  return()
+  ...
+    1| export default async function RootLayout({children, params }: { children: React.ReactNode; params: Promise<{ l
+    2|  const { locale } = await params;
+    3|  return()
+    4| }
+    5| 
+  ...
+
+===== Q79790619 cand B (gold=A) block#2 lang=jsx
+  FLAG L3: missing token | return <div>{choices.map((v, index) => <DropdownItem index={index} selectedIndex={selectedIndex}>{v}</DropDownItem>}</di
+    1| function Dropdown({choices}) {
+    2|  const [selectedIndex, setSelectedIndex] = useState(0);
+    3|  return <div>{choices.map((v, index) => <DropdownItem index={index} selectedIndex={selectedIndex}>{v}</DropDow
+    4| }
+    5| 
+  ...
+
+===== Q79969017 cand B (gold=A) block#2 lang=javascript
+  FLAG L1: syntax error | "command": "/ucrt64/bin/gcc",
+  FLAG L2: syntax error | "args": [
+    1| "command": "/ucrt64/bin/gcc",
+    2| "args": [
+    3|  "-fdiagnostics-color=always",
+  ...
+    1| "command": "/ucrt64/bin/gcc",
+    2| "args": [
+    3|  "-fdiagnostics-color=always",
+    4|  "-g",
+  ...
+
+===== Q79493246 cand B (gold=A) block#1 lang=jsx
+  FLAG L4: syntax error | return (
+    2| 
+    3| export default function ProgressBar() {
+    4|  return (
+    5|  <Box color="progress.501">
+    6|  <LinearProgress
+  ...
+
+===== Q79148818 cand A (gold=A) block#1 lang=javascript
+  FLAG L2: syntax error | canvas.add(...(result.objects.filter((obj) => !!obj)))renderAll();
+    1|  fabric.loadSVGFromString(svg).then((result) => {
+    2|  canvas.add(...(result.objects.filter((obj) => !!obj)))renderAll();
+    3|  });
+    4| 
+  ...
+
+===== Q79507497 cand B (gold=A) block#1 lang=javascript
+  FLAG L9: syntax error | (tc, likes) => new
+    7|  tc => tc.thread.FrameworkId, 
+    8|  like => like.ThreadId, 
+    9|  (tc, likes) => new 
+   10|  {
+   11|  Thread = tc.thread,
+  ...
+
+===== Q79824360 cand B (gold=B) block#2 lang=javascript
+  FLAG L2: syntax error | .\print_argv.exe run --rm -it ${volume} my_image
+  FLAG L3: missing token | # "..\print_argv.exe" run --rm -it " -v \"//c/host/path:/container/path\" " my_image
+  FLAG L4: missing token | # [0] run
+    1| $volume = " -v `"//c/host/path:/container/path`" "
+    2| .\print_argv.exe run --rm -it ${volume} my_image
+    3| # "..\print_argv.exe" run --rm -it " -v \"//c/host/path:/container/path\" " my_image
+    4| # [0] run
+  ...
+    1| $volume = " -v `"//c/host/path:/container/path`" "
+    2| .\print_argv.exe run --rm -it ${volume} my_image
+    3| # "..\print_argv.exe" run --rm -it " -v \"//c/host/path:/container/path\" " my_image
+    4| # [0] run
+    5| # [1] --rm
+  ...
+    2| .\print_argv.exe run --rm -it ${volume} my_image
+    3| # "..\print_argv.exe" run --rm -it " -v \"//c/host/path:/container/path\" " my_image
+    4| # [0] run
+    5| # [1] --rm
+    6| # [2] -it
+  ...
+
+===== Q79715723 cand B (gold=A) block#2 lang=typescript
+  FLAG L2: syntax error | public sealed class JsonIgnoreForSerializationAttribute : JsonAttribute;
+    1| [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
+    2| public sealed class JsonIgnoreForSerializationAttribute : JsonAttribute;
+    3| 
+  ...
+
+===== Q79136519 cand C (gold=B) block#1 lang=javascript
+  FLAG L1: syntax error | <app-elevensies [drink]="{type: 'Milk'}"></app-elevensies>
+  FLAG L2: syntax error | <app-elevensies [drink]="{type: 'Tea', milk: false}"></app-elevensies>
+    1| <app-elevensies [drink]="{type: 'Milk'}"></app-elevensies>
+    2| <app-elevensies [drink]="{type: 'Tea', milk: false}"></app-elevensies>
+    3| <!-- <app-elevensies [drink]="{type: 'Milk', milk: false}"></app-elevensies>. ==> thorws error -->
+  ...
+    1| <app-elevensies [drink]="{type: 'Milk'}"></app-elevensies>
+    2| <app-elevensies [drink]="{type: 'Tea', milk: false}"></app-elevensies>
+    3| <!-- <app-elevensies [drink]="{type: 'Milk', milk: false}"></app-elevensies>. ==> thorws error -->
+    4| <!-- <app-elevensies [drink]="{type: 'Tea'}"></app-elevensies> ==> throws error -->
+  ...

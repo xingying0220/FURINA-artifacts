@@ -1,0 +1,120 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Stack Overflow (in-domain)}
+
+Our snapshot of the same window contains 207{,}280 questions. Of these,
+116{,}380 (56.0\%) carry one answer, 18{,}633 (9.0\%) carry an accepted
+answer, 20{,}312 (9.8\%) carry several answers and no accepted one, and
+52{,}415 (25.2\%) carry no answer; the last two groups are the two failure
+forms this paper serves, and together they are 35\% of the snapshot. Within
+the 38{,}945 multi-answer questions, 52.2\% never received an accepted
+answer and the median vote score across candidates is zero, so vote order
+does not separate them. The selection study is drawn from the
+accepted-answer group (9.0\%) and scored against it; the generation study
+is drawn from the no-answer group (25.2\%).
+
+For selection we take all questions posted between 2024-09-11 and 2026-09-11 from a
+Stack Overflow post dump, and keep a question if (i) it has a non-null
+\texttt{AcceptedAnswerId}, and (ii) at least two answers were posted within
+the window. The second condition is what makes selection a real task: a
+question with a single answer cannot discriminate between a ranker and a
+constant. This yields \textbf{18{,}586 eligible questions}. We split them
+by question, with seed 42, into 14{,}868 train / 1{,}858 validation /
+1{,}860 test questions (Table~\ref{tab:data}). Splitting at the question
+level is necessary because answers to the same question share the gold
+label; splitting at the answer level would leak.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Split & Questions & Pairs & Neg.\ pairs \\
+\midrule
+Train & 14{,}868 & 33{,}390 & 18{,}522 \\
+Validation & 1{,}858 & 4{,}359 & 2{,}501 \\
+Test & 1{,}860 & 4{,}384 & 2{,}524 \\
+\bottomrule
+\end{tabular}
+\caption{Stack Overflow splits. ``Pairs'' counts (question, answer)
+training pairs; a question contributes one positive (accepted) and
+$|c|-1$ negative pairs. The accepted answer is always present in the
+candidate set, which is verified at construction time.}
+\label{tab:data}
+\end{table}
+
+Candidates are anonymised: letters are assigned by a deterministic
+shuffle seeded with the question id, so position carries no information.
+The model sees the title, tags, a truncated question body (2{,}600
+characters) and each candidate truncated to 2{,}200 characters. The gold
+letter is the letter of the accepted answer. On the validation split the
+candidate-set size is 2 for 1{,}408 questions (75.8\%), 3 for 327
+(17.6\%), 4 for 89 (4.8\%), and $\ge 5$ for 34 (1.8\%).
+
+\subsection{CrossValidated (zero-shot transfer)}
+
+The second dataset is built from the CrossValidated (stats.stackexchange)
+post dump, using \emph{the same} selection rule, the same deterministic
+shuffle, the same truncation budgets and the same prompt template as the
+Stack Overflow payloads. The only protocol difference is that vote counts
+are embedded in the payload instead of looked up from a parquet side
+table, because the CrossValidated dump has no such table. From 47{,}505
+questions in the window, 2{,}399 satisfy the eligibility rule; we sample
+1{,}800 with seed 42.
+
+The window is 2019-05-31 to 2021-05-30. It matches the Stack Overflow
+window in length (24 months) but is disjoint in time, because the
+CrossValidated dump available to us ends in 2021. This has two
+consequences that we use deliberately: (a) the transfer is zero-shot in
+\emph{domain}, since no CrossValidated example is ever used for training
+or model selection; and (b) it is also a temporal shift, since the student
+was trained on 2024--2026 Stack Overflow and is tested on 2019--2021
+statistics questions.
+
+Two properties of this dataset matter for interpreting the numbers.
+First, candidate sets are smaller: 78.5\% of questions have exactly two
+candidates, 14.8\% have three, 4.0\% have four and 2.7\% have five or
+more; the mean of $1/|c|$, i.e.\ the accuracy of random guessing, is
+0.456. Second, the vote signal fails on 421 questions (23.4\%): 105
+questions have all-zero scores and 316 have a tie for the top score. This
+failure rate is what the routing mechanism is designed for, and it is
+measured rather than assumed.
+
+\subsection{Generation evaluation sets}
+
+The generation side needs questions with \emph{no} candidate set, so its
+data are drawn from a disjoint pool: questions with exactly one answer,
+a non-null accepted answer, an accepted-answer score $>0$, and an
+accepted-answer body between 500 and 2{,}500 characters. We keep the
+30{,}000 highest-scoring items of this pool as a quality anchor.
+From it we build two evaluation sets, both excluding every question used
+in adapter training (19{,}910 items) and every question used in earlier
+evaluation:
+
+\begin{itemize}
+\item \textbf{A5-dev} ($n{=}90$): the pre-registered set used for the
+first C1--C4 comparison.
+\item \textbf{A5-exp} ($n{=}300$): a stratified expansion, 180 code
+questions and 120 non-code questions, sampled with seed 42 from
+sub-pools of 1{,}911 and 178 items respectively. The oversampling of code
+questions is deliberate: the tool gate can only fire on code, so a
+natural distribution would leave too few trigger events to measure
+anything. The leak guard asserts that every sampled question is absent
+from the training positions; 20{,}000 excluded positions are checked at
+once and the assertion passes.
+\end{itemize}
+
+\subsection{What the label does and does not mean}
+\label{sec:label}
+
+All selection accuracies in this paper are \emph{implicit}: the top-ranked
+letter is compared with the community-accepted answer. This label is a
+strong proxy---it is produced by the asker, who has a direct interest in
+whether the blocker was removed---but it is not ground truth. It
+under-rewards late answers that fix the problem after the asker left,
+and it inherits any bias in who accepts what. Sec.~\ref{sec:limits}
+enumerates the claims this proxy cannot support. For generation we never
+use the proxy as a correctness label; we use a blind judge score, and we
+calibrate that score against the accepted answer as an anchor
+(Sec.~\ref{sec:a5}).

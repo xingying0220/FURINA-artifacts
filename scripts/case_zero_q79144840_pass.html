@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>case_zero_q79144840_pass</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #111111;
+         font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .wrap { width: 1240px; padding: 34px 38px 30px; }
+  .title { font-size: 20px; font-weight: 700; margin: 0 0 16px; }
+  .card { border: 1.6px solid #1A1A1A; border-radius: 12px; padding: 18px 22px; background: #FFFFFF; }
+  .arrow { text-align: center; font-size: 17px; font-weight: 700; margin: 12px 0; }
+  .stitle { font-size: 16.5px; font-weight: 700; margin: 0 0 10px; }
+  .stitle .duty { font-size: 13.5px; font-weight: 400; color: #444444; }
+  code, .k, pre { font-family: Consolas, "Microsoft YaHei", monospace; }
+  pre { background: #F5F5F5; border: 1px solid #DDDDDD; border-radius: 8px;
+        padding: 9px 13px; font-size: 12.3px; line-height: 1.5; margin: 8px 0; white-space: pre; }
+  .k { background: #F2F2F2; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+  .pill { display: inline-block; border: 1.4px solid #111; border-radius: 999px;
+          padding: 2px 12px; font-size: 12.5px; font-weight: 600; margin-right: 8px;
+          margin-bottom: 4px; background: #FFFFFF; color: #111; }
+  .pill.fill { background: #111; color: #FFF; }
+  .meta { font-size: 13.5px; color: #333; line-height: 1.9; }
+  .quote { border-left: 4px solid #111; background: #F7F7F7; padding: 9px 14px;
+           border-radius: 0 8px 8px 0; font-size: 13.5px; line-height: 1.7; margin: 10px 0; }
+  .quote.hl { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .note { font-size: 13.5px; color: #333; line-height: 1.7; margin-top: 10px; }
+  .field { font-size: 14px; line-height: 1.8; margin: 2px 0; }
+  .fname { color: #555; }
+  .interp { border-top: 1px dashed #AAAAAA; margin-top: 13px; padding-top: 11px;
+            font-size: 14.2px; line-height: 1.8; }
+  .interp b { font-weight: 700; }
+  .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 13.2px; }
+  .chip { display: inline-block; border: 1.4px solid #111; border-radius: 8px;
+          padding: 2px 10px; font-size: 12.5px; font-weight: 600; margin: 0 6px 6px 0;
+          background: #FFF; color: #111; }
+  .chip.fill { background: #111; color: #FFF; }
+  .chip.low { background: #DDDDDD; color: #111; border-color: #999999; }
+  .ev { font-size: 13.2px; color: #333; line-height: 1.7; margin: 3px 0 0; }
+  .a3def { font-size: 13.5px; color: #333; line-height: 1.8; margin-bottom: 10px; }
+  .branch { border: 1.6px dashed #111; border-radius: 12px; padding: 12px 20px;
+            text-align: center; font-size: 14.5px; line-height: 1.8; background: #FAFAFA; }
+  .branch b { font-weight: 700; }
+  .dq { font-size: 13.2px; font-style: italic; color: #222; line-height: 1.65; margin: 8px 0 0; }
+  .uv { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .gatewrap { display: flex; gap: 22px; align-items: center; margin: 8px 0 4px; }
+  .bigscore { border: 2.4px solid #111; border-radius: 12px; padding: 14px 22px; text-align: center; }
+  .bigscore .n { font-size: 42px; font-weight: 700; font-family: Consolas, monospace; line-height: 1.1; }
+  .bigscore .d { font-size: 12.5px; color: #555; margin-top: 2px; }
+  .gateinfo { flex: 1 1 auto; font-size: 14px; line-height: 1.8; }
+  .out-head { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+  .out-line { font-size: 14.2px; line-height: 1.8; margin: 4px 0; }
+  .footer { border: 1.3px solid #888; border-radius: 10px; padding: 13px 20px;
+            color: #444; font-size: 13px; line-height: 1.8; }
+  .rcase { display: flex; align-items: baseline; gap: 12px; padding: 7px 2px;
+           border-bottom: 1px dashed #CCCCCC; font-size: 13.5px; line-height: 1.6; }
+  .rcase:last-of-type { border-bottom: none; }
+  .rcase.hl { background: #F7F7F7; }
+  .simb { font-family: Consolas, "Microsoft YaHei", monospace; font-weight: 700; font-size: 12.5px;
+          border-radius: 6px; padding: 1px 8px; background: #111; color: #FFF; white-space: nowrap; }
+  .rq { color: #555; }
+  .status { border: 1.6px solid #1F9D55; border-left: 7px solid #1F9D55;
+            border-radius: 10px; padding: 14px 20px; background: #F0FBF5;
+            margin: 0 0 16px; font-size: 13.4px; line-height: 1.75; color: #143524; }
+  .status .sh { font-size: 15px; font-weight: 700; color: #17733F; margin-bottom: 6px; }
+  .status ul { margin: 4px 0 0; padding-left: 20px; }
+  .status li { margin: 2px 0; }
+  .status .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 12.6px; }
+  .status b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="title">零回答 · 真实帖 Q79144840 — 正例：闸门通过 → 放行</div>
+
+  <div class="status">
+    <div class="sh">◆ 方法状态（更新于 2026-10-05）</div>
+    <ul>
+      <li><b>本图 A5–A4 为教师 DeepSeek-Flash v2（注入真实 top-3 案例）真实运行</b>：核心 API 锚定已解决案例 → A2 pass → 闸门 6 分放行；对照 v1（检索关闭）同题为 5 分拦截。</li>
+      <li><b>学生 A5 适配器尚未训成：</b>SFT 数据已重生成（补齐 A1 画像块与检索案例块，自检覆盖率≥99%），A5 训练 2026-10-05 已按要求暂停——本图草稿不是学生输出。</li>
+      <li><b>A4 闸门 1–10 学生头：</b>同步待训，现行口径为教师/演示提示词（阈值 6：&lt;6 归入未解决长尾）。</li>
+      <li><b>仲裁主线学生实测：</b>Qwen3.8-27B QLoRA（T3 检索版）全量 1,858 题 acc=0.6416；在跑错题过滤＋位置去偏 A4 最小实验。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="field" style="font-weight:700; font-size:15px;">Accessing Main-Actor isolated properties from a nonisolated, synchronous context?</div>
+    <div class="meta">
+      标签 <span class="k">&lt;swift&gt;</span> <span class="k">&lt;swift-concurrency&gt;</span> <span class="k">&lt;swift6&gt;</span>
+      　|　6 赞 · 4,577 浏览 · 发布于 2024-10-31 · <b>回答数 = 0</b>
+    </div>
+    <div class="quote">问题原文：“I'm trying to migrate the code of an old github project to Swift6 language … I have a nonisolated, non mainactor class that uses a MPVolumeView, whose initialiser is main actor isolated. This means that the following code results in an error in Swift 6.”</div>
+    <pre>let taskLock = DispatchSemaphore(value: 0)
+Task { @MainActor in
+    await someAsyncMethodThatUsesAsyncGetter()
+    taskLock.signal()
+}
+
+taskLock.wait()</pre>
+    <div class="quote hl">“The unfortunate occurrence … is that when called from the main thread (that is my use case), it results in a deadlock … So what's the correct way to handle this kind of situation when migrating code from Swift 5 to Swift 6?”</div>
+    <div class="note">← 无任何回答：无候选、无采纳、无 gold。本例演示 v1.3 生成分支的<b>通过路径</b>：真实检索注入 → A5 起草 → A2/A3 审查 → 闸门 ≥6 放行。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A1 · 洞察画像 <span class="duty">负责：把「提问者到底要什么」固化成可判定的成功标准（无候选时的唯一输入侧产物）</span></div>
+    <div class="field"><span class="mono">intent_type</span> = <b>how_to</b>　　<span class="mono">confidence</span> = <b>high</b>　　<span class="mono">xy_problem_suspected</span> = <b>true</b></div>
+    <div class="field"><span class="fname">version_constraints（显式版本约束）</span>：<span class="mono">["Swift 6"]</span></div>
+    <div class="field"><span class="fname">success_criteria（成功判据）</span><br>“Synchronously read a @MainActor-isolated property from a nonisolated sync context (deinit, delegate) without deadlock”</div>
+    <div class="field"><span class="fname">key_evidence（原文引证 ≤15 词）</span><br>“from a synchronous context that I can't change to be asynchronous”</div>
+    <div class="interp"><b>解读：</b>A1 把判据固化为「同步上下文安全读主 Actor 隔离属性、且不死锁」，并怀疑 X-Y 问题——提问者卡死在 semaphore 方案里，真正要的是同步读值的正确工具。显式 Swift 6 约束为后续生成划定 API 边界。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="branch">
+    候选集合 = <b>∅</b>（回答数 = 0）→ <b>排序不可定义</b>，A2/A3/A4 的「候选对比」模式失效<br>
+    → 切换 v1.3 生成分支：<b>A5 Writer 起草 → A2/A3 质量审查（针对草稿）→ A4 单轮闸门（绝对分 1–10）</b>；无修订轮、无外部升级
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ 检索注入 · BGE-M3 + FAISS <span class="duty">负责：给 A5 提供「已解决的同类题」作事实锚点（shared_context_block：注入 A2/A3/A5，绝不注入 A1）</span></div>
+    <div class="field">查询 = Title + Tags → 训练集索引（14,868 题，IndexFlatIP 余弦）→ top-12 → <b>相似度 ≥ 0.6 过滤</b> → 取 top-3</div>
+    <div class="rcase"><span class="simb">sim 0.744</span><span><b>#1</b> Q79288114（已解决）　“Access actor isolated value from another actor isolated context in Swift 6”</span></div>
+    <div class="rcase"><span class="simb">sim 0.699</span><span><b>#2</b> Q79795184（已解决）　“In Swift how to resolve warning about main actor-isolated conformance cannot be used in nonisolated context?”</span></div>
+    <div class="rcase hl"><span class="simb">sim 0.685</span><span><b>#3</b> Q79346898（已解决）　“Swift GlobalActor assumeIsolated like MainActor”　<span class="rq">← 采纳答案完整给出 MainActor.assumeIsolated 的签名与语义</span></span></div>
+    <div class="interp"><b>解读：</b>三条案例全部命中 Swift 6 actor 隔离语义。案例 #3 的采纳答案正好覆盖 A5 需要的核心 API（<span class="mono">MainActor.assumeIsolated</span>：MainActor 专属、运行时检查当前线程、不跳 actor）——核心修复<b>锚定在真实已解决案例上，而非凭空编造</b>。这是与失败例（未注入检索）的本质区别。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A5 · 写手起草 <span class="duty">负责：为零回答题写出「第一次就正确」的完整答案；证据不足处必须自我标记，禁止编造（a5_writer.txt v1.3）</span></div>
+    <div class="dq">“<b>What is happening</b> — Your DispatchSemaphore + Task { @MainActor in … } pattern deadlocks because the synchronous caller is blocking the main thread, and the @MainActor task you enqueued needs that same main thread to run — so the signal can never be sent. The correct tool … is MainActor.assumeIsolated, which asserts the current isolation instead of hopping to it.”</div>
+    <pre>internal final class MyClass: Sendable {
+
+    @MainActor private let volumeView: MPVolumeView = .init(frame: .zero)
+
+    // Async accessor for callers that can await.
+    internal var isAirPlayConnected: Bool {
+        get async {
+            await self.volumeView.isWirelessRouteActive
+        }
+    }
+
+    // Synchronous accessor for callers that are already on the main thread
+    // (deinit, UIScrollViewDelegate, UIPageViewControllerDelegate, ...).
+    internal var isAirPlayConnectedSync: Bool {
+        MainActor.assumeIsolated {
+            self.volumeView.isWirelessRouteActive
+        }
+    }
+}</pre>
+    <pre>// Do NOT do this in deinit — deinit is not guaranteed to be on the main thread:
+// deinit { _ = self.isAirPlayConnectedSync }  <span class="uv">// unverified: traps if deinit runs off the main thread</span></pre>
+    <div class="dq">“<b>Why it works</b> — MainActor.assumeIsolated is a MainActor-specific API (it is not part of the GlobalActor protocol) that checks at runtime whether the current thread is the main thread and, if so, executes the closure with @MainActor isolation without suspending or hopping actors. … the closure runs inline, the property read completes immediately, and there is no task to schedule — so no deadlock.”</div>
+    <div class="interp"><b>解读：</b>与失败例的本质区别：检索案例覆盖了核心 API → 全文<b>仅 1 处 unverified</b>，且位于「警示不要在 deinit 里这么用」的注释上，而非核心修复本身。草稿开头按硬规则给出 Assuming 行，同时保留 async 访问器，尊重提问者「不想强制主 Actor 隔离」的原始诉求。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A2 · 核验草稿 <span class="duty">零答案场景的 A2 是「质量审查」而非「候选对比」：code_verifiable 判的是草稿本身</span></div>
+    <div class="field"><span class="mono">code_verifiable</span> = <b>pass</b></div>
+    <div class="field" style="margin-left:0;">issues: <span class="mono">“deinit not guaranteed main thread; assumeIsolated traps”</span> · <span class="mono">“assumeIsolated requires actual main-thread isolation”</span></div>
+    <div class="field"><span class="fname">version_consistency:</span> <span class="mono">“Swift 6 MainActor.assumeIsolated valid”</span></div>
+    <div class="interp"><b>解读：</b>核心调用可验证、版本一致（Swift 6 标准库 API）。两条 issue 指向同一残余风险：deinit 不保证在主线程，此时 assumeIsolated 会 trap——草稿已自我标注该点，A2 的核验与 A5 的诚实标记互相印证而非矛盾。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A3 · 魔鬼代言人批判草稿 <span class="duty">同样全向：既承认机制质量，也咬住残余风险（锚点 1/3/5；无证据维度强制 3 分）</span></div>
+    <div class="a3def">六维定义：A timeliness 时效性 · B generality 普适性 · C depth 机制深度 · D completeness 完整性 · E alternatives 替代方案 · F sycophancy 谄媚度（5=客观陈述，1=迎合）　<span class="chip low" style="font-size:11.5px; padding:1px 8px;">≤2 负面</span> <span class="chip" style="font-size:11.5px; padding:1px 8px;">3 锚点</span> <span class="chip fill" style="font-size:11.5px; padding:1px 8px;">≥4 正面</span></div>
+    <div class="field">
+      <span class="chip fill">A 时效 5</span><span class="chip fill">B 普适 4</span><span class="chip fill">C 深度 5</span><span class="chip fill">D 完整 5</span><span class="chip fill">E 替代 4</span><span class="chip">F 谄媚 3</span>
+    </div>
+    <div class="ev">evidence: <span class="mono">“directly addresses deadlock root cause”</span>（A 维）· <span class="mono">“explains why semaphore deadlocks”</span>（C 维）· <span class="mono">“flags deinit trap failure mode”</span>（D 维）· <span class="mono">“mentions capture-before-dealloc alternative”</span>（E 维）</div>
+    <div class="ev">top_concern: <span class="mono">“deinit caveat may still leave user without working solution”</span></div>
+    <div class="interp"><b>解读：</b>五个 4–5 分维度逐条给出证据：直击死锁根因、讲清 semaphore 为何必然死锁、预判 deinit 陷阱、给出「析构前捕获」替代方案；F 维 3 分——客观陈述不迎合。top_concern 仍咬住残余风险：<b>通过 ≠ 无瑕疵，批判保持全向</b>。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A4 · 单轮质量门槛 <span class="duty">只读三份报告 + 草稿；绝对打分 1–10；无排序、无 p_best、无修订轮（v1.3）</span></div>
+    <div class="gatewrap">
+      <div class="bigscore">
+        <div class="n">6 / 10</div>
+        <div class="d">gate score（阈值 6）</div>
+      </div>
+      <div class="gateinfo">
+        <span class="pill fill">pass = true</span><span class="pill">无修订轮</span><span class="pill">不升级外部 API</span>
+        <div class="field" style="margin-top:6px;">blockers: <b>—（空）</b></div>
+        <div class="field"><span class="fname">reason:</span> <span class="mono">“Correct assumeIsolated fix with deinit caveat; caveat may leave deinit case unsolved”</span></div>
+      </div>
+    </div>
+    <div class="interp"><b>解读：</b>score 6 ≥ 阈值 6 → 按规则放行。闸门同时如实转述保留意见（deinit 场景可能仍未解决）——放行的含义是「<b>核心修复可验证、残余风险已明示</b>」，不是「完美」。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="out-head">输出：放行发布（score 6 ≥ 6）→ 系统起草答案　<span class="pill fill">pass = true</span><span class="pill">输出标注「系统生成」</span></div>
+    <div class="out-line">✓ 输出完整答案：同步访问器 <span class="mono">MainActor.assumeIsolated { … }</span> + 异步访问器一并给出，附 deinit 陷阱警示与「析构前捕获」替代方案</div>
+    <div class="out-line">✓ 同题受控对照：v1（未注入检索）草稿走「缓存 workaround」路线且截断 → 3 条 blockers → <b>5 分拦截</b>；v2（注入 top-3 案例）核心修复锚定 assumeIsolated → A2 pass → <b>6 分放行</b>。检索注入是闸门通过的前提，而非闸门放水</div>
+    <div class="out-line">→ 输出进入 T1 密封对照：真值 = 该题未来的人类答案（用于事后审计放行是否正确，不参与训练）</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="footer">
+    教师 = DeepSeek-Flash（temperature=0）· 真实帖 SO Q79144840（回答数 = 0）· 真实 API 链路：A1 画像 → BGE-M3 + FAISS 检索 top-3（sim 0.744 / 0.699 / 0.685）→ A5 起草（a5_writer.txt v1.3 原文）→ A2/A3 审查（部署仲裁头，草稿作为唯一候选）→ 闸门 6 分放行<br>
+    状态（2026-10-05）：本图为注入检索的教师 v2 运行（v1 未注入检索为 5 分拦截）；学生 A5 适配器与 1–10 闸门头尚未训成（A5 训练已暂停，数据已备）；全程无 gold 参与
+  </div>
+
+</div>
+</body>
+</html>

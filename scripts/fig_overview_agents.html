@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fig_overview_agents</title>
+<style>body{margin:0;background:#FFFFFF}</style>
+</head>
+<body>
+<svg width="1215" height="412" viewBox="0 0 1215 412" xmlns="http://www.w3.org/2000/svg"
+     style="font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:#FFFFFF">
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1.5 1.5 L8.5 5 L1.5 8.5 Z" fill="#8A8A8A"/>
+  </marker>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="1.2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.14"/>
+  </filter>
+  <!-- P2 风格：人物剪像（头 + 肩弧），中心为原点 -->
+  <g id="person">
+    <circle cx="0" cy="-9" r="6.3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+    <path d="M -10 13 A 10 10 0 0 1 10 13" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- P2 风格：灰底放大镜（Retriever） -->
+  <g id="magglass" fill="none" stroke="#1A1A1A" stroke-linecap="round">
+    <circle cx="-2" cy="-2" r="8.2" stroke-width="2.4" fill="#FFFFFF"/>
+    <path d="M -5.5 -5.5 L -2 -2 L 1.5 -5.5 M -2 -2 L -2 3.5" stroke-width="1.8"/>
+    <path d="M 4.5 4.5 L 10.5 10.5" stroke-width="3.2"/>
+  </g>
+</defs>
+
+<!-- ============ 第一行：Posts with answers ============ -->
+<rect x="16" y="58" width="118" height="52" rx="26" fill="#FFFFFF" stroke="#C6C6C6" stroke-width="1.3"/>
+<text x="75" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A">Posts</text>
+<text x="75" y="93" text-anchor="middle" font-size="10.5" fill="#555555">with answers</text>
+<path d="M134 84 H154" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- A1 Profiler（人物 + 文档徽章） -->
+<g filter="url(#ds)"><rect x="156" y="28" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="189" y="36" width="46" height="46" rx="6" fill="#D9EAF7" stroke="#A8C4DC" stroke-width="1" stroke-dasharray="3 2.5"/>
+<use href="#person" transform="translate(212,61)"/>
+<g transform="translate(221,68)">
+  <rect width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+  <path d="M3.2 4.8 H9.8 M3.2 7.6 H9.8 M3.2 10.4 H8" stroke="#444444" stroke-width="1.1" fill="none"/>
+</g>
+<text x="212" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">A1 Profiler</text>
+<text x="212" y="110.5" text-anchor="middle" font-size="9.5" fill="#777777">question profiling</text>
+<text x="212" y="129" text-anchor="middle" font-size="9" fill="#999999">M1</text>
+
+<!-- gap: profile -->
+<path d="M268 84 H276" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="276" y="75.5" width="46" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="299" y="87.2" text-anchor="middle" font-size="9.5" fill="#666666">profile</text>
+<path d="M322 84 H334" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<!-- 迷你图标：画像文档 + 放大镜 -->
+<g transform="translate(337,66)">
+  <rect x="0" y="0" width="15" height="21" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1.3"/>
+  <path d="M10.5 0 V4.5 H15" fill="none" stroke="#333333" stroke-width="1.3"/>
+  <path d="M3 8 H12 M3 11.5 H12 M3 15 H9.5" stroke="#999999" stroke-width="1.1"/>
+  <circle cx="12" cy="17" r="4.2" fill="#FFFFFF" stroke="#1F9D55" stroke-width="1.7"/>
+  <path d="M15 20 L17.8 22.8" stroke="#1F9D55" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+<path d="M354 84 H366" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- Retriever（灰底放大镜） -->
+<g filter="url(#ds)"><rect x="368" y="28" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="401" y="36" width="46" height="46" rx="6" fill="#CDCDCD" stroke="#BDBDBD" stroke-width="1"/>
+<use href="#magglass" transform="translate(425,59)"/>
+<text x="424" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">Retriever</text>
+<text x="424" y="110.5" text-anchor="middle" font-size="9.5" fill="#777777">case retrieval</text>
+<text x="424" y="129" text-anchor="middle" font-size="9" fill="#999999">BGE-M3</text>
+
+<!-- gap: retrieve + Top-3 -->
+<path d="M480 84 H484" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="484" y="75.5" width="54" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="511" y="87.2" text-anchor="middle" font-size="9.5" fill="#666666">retrieve</text>
+<path d="M538 84 H550" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(552,70)">
+  <rect x="0" y="0" width="18" height="5.5" rx="2.75" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+  <rect x="0" y="8.5" width="18" height="5.5" rx="2.75" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+  <rect x="0" y="17" width="18" height="5.5" rx="2.75" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+  <circle cx="4.5" cy="2.75" r="1.7" fill="#1F9D55"/>
+  <circle cx="4.5" cy="11.25" r="1.7" fill="#1F9D55"/>
+  <circle cx="4.5" cy="19.75" r="1.7" fill="#1F9D55"/>
+</g>
+<text x="561" y="108" text-anchor="middle" font-size="9.5" fill="#777777">Top-3</text>
+<path d="M572 84 H578" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- A2 Examiner（人物 + 放大镜徽章） -->
+<g filter="url(#ds)"><rect x="580" y="28" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="613" y="36" width="46" height="46" rx="6" fill="#D9EAF7" stroke="#A8C4DC" stroke-width="1" stroke-dasharray="3 2.5"/>
+<use href="#person" transform="translate(636,61)"/>
+<g transform="translate(645,68)">
+  <rect width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+  <circle cx="5.2" cy="5.2" r="2.4" fill="none" stroke="#444444" stroke-width="1.1"/>
+  <path d="M7 7 L9.6 9.6" stroke="#444444" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+<text x="636" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">A2 Examiner</text>
+<text x="636" y="110.5" text-anchor="middle" font-size="9.5" fill="#777777">code checking</text>
+<text x="636" y="129" text-anchor="middle" font-size="9" fill="#999999">M2</text>
+
+<!-- gap: verify + Check -->
+<path d="M692 84 H698" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="698" y="75.5" width="44" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="720" y="87.2" text-anchor="middle" font-size="9.5" fill="#666666">verify</text>
+<path d="M742 84 H754" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(756,64)">
+  <rect x="0" y="3" width="16" height="21" rx="3" fill="#1F9D55" stroke="#14683B" stroke-width="1"/>
+  <rect x="5" y="0" width="6" height="4.5" rx="1.5" fill="#14683B"/>
+  <path d="M3.5 13.5 L7 17 L12.5 10.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="764" y="108" text-anchor="middle" font-size="9.5" fill="#777777">Check</text>
+<path d="M774 84 H790" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- A3 Critic（人物 + 气泡徽章） -->
+<g filter="url(#ds)"><rect x="792" y="28" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="825" y="36" width="46" height="46" rx="6" fill="#D9EAF7" stroke="#A8C4DC" stroke-width="1" stroke-dasharray="3 2.5"/>
+<use href="#person" transform="translate(848,61)"/>
+<g transform="translate(857,68)">
+  <rect width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+  <path d="M2.8 3.4 H10.2 V8.4 H6.4 L4.2 10.4 V8.4 H2.8 Z" fill="none" stroke="#444444" stroke-width="1"/>
+  <circle cx="4.8" cy="5.9" r="0.7" fill="#444444"/><circle cx="6.5" cy="5.9" r="0.7" fill="#444444"/><circle cx="8.2" cy="5.9" r="0.7" fill="#444444"/>
+</g>
+<text x="848" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">A3 Critic</text>
+<text x="848" y="110.5" text-anchor="middle" font-size="9.5" fill="#777777">adversarial</text>
+<text x="848" y="129" text-anchor="middle" font-size="9" fill="#999999">M2</text>
+
+<!-- gap: critique -->
+<path d="M904 84 H910" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="910" y="75.5" width="52" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="936" y="87.2" text-anchor="middle" font-size="9.5" fill="#666666">critique</text>
+<path d="M962 84 H974" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(976,69)">
+  <rect x="0" y="0" width="17" height="12.5" rx="3.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+  <path d="M4.5 12.5 V17 L9.5 12.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M8.5 3.2 V7.8" stroke="#222222" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="8.5" cy="10.3" r="0.9" fill="#222222"/>
+</g>
+<path d="M995 84 H1002" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- A4 Arbiter（人物 + 天平徽章，对应 P2 Judge） -->
+<g filter="url(#ds)"><rect x="1004" y="28" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="1037" y="36" width="46" height="46" rx="6" fill="#D9EAF7" stroke="#A8C4DC" stroke-width="1" stroke-dasharray="3 2.5"/>
+<use href="#person" transform="translate(1060,61)"/>
+<g transform="translate(1069,68)">
+  <rect width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+  <path d="M6.5 2.6 V10.6 M4.2 10.6 H8.8 M2.4 4.2 H10.6" fill="none" stroke="#444444" stroke-width="1.1"/>
+  <path d="M2.4 4.2 L1.4 6.8 H3.4 Z M10.6 4.2 L9.6 6.8 H11.6 Z" fill="#444444"/>
+</g>
+<text x="1060" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">A4 Arbiter</text>
+<text x="1060" y="110.5" text-anchor="middle" font-size="9.5" fill="#777777">verdict scoring</text>
+<text x="1060" y="129" text-anchor="middle" font-size="9" fill="#999999">M2</text>
+
+<!-- gap: rank + Verdict -->
+<path d="M1116 84 H1122" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="1122" y="75.5" width="36" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="1140" y="87.2" text-anchor="middle" font-size="9.5" fill="#666666">rank</text>
+<path d="M1158 84 H1170" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(1182,80)">
+  <path d="M-7 12 L5 -4" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round"/>
+  <rect x="-2" y="-11.8" width="13" height="7.6" rx="1.5" fill="#1A1A1A" transform="rotate(37 4.5 -8)"/>
+</g>
+<text x="1182" y="108" text-anchor="middle" font-size="9.5" fill="#777777">Verdict</text>
+
+<!-- ============ 第二行：Posts without answers ============ -->
+<rect x="16" y="298" width="118" height="52" rx="26" fill="#FFFFFF" stroke="#C6C6C6" stroke-width="1.3"/>
+<text x="75" y="317" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A">Posts</text>
+<text x="75" y="333" text-anchor="middle" font-size="10.5" fill="#555555">without answers</text>
+<path d="M134 324 H154" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- A1 Profiler -->
+<g filter="url(#ds)"><rect x="156" y="268" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="189" y="276" width="46" height="46" rx="6" fill="#D9EAF7" stroke="#A8C4DC" stroke-width="1" stroke-dasharray="3 2.5"/>
+<use href="#person" transform="translate(212,301)"/>
+<g transform="translate(221,308)">
+  <rect width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+  <path d="M3.2 4.8 H9.8 M3.2 7.6 H9.8 M3.2 10.4 H8" stroke="#444444" stroke-width="1.1" fill="none"/>
+</g>
+<text x="212" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">A1 Profiler</text>
+<text x="212" y="350.5" text-anchor="middle" font-size="9.5" fill="#777777">question profiling</text>
+<text x="212" y="369" text-anchor="middle" font-size="9" fill="#999999">M1</text>
+
+<!-- gap: profile -->
+<path d="M268 324 H276" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="276" y="315.5" width="46" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="299" y="327.2" text-anchor="middle" font-size="9.5" fill="#666666">profile</text>
+<path d="M322 324 H334" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(337,306)">
+  <rect x="0" y="0" width="15" height="21" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1.3"/>
+  <path d="M10.5 0 V4.5 H15" fill="none" stroke="#333333" stroke-width="1.3"/>
+  <path d="M3 8 H12 M3 11.5 H12 M3 15 H9.5" stroke="#999999" stroke-width="1.1"/>
+  <circle cx="12" cy="17" r="4.2" fill="#FFFFFF" stroke="#1F9D55" stroke-width="1.7"/>
+  <path d="M15 20 L17.8 22.8" stroke="#1F9D55" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+<path d="M354 324 H366" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- Retriever -->
+<g filter="url(#ds)"><rect x="368" y="268" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="401" y="276" width="46" height="46" rx="6" fill="#CDCDCD" stroke="#BDBDBD" stroke-width="1"/>
+<use href="#magglass" transform="translate(425,299)"/>
+<text x="424" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">Retriever</text>
+<text x="424" y="350.5" text-anchor="middle" font-size="9.5" fill="#777777">case retrieval</text>
+<text x="424" y="369" text-anchor="middle" font-size="9" fill="#999999">BGE-M3</text>
+
+<!-- gap: retrieve + Top-3 -->
+<path d="M480 324 H484" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="484" y="315.5" width="54" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="511" y="327.2" text-anchor="middle" font-size="9.5" fill="#666666">retrieve</text>
+<path d="M538 324 H550" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(552,310)">
+  <rect x="0" y="0" width="18" height="5.5" rx="2.75" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+  <rect x="0" y="8.5" width="18" height="5.5" rx="2.75" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+  <rect x="0" y="17" width="18" height="5.5" rx="2.75" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+  <circle cx="4.5" cy="2.75" r="1.7" fill="#1F9D55"/>
+  <circle cx="4.5" cy="11.25" r="1.7" fill="#1F9D55"/>
+  <circle cx="4.5" cy="19.75" r="1.7" fill="#1F9D55"/>
+</g>
+<text x="561" y="348" text-anchor="middle" font-size="9.5" fill="#777777">Top-3</text>
+<path d="M572 324 H578" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<!-- A5 Writer（人物 + 笔徽章） -->
+<g filter="url(#ds)"><rect x="580" y="268" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#DBDBDB" stroke-width="1.4"/></g>
+<rect x="613" y="276" width="46" height="46" rx="6" fill="#D9EAF7" stroke="#A8C4DC" stroke-width="1" stroke-dasharray="3 2.5"/>
+<use href="#person" transform="translate(636,301)"/>
+<g transform="translate(645,308)">
+  <rect width="13" height="13" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+  <path d="M3.2 10.6 L8.4 5.4 L10.2 7.2 L5 12.4 Z" fill="none" stroke="#444444" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="3" cy="12.8" r="0.8" fill="#444444"/>
+</g>
+<text x="636" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1A1A1A">A5 Writer</text>
+<text x="636" y="350.5" text-anchor="middle" font-size="9.5" fill="#777777">answer drafting</text>
+<text x="636" y="369" text-anchor="middle" font-size="9" fill="#999999">M1</text>
+
+<!-- gap: draft + merge -->
+<path d="M692 324 H698" fill="none" stroke="#8A8A8A" stroke-width="1.6"/>
+<rect x="698" y="315.5" width="40" height="17" rx="8.5" fill="#ECECEC"/>
+<text x="718" y="327.2" text-anchor="middle" font-size="9.5" fill="#666666">draft</text>
+<path d="M738 324 H750" fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<g transform="translate(752,313)">
+  <rect x="0" y="0" width="15" height="21" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1.3"/>
+  <path d="M10.5 0 V4.5 H15" fill="none" stroke="#333333" stroke-width="1.3"/>
+  <path d="M3 8 H12 M3 11.5 H12 M3 15 H9.5" stroke="#1F9D55" stroke-width="1.2"/>
+</g>
+<!-- merge 曲线：A5 草稿 → 汇入 A2 Examiner -->
+<path d="M759.5 310 V221 Q759.5 213 751.5 213 L649 213 Q641 213 641 205 V148"
+      fill="none" stroke="#8A8A8A" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="700" y="206.5" text-anchor="middle" font-size="9.5" fill="#777777">merge ↑</text>
+
+</svg>
+</body>
+</html>

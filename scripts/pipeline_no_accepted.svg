@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1260" viewBox="0 0 1040 1260" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrR" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="1260" fill="#f8fafc"/>
+
+  <!-- 标题 -->
+  <text x="520" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">场景①：多答案 · 无已采纳答案帖（A1→A4 仲裁 + 争议升级复核）</text>
+  <text x="520" y="60" text-anchor="middle" font-size="13" fill="#64748b">无 gold_letter → 输出模型推荐排序，不参与准确率统计</text>
+
+  <!-- 题目卡片 -->
+  <rect x="70" y="78" width="900" height="102" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="78" width="8" height="102" rx="4" fill="#0ea5e9"/>
+  <text x="92" y="102" font-size="14" font-weight="bold" fill="#0f172a">Q81xxxxxx　"React 18 StrictMode 下 useEffect cleanup 不执行"</text>
+  <text x="92" y="126" font-size="12.5" fill="#475569">回答数 = 3　　被采纳答案 = 无　　CommentCount = 5　　候选洗牌：A←Ans101, B←Ans102, C←Ans103（qid 哈希）</text>
+  <text x="92" y="148" font-size="12.5" fill="#b91c1c">注意：无 AcceptedAnswerId → 不存在 gold_letter → A4 输出后无法计算 gold_agreement</text>
+  <text x="92" y="168" font-size="12.5" fill="#64748b">典型来源：新题、提问者未回访的题 —— 这是系统部署后的主要应用场景</text>
+
+  <line x1="520" y1="180" x2="520" y2="200" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A1 -->
+  <rect x="70" y="204" width="900" height="112" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="204" width="8" height="112" rx="4" fill="#3b82f6"/>
+  <text x="92" y="228" font-size="14" font-weight="bold" fill="#1d4ed8">A1 Investigator · 问题画像</text>
+  <text x="92" y="250" font-size="12.5" fill="#334155" font-family="Consolas, monospace">intent_type = bug_fix　　confidence = high</text>
+  <text x="92" y="270" font-size="12.5" fill="#334155" font-family="Consolas, monospace">version_constraints = React 18+, StrictMode 开发期双调用</text>
+  <text x="92" y="290" font-size="12.5" fill="#334155" font-family="Consolas, monospace">success_criteria = "解释 StrictMode 双调用机制，并给出不破坏并发特性的 cleanup 写法"</text>
+  <text x="92" y="308" font-size="12" fill="#64748b">作用：框定"什么算好答案"——机制解释优先于 workaround</text>
+
+  <line x1="520" y1="316" x2="520" y2="336" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A2 -->
+  <rect x="70" y="340" width="900" height="132" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="340" width="8" height="132" rx="4" fill="#10b981"/>
+  <text x="92" y="364" font-size="14" font-weight="bold" fill="#047857">A2 Examiner · 逐候选核验（仅技术内容，忽略投票/顺序/长度）</text>
+  <text x="92" y="386" font-size="12.5" fill="#334155" font-family="Consolas, monospace">A: code_verifiable = pass　　　　　 issues = []</text>
+  <text x="92" y="406" font-size="12.5" fill="#334155" font-family="Consolas, monospace">B: code_verifiable = pass　　　　　 issues = ["未区分开发/生产环境行为"]</text>
+  <text x="92" y="426" font-size="12.5" fill="#334155" font-family="Consolas, monospace">C: code_verifiable = unverifiable　 issues = ["建议禁用 StrictMode——回避而非解决"]</text>
+  <text x="92" y="452" font-size="12" fill="#64748b">作用：事实层校验。C 被标记为回避型答案，B 被标记机制解释不完整</text>
+
+  <line x1="520" y1="472" x2="520" y2="492" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A3 -->
+  <rect x="70" y="496" width="900" height="150" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="496" width="8" height="150" rx="4" fill="#f59e0b"/>
+  <text x="92" y="520" font-size="14" font-weight="bold" fill="#b45309">A3 Devil's Advocate · 六维批判（3=中性，&lt;3=负面）</text>
+  <text x="92" y="542" font-size="12.5" fill="#334155" font-family="Consolas, monospace">　　维度:　A时效 B泛化 C深度 D完整 E替代 F谄媚</text>
+  <text x="92" y="562" font-size="12.5" fill="#334155" font-family="Consolas, monospace">A: 　　　　4　　 4　　 4　　 3　　 3　　 4　 top_concern: "未提 Profiler API 验证法"</text>
+  <text x="92" y="582" font-size="12.5" fill="#334155" font-family="Consolas, monospace">B: 　　　　3　　 3　　 2　　 3　　 2　　 4　 top_concern: "结论对但双调用机制解释缺失"</text>
+  <text x="92" y="602" font-size="12.5" fill="#334155" font-family="Consolas, monospace">C: 　　　　2　　 2　　 2　　 2　　 2　　 3　 top_concern: "误导：关掉 StrictMode 会掩盖真实 bug"</text>
+  <text x="92" y="630" font-size="12" fill="#64748b">作用：对抗性审查。C 全面低分出局；A 与 B 在"深度 C"维度拉开但未碾压</text>
+
+  <line x1="520" y1="646" x2="520" y2="666" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- A4 -->
+  <rect x="70" y="670" width="900" height="120" rx="10" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="70" y="670" width="8" height="120" rx="4" fill="#8b5cf6"/>
+  <text x="92" y="694" font-size="14" font-weight="bold" fill="#6d28d9">A4 Arbiter · p_best 仲裁（仅用三份报告，Σp=1.0）</text>
+  <text x="92" y="716" font-size="13" fill="#334155" font-family="Consolas, monospace">ranking: A p_best=0.47 ｜ B p_best=0.40 ｜ C p_best=0.13</text>
+  <text x="92" y="736" font-size="12.5" fill="#334155" font-family="Consolas, monospace">reason: "A 唯一直接解释双调用机制；B 结论正确但缺机制层；C 误导性 workaround"</text>
+  <text x="92" y="758" font-size="13" font-weight="bold" fill="#b91c1c" font-family="Consolas, monospace">top2 margin = 0.47−0.40 = 0.07 &lt; 0.15　→　disputed = true</text>
+  <text x="92" y="778" font-size="12" fill="#64748b">数据依据：margin&lt;0.15 的题组 CoT 复核增益 +3.1（n=327）；高共识组复核反而 −3.8</text>
+
+  <line x1="520" y1="790" x2="520" y2="810" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
+  <text x="534" y="806" font-size="12" fill="#ef4444">触发升级复核</text>
+
+  <!-- 复核 -->
+  <rect x="70" y="814" width="900" height="118" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="6,4"/>
+  <rect x="70" y="814" width="8" height="118" rx="4" fill="#ef4444"/>
+  <text x="92" y="838" font-size="14" font-weight="bold" fill="#b91c1c">升级 Arbiter · CoT 深度复核（仅 disputed 触发）</text>
+  <text x="92" y="860" font-size="12.5" fill="#334155" font-family="Consolas, monospace">逐步推演：StrictMode 双调用是否覆盖 B 所述场景 → B 未区分 dev/prod，结论边界不成立</text>
+  <text x="92" y="880" font-size="12.5" fill="#334155" font-family="Consolas, monospace">复核后: A p_best=0.61 ｜ B p_best=0.28 ｜ C p_best=0.11　　判定: 维持 A（置信度提升）</text>
+  <text x="92" y="908" font-size="12" fill="#64748b">仅 ~10% 的题进入此分支（校准集 disputed 率），控制算力开销</text>
+
+  <line x1="520" y1="932" x2="520" y2="952" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 输出 -->
+  <rect x="70" y="956" width="900" height="132" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="70" y="956" width="8" height="132" rx="4" fill="#16a34a"/>
+  <text x="92" y="980" font-size="14" font-weight="bold" fill="#15803d">输出：推荐答案 A（复核后置信 0.61）</text>
+  <text x="92" y="1002" font-size="12.5" fill="#334155">✓ 对提问者：给出"社区尚未采纳，但多智能体仲裁推荐 A"的排序建议</text>
+  <text x="92" y="1022" font-size="12.5" fill="#b91c1c">✗ 无 gold_letter → 该题不进入 top1 准确率 / ECE 校准统计（无真值可对）</text>
+  <text x="92" y="1042" font-size="12.5" fill="#334155">→ 若未来提问者采纳了某答案，可回流为新的金标，用于在线校准追踪</text>
+  <text x="92" y="1068" font-size="12" fill="#64748b">训练数据构建阶段此类题被排除（必须有 accepted answer）；此处展示的是推理/部署路径</text>
+
+  <!-- 图例 -->
+  <text x="70" y="1130" font-size="12" fill="#64748b">图例：</text>
+  <rect x="115" y="1118" width="14" height="14" fill="#3b82f6" rx="3"/><text x="135" y="1130" font-size="12" fill="#334155">A1 画像</text>
+  <rect x="200" y="1118" width="14" height="14" fill="#10b981" rx="3"/><text x="220" y="1130" font-size="12" fill="#334155">A2 核验</text>
+  <rect x="285" y="1118" width="14" height="14" fill="#f59e0b" rx="3"/><text x="305" y="1130" font-size="12" fill="#334155">A3 批判</text>
+  <rect x="370" y="1118" width="14" height="14" fill="#8b5cf6" rx="3"/><text x="390" y="1130" font-size="12" fill="#334155">A4 仲裁</text>
+  <rect x="455" y="1118" width="14" height="14" fill="#ef4444" rx="3"/><text x="475" y="1130" font-size="12" fill="#334155">争议复核（条件触发）</text>
+  <rect x="640" y="1118" width="14" height="14" fill="#16a34a" rx="3"/><text x="660" y="1130" font-size="12" fill="#334155">输出</text>
+  <text x="70" y="1160" font-size="12" fill="#94a3b8">示例数据为虚构演示值；流程与判定规则（Σp=1.0、margin&lt;0.15 → disputed、复核增益 +3.1）来自实际系统配置</text>
+</svg>

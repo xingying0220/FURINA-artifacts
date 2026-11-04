@@ -1,0 +1,94 @@
+
+===== Q79200763 cand A (gold=B) block#1 lang=tsx
+  FLAG L1: syntax error | @Component({...})
+  FLAG L4: syntax error | protected dataStream$!: Observable<{ result1: number; result2: number }>;
+  FLAG L6: syntax error | ngOnInit(): void {
+    1| @Component({...})
+    2| export Class ParentComponent implements OnInit {
+    3|  protected loading = signal<boolean>(false);
+  ...
+    2| export Class ParentComponent implements OnInit {
+    3|  protected loading = signal<boolean>(false);
+    4|  protected dataStream$!: Observable<{ result1: number; result2: number }>;
+    5| 
+    6|  ngOnInit(): void {
+  ...
+    4|  protected dataStream$!: Observable<{ result1: number; result2: number }>;
+    5| 
+    6|  ngOnInit(): void {
+    7|  this.getData();
+    8|  }
+  ...
+
+===== Q79117219 cand B (gold=A) block#3 lang=tsx
+  FLAG L7: missing token | onPageChange(pageSize: number) {
+    5|  this.apiService.getData(this.pageNumber(), this.pageSize()))();
+    6| 
+    7| onPageChange(pageSize: number) {
+    8|  this.pageSize.set(pageSize);
+    9|  // How to set data to dataResponse reactively to signal without manually unsubscribe?
+  ...
+
+===== Q79143162 cand I (gold=A) block#1 lang=typescript
+  FLAG L1: syntax error | export default async function RootLayout({children, params }: { children: React.ReactNode; params: Promise<{ locale: str
+  FLAG L3: syntax error | return()
+    1| export default async function RootLayout({children, params }: { children: React.ReactNode; params: Promise<{ l
+    2|  const { locale } = await params;
+    3|  return()
+  ...
+    1| export default async function RootLayout({children, params }: { children: React.ReactNode; params: Promise<{ l
+    2|  const { locale } = await params;
+    3|  return()
+    4| }
+    5| 
+  ...
+
+===== Q79790619 cand B (gold=A) block#2 lang=jsx
+  FLAG L3: missing token | return <div>{choices.map((v, index) => <DropdownItem index={index} selectedIndex={selectedIndex}>{v}</DropDownItem>}</di
+    1| function Dropdown({choices}) {
+    2|  const [selectedIndex, setSelectedIndex] = useState(0);
+    3|  return <div>{choices.map((v, index) => <DropdownItem index={index} selectedIndex={selectedIndex}>{v}</DropDow
+    4| }
+    5| 
+  ...
+
+===== Q78981416 cand B (gold=A) block#2 lang=jsx
+  FLAG L2: missing token | handleCloseToast={() => setToast(prev => ({...prev,isShowed:false})}
+    1| <Toast
+    2|  handleCloseToast={() => setToast(prev => ({...prev,isShowed:false})}
+    3|  color={toast.color}
+    4|  message={toast. Message}
+  ...
+
+===== Q79148818 cand A (gold=A) block#1 lang=javascript
+  FLAG L2: syntax error | canvas.add(...(result.objects.filter((obj) => !!obj)))renderAll();
+    1|  fabric.loadSVGFromString(svg).then((result) => {
+    2|  canvas.add(...(result.objects.filter((obj) => !!obj)))renderAll();
+    3|  });
+    4| 
+  ...
+
+===== Q79493246 cand B (gold=A) block#1 lang=jsx
+  FLAG L4: syntax error | return (
+    2| 
+    3| export default function ProgressBar() {
+    4|  return (
+    5|  <Box color="progress.501">
+    6|  <LinearProgress
+  ...
+
+===== Q79295327 cand B (gold=A) block#1 lang=javascript
+  FLAG L7: syntax error | let same = [... new Set(seated)].length == seated.length; Checks for duplicates
+    5|  //e.source.toast(`gate1 e.value = ${e.value}`)
+    6|  let seated = sh.getRange(2,2,3,3).getValues().flat().filter(e => e);
+    7|  let same = [... new Set(seated)].length == seated.length; Checks for duplicates
+    8|  if(seated && !same){
+    9|  e.range.setValue("");
+  ...
+
+===== Q78998696 cand B (gold=B) block#1 lang=jsx
+  FLAG L1: syntax error | <Dropdown
+    1| <Dropdown
+    2|  options={voucherOptions}
+    3|  placeholder={intl.formatMessage({ ...messages.voucherOptions.placeholder })}
+  ...

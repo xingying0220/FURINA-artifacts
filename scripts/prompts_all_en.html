@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>prompts_all_en</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #111111;
+         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { width: 1240px; padding: 26px 30px 24px; }
+
+  /* ===== window shell (macOS-style title bar) ===== */
+  .window { border: 1.6px solid #C9C9C9; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+  .titlebar { display: flex; align-items: center; gap: 8px; background: #F2F2F2;
+              border-bottom: 1.4px solid #D5D5D5; padding: 9px 14px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); }
+  .dot.r { background: #FF5F57; } .dot.y { background: #FEBC2E; } .dot.g { background: #28C840; }
+  .tb-title { margin-left: 10px; font-family: Consolas, "Courier New", monospace;
+              font-size: 13.5px; font-weight: 700; color: #111; }
+  .tb-meta { margin-left: auto; font-size: 12px; color: #555; font-family: Consolas, monospace; }
+
+  .body { padding: 18px 20px 16px; }
+  .flowline { font-size: 12.8px; color: #222; line-height: 1.75; margin: 0 0 14px;
+              padding: 9px 14px; background: #FAFAFA; border: 1.3px dashed #888;
+              border-radius: 8px; font-family: Consolas, "Courier New", monospace; }
+
+  /* ===== dashed cards (color per agent) ===== */
+  .pcard { border: 1.7px dashed #888; border-radius: 10px; padding: 13px 16px 12px;
+           background: #FFFFFF; margin-bottom: 14px; }
+  .pcard.c-green  { border-color: #2E7D32; }
+  .pcard.c-orange { border-color: #E65100; }
+  .pcard.c-red    { border-color: #C62828; }
+  .pcard.c-purple { border-color: #6A1B9A; }
+  .pcard.c-blue   { border-color: #1565C0; }
+  .pcard.c-teal   { border-color: #00838F; }
+  .pcard.c-pink   { border-color: #AD1457; }
+  .pcard.c-gray   { border-color: #616161; }
+
+  .phead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 7px;
+           font-family: Consolas, "Courier New", monospace; }
+  .ptag { font-size: 12.5px; font-weight: 700; padding: 1px 9px; border-radius: 5px;
+          color: #FFF; white-space: nowrap; }
+  .c-green  .ptag { background: #2E7D32; } .c-orange .ptag { background: #E65100; }
+  .c-red    .ptag { background: #C62828; } .c-purple .ptag { background: #6A1B9A; }
+  .c-blue   .ptag { background: #1565C0; } .c-teal   .ptag { background: #00838F; }
+  .c-pink   .ptag { background: #AD1457; }
+  .pname { font-size: 14.5px; font-weight: 700; color: #111; }
+  .pfile { font-size: 11.5px; color: #777; margin-left: auto; white-space: nowrap; }
+
+  .prow { display: flex; gap: 14px; }
+  .prow .pcard { flex: 1 1 0; }
+
+  pre { background: #FAFAFA; border: 1px solid #E0E0E0; border-radius: 7px;
+        padding: 8px 11px; font-size: 11.6px; line-height: 1.6; margin: 6px 0;
+        white-space: pre-wrap; word-break: break-word;
+        font-family: Consolas, "Courier New", monospace; color: #111; }
+  .notes { font-size: 12.2px; color: #333; line-height: 1.7; margin-top: 7px;
+           border-top: 1px dashed #CCC; padding-top: 7px; }
+  .notes b { color: #111; }
+  .hl { background: #FFF3C4; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+  .k { background: #EFEFEF; border-radius: 4px; padding: 0 4px; font-size: 11.5px;
+       font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="window">
+
+  <div class="titlebar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="tb-title">furina_prompts.txt — FURINA Multi-Agent Arbitration Pipeline · Complete Prompts</span>
+    <span class="tb-meta">temperature=0 · Student Qwen3.8-27B QLoRA ×5 · Teacher DeepSeek-Flash · 2026-10-05</span>
+  </div>
+
+  <div class="body">
+
+  <div class="flowline">Main track (with candidates): question+candidates → A1 Profile → retrieval (BGE-M3+FAISS top-3, injected into A2/A3/A4, never into A1) → A2 Verify → A3 Critique → A4 Arbitrate (only stage that sees votes: [Vote Counts] prior appended last)
+Zero-answer track (no candidates): question → A1 Profile → retrieval → A5 Draft → A2/A3 Review (main-track prompts reused, draft = sole candidate A) → A4 Quality Gate (absolute 1–10; &lt;6 → unsolved long tail)</div>
+
+  <!-- ===== COMMON ===== -->
+  <div class="pcard c-green">
+    <div class="phead"><span class="ptag">SHARED</span><span class="pname">Shared Hard Rules COMMON (appended to A1 / A2 / A3; A4 and A5 carry their own rule blocks)</span><span class="pfile">eval_student_pipeline.py : COMMON</span></div>
+    <pre>HARD RULES: votes, posting time, answer order and answer length are never evidence; do not invent APIs, versions or behaviors not stated in the input. Be extremely terse; this is machine-reading data, not prose. Return exactly one compact JSON object, no fences, no extra text.</pre>
+    <div class="notes">(1) <b>Four metadata channels banned</b>: votes / time / order / length are never evidence → judgment rests on content alone　(2) <b>Anti-hallucination</b>: no APIs, versions, or behaviors beyond what the input states　(3) <b>Output contract</b>: exactly one compact JSON object; a parse failure is recorded as an error</div>
+  </div>
+
+  <!-- ===== RETRIEVER ===== -->
+  <div class="pcard c-gray">
+    <div class="phead"><span class="ptag">RETR</span><span class="pname">Retriever (non-LLM, no system prompt; below: retrieval mechanism + the text template injected into A2/A3/A4)</span><span class="pfile">retriever.py : format_cases / build_injection_text</span></div>
+    <pre>[Retrieval mechanism] query = question title + tags → BGE-M3 embedding (device=cpu) → FAISS cosine search over the train-set index (leak-proof: train set only, self-question filtered) → keep top-3 with similarity sim &gt;= 0.6, each excerpt &lt;=700 chars
+
+[Injection template — when cases are found, appended verbatim to the A2/A3/A4 user input]
+[Retrieved Solved Cases]
+Retrieved case #1 (solved, accepted answer, similarity 0.676): &lt;historical question title&gt; --- Accepted answer excerpt: &lt;its accepted-answer excerpt&gt;
+Retrieved case #2 (solved, accepted answer, similarity 0.654): ...
+Retrieved case #3 (solved, accepted answer, similarity 0.621): ...
+
+[Injection template — when nothing is found]
+(no case with similarity &gt;= 0.6 — mark version-sensitive details with `# unverified: &lt;why&gt;`)</pre>
+    <div class="notes">(1) <b>non-LLM component</b>: the retriever calls no language model and has no role prompt; the template above is the fixed text it injects into downstream agents　(2) <b>leak-proof</b>: the index contains only solved train-set questions; injected into A2/A3/A4, <b>never into A1</b>　(3) <b>fallback</b>: below sim 0.6, a one-line instruction tells downstream agents to mark version-sensitive details <span class="k"># unverified</span> instead of guessing</div>
+  </div>
+
+  <!-- ===== A1 | A2 ===== -->
+  <div class="prow">
+  <div class="pcard c-orange">
+    <div class="phead"><span class="ptag">A1</span><span class="pname">Profiler</span><span class="pfile">SYS["A1"]</span></div>
+    <pre>You are the A1 Profiler of a Stack Overflow answer arbitration pipeline. Given a question with candidate answers, extract intent, explicit/strongly-implied version constraints, success criteria, possible X-Y problem; all grounded in the question; one quoted evidence &lt;=15 words. [+ COMMON] Schema: {"profile": {"intent_type": "bug_fix|how_to|conceptual|code_review|other", "version_constraints": [], "success_criteria": "...", "xy_problem_suspected": false, "evidence": "...", "confidence": "high|medium|low"}}</pre>
+    <div class="notes"><b>Input</b>: raw question + candidates (<b>no retrieval</b>, leak-proof)｜<b>Role</b>: freeze "what the asker wants" into a judgeable criterion<br>
+    (1) five intent classes bug_fix/how_to/...　(2) version-constraint array → hard yardstick for the whole chain　(3) success_criteria anchors A2–A4　(4) X-Y problem detection　(5) mandatory quote &lt;=15 words</div>
+  </div>
+  <div class="pcard c-red">
+    <div class="phead"><span class="ptag">A2</span><span class="pname">Examiner</span><span class="pfile">SYS["A2"]</span></div>
+    <pre>You are the A2 Examiner of a Stack Overflow answer arbitration pipeline. Given the question, candidates and the A1 profile report, examine EACH candidate: code_verifiable = pass|fail|unverifiable; at most 2 issues, each &lt;=12 words with a short quoted snippet; version_consistency &lt;=10 words. [+ COMMON] Schema: {"examinations": {"X": {"code_verifiable": "pass|fail|unverifiable", "issues": [], "version_consistency": ""}}}</pre>
+    <div class="notes"><b>Input</b>: question + candidates + [A1 report] + [retrieved cases]｜<b>Role</b>: fact-check (a veto gate, not a scorer)<br>
+    (1) three values pass/fail/unverifiable; fail must be a falsifiable fact (e.g. C++23 API vs asker's C++20)　(2) ≤2 issues, ≤12 words each with a quote — no nit-picking inflation　(3) version_consistency ≤10 words　(4) double-pass → decision moves to A3</div>
+  </div>
+  </div>
+
+  <!-- ===== A3 | A4 ===== -->
+  <div class="prow">
+  <div class="pcard c-purple">
+    <div class="phead"><span class="ptag">A3</span><span class="pname">Devil's Advocate</span><span class="pfile">SYS["A3"]</span></div>
+    <pre>You are the A3 Devil's Advocate of a Stack Overflow answer arbitration pipeline. Given the question, candidates, A1 profile and A2 examinations, score EACH candidate 1-5 overall, weighing: timeliness, generality, depth/WHY, completeness/failure modes, alternatives, sycophancy. Provide one concise concern &lt;=25 words explaining the single biggest weakness or 'none' if none. [+ COMMON] Schema: {"critiques": {"X": {"score": 3, "concern": ""}}}</pre>
+    <div class="notes"><b>Input</b>: question + candidates + A1 + A2 + [retrieved cases]｜<b>Role</b>: deliberate dissent, per-candidate quality score<br>
+    (1) six weighted dimensions: timeliness/generality/depth/completeness/alternatives/sycophancy (deployed: single 1–5 overall; teacher trajectories keep the six-dim breakdown)　(2) concern ≤25 words must name the biggest weakness — top-voted answers included (no catering to popularity)　(3) votes invisible</div>
+  </div>
+  <div class="pcard c-blue">
+    <div class="phead"><span class="ptag">A4</span><span class="pname">Arbiter</span><span class="pfile">SYS["A4"] = SYS_A4_VOTES</span></div>
+    <pre>You are the A4 Arbiter of a Stack Overflow answer arbitration pipeline. Given the question, candidates, vote counts, and the A1/A2/A3 reports, rank candidates by p_best summing to 1.0. Use vote counts as a prior; use the three reports to confirm or override the prior when evidence is strong. reason &lt;=12 words each. disputed=true iff top two p_best differ by &lt;0.15. HARD RULES: posting time, answer order and length are never evidence; do not invent APIs, versions or behaviors not stated in the input. Be extremely terse; this is machine-reading data, not prose. Return exactly one compact JSON object, no fences, no extra text. Schema: {"ranking": [{"candidate": "X", "p_best": 0.0, "reason": ""}], "disputed": false, "dispute_reason": ""}</pre>
+    <div class="notes"><b>Input</b>: question + candidates + A1/A2/A3 reports + [retrieved cases] <span class="hl">+ [Vote Counts] prior (A4-only, appended last)</span><br>
+    (1) <b>the only stage that sees votes</b>: A4's rules deliberately drop the votes ban — votes enter as an <b>overridable prior</b> (Bayesian: updatable, neither banned nor blindly followed)　(2) p_best sums to 1.0, reason ≤12 words　(3) top-two gap &lt;0.15 → disputed → escalation; ≥0.15 → single-pass verdict</div>
+  </div>
+  </div>
+
+  <!-- ===== A5 ===== -->
+  <div class="pcard c-teal">
+    <div class="phead"><span class="ptag">A5</span><span class="pname">Writer v1.3 (zero-answer track: drafts a complete answer, single pass, no revision)</span><span class="pfile">prompts/a5_writer.txt · emits Markdown (not JSON)</span></div>
+    <pre>[System] You are a senior Stack Overflow answerer. You write complete, self-contained answers for questions that have no answer yet. You ground every API call, flag, and parameter in the retrieved solved cases; when the cases do not cover something, you mark it "unverified" instead of inventing it. You never ask for more information and never refuse to answer.
+
+[User] Write the final answer for the question below, as Markdown (no JSON, no meta-commentary about being an AI). This draft goes through a single A2/A3 review and a single A4 gate — there is no revision round and no external escalation, so it must be correct and complete on the first pass.
+
+Structure (in this order):
+1. **What is happening** — 1-3 sentences diagnosing the root cause, consistent with A1's profile.
+2. **Fix** — the complete code in ONE fenced block. Every API, parameter, and version-sensitive detail MUST match how it is used in the retrieved cases; if a detail is not covered by any case, append the comment `# unverified: &lt;why&gt;` on that line.
+3. **Why it works** — 2-4 sentences.
+
+Hard rules:
+1. NEVER invent APIs, flags, parameters, or package names. If the cases don't show it, mark "unverified" — never guess.
+2. NEVER fabricate error messages, benchmarks, or "I tested this" claims.
+3. Follow A1's version constraints exactly (e.g. pandas 1.5.3 -&gt; no pandas-2.0-only APIs).
+4. If the question is underspecified, answer the most probable interpretation recorded in A1's profile, and open the answer with one line: "Assuming &lt;interpretation&gt;."
+5. A reader with only this answer must be able to apply the fix (imports included).
+6. If evidence is thin, still answer — with more "unverified" marks, not fewer words.
+
+Question title: {title}
+Question body: {question_body}
+A1 profile: {a1_profile}
+Retrieved solved cases (top-3, training-set index): {top3_cases}</pre>
+    <div class="notes"><b>Input</b>: question title/body + A1 profile + top-3 retrieved cases (no candidates exist)<br>
+    (1) <b>retrieval-anchored writing</b>: every API/parameter must match retrieved-case usage; uncovered → <span class="k"># unverified: &lt;why&gt;</span> on that line — mark, never invent　(2) three-part structure: What → Fix (one fenced block) → Why　(3) first-pass finality: no revision, no escalation (v1.2 REVISE deprecated)　(4) underspecified → answer A1's most probable interpretation, opening "Assuming ..."　(5) self-containment: fix applicable from this answer alone (imports included)　(6) placeholders {title}/{question_body}/{a1_profile}/{top3_cases} filled at runtime; missing key must raise</div>
+  </div>
+
+  <!-- ===== A4 GATE ===== -->
+  <div class="pcard c-pink">
+    <div class="phead"><span class="ptag">A4-GATE</span><span class="pname">Quality Gate (zero-answer track only: A5 draft → A2/A3 review with main-track prompts → single-round absolute verdict)</span><span class="pfile">run_zero_flow_v2.py : GATE_SYSTEM</span></div>
+    <pre>You are the single-round quality gate for a generated answer to a zero-answer question. Rule ONLY on the reports and the draft provided. Be terse; this is machine-reading data. Return exactly one compact JSON object, no fences, no extra text. Schema:
+{"score": 7, "pass": true, "blockers": [], "reason": "&lt;=20 words"}
+score = absolute answer quality 1-10; "pass" must be false when score&lt;6 or when A2 code_verifiable is "fail"; blockers: at most 3 items, each &lt;=12 words, empty if pass.</pre>
+    <div class="notes"><b>Input</b>: A1 profile + A2/A3 reports on the draft + the draft itself (no votes — a zero-answer question has no community signal)<br>
+    (1) <b>absolute 1–10 scoring</b> (the main track ranks relatively via p_best; with no candidates to compare, quality needs an absolute bar)　(2) <b>two-condition veto</b>: score&lt;6 or A2=fail → pass=false → "unsolved long tail", never published/escalated/revised　(3) blockers ≤3 items, ≤12 words each, empty when pass</div>
+  </div>
+
+  <div class="flowline" style="margin-bottom:0;">Design principles: (1) tiered metadata bans — A1/A2/A3 never see votes; A4 gets votes as an overridable prior; A5/Gate have none　(2) leak-proofing — retrieved cases never reach A1　(3) anti-hallucination — every agent carries a do-not-invent / mark-unverified clause　(4) output contracts — main track & gate: exactly one compact JSON; A5: pure Markdown　(5) word budgets — every reason/issue/concern hard-capped, forcing criterion-level content　｜　Sources: eval_student_pipeline.py · prepare_sft_data_t3.py (SFT and evaluation share the prompts) · prompts/a5_writer.txt v1.3 · run_zero_flow_v2.py　｜　Full-set 1,858 questions acc=0.6416</div>
+
+  </div>
+</div>
+</div>
+</body>
+</html>

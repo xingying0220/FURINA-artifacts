@@ -1,0 +1,152 @@
+[
+ {
+  "QuestionId": 79071082,
+  "cand_map": {
+   "A": 79072621,
+   "B": 79251964,
+   "C": 79227682
+  },
+  "q_score": 22,
+  "q_views": 15615,
+  "q_date": "2024-10-09",
+  "tags": "<node.js><typescript><express><routes>",
+  "title": "TypeScript Error: No overload matches this call in Express route handler",
+  "answers": {
+   "A": {
+    "aid": 79072621,
+    "score": 25,
+    "date": "2024-10-10 03:06:20+00:00"
+   },
+   "B": {
+    "aid": 79251964,
+    "score": 18,
+    "date": "2024-12-04 16:21:05+00:00"
+   },
+   "C": {
+    "aid": 79227682,
+    "score": 42,
+    "date": "2024-11-26 17:10:50+00:00"
+   }
+  }
+ },
+ {
+  "QuestionId": 79796450,
+  "cand_map": {
+   "A": 79796463,
+   "B": 79796459,
+   "C": 79796509
+  },
+  "q_score": 21,
+  "q_views": 1870,
+  "q_date": "2025-10-22",
+  "tags": "<c++><c++20><std-ranges>",
+  "title": "How can I combine corresponding items from several vectors into a single vector of structs?",
+  "answers": {
+   "A": {
+    "aid": 79796463,
+    "score": 23,
+    "date": "2025-10-22 06:41:35+00:00"
+   },
+   "B": {
+    "aid": 79796459,
+    "score": 34,
+    "date": "2025-10-22 06:40:04+00:00"
+   },
+   "C": {
+    "aid": 79796509,
+    "score": 10,
+    "date": "2025-10-22 07:34:42+00:00"
+   }
+  }
+ },
+ {
+  "QuestionId": 79124951,
+  "cand_map": {
+   "A": 79201760,
+   "B": 79377710,
+   "C": 79126365
+  },
+  "q_score": 43,
+  "q_views": 52421,
+  "q_date": "2024-10-25",
+  "tags": "<next.js>",
+  "title": "Type Error in Next.js Route: &quot;Type &#39;{ params: { id: string; }; }&#39; does not satisfy the constraint &#39;PageProps&#39;&quot; (NextJS 15)",
+  "answers": {
+   "A": {
+    "aid": 79201760,
+    "score": 48,
+    "date": "2024-11-19 00:15:12+00:00"
+   },
+   "B": {
+    "aid": 79377710,
+    "score": 9,
+    "date": "2025-01-22 12:31:18+00:00"
+   },
+   "C": {
+    "aid": 79126365,
+    "score": 28,
+    "date": "2024-10-25 15:34:27+00:00"
+   }
+  }
+ },
+ {
+  "QuestionId": 79011901,
+  "cand_map": {
+   "A": 79012146,
+   "B": 79192602,
+   "C": 79283399
+  },
+  "q_score": 31,
+  "q_views": 72245,
+  "q_date": "2024-09-22",
+  "tags": "<next.js><vercel>",
+  "title": "Error: Vercel - Git author must have access to the project on Vercel to create deployments",
+  "answers": {
+   "A": {
+    "aid": 79012146,
+    "score": 32,
+    "date": "2024-09-22 16:58:27+00:00"
+   },
+   "B": {
+    "aid": 79192602,
+    "score": 30,
+    "date": "2024-11-15 13:34:07+00:00"
+   },
+   "C": {
+    "aid": 79283399,
+    "score": 31,
+    "date": "2024-12-16 00:03:56+00:00"
+   }
+  }
+ },
+ {
+  "QuestionId": 79188565,
+  "cand_map": {
+   "A": 79406264,
+   "B": 79412852,
+   "C": 79614022
+  },
+  "q_score": 28,
+  "q_views": 44737,
+  "q_date": "2024-11-14",
+  "tags": "<python><uv>",
+  "title": "How to update requirements.txt file using uv",
+  "answers": {
+   "A": {
+    "aid": 79406264,
+    "score": 33,
+    "date": "2025-02-02 08:32:34+00:00"
+   },
+   "B": {
+    "aid": 79412852,
+    "score": 22,
+    "date": "2025-02-04 19:44:20+00:00"
+   },
+   "C": {
+    "aid": 79614022,
+    "score": 10,
+    "date": "2025-05-09 11:19:44+00:00"
+   }
+  }
+ }
+]

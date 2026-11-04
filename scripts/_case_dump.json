@@ -1,0 +1,452 @@
+{
+ "79266971": {
+  "qid": "79266971",
+  "title": "std::map comparison behave weirdly",
+  "tags": "<c++><stdmap>",
+  "qscore": -9,
+  "views": 121,
+  "created": "2024-12-10 03:52:22+00:00",
+  "answer_count": 2,
+  "comment_count": 0,
+  "qbody": "<p>Recently, I've been working on a Leetcode problem. In this problem, I tried to create a <code>std::map&lt;string, int&gt;</code> and instead of comparing the string based on alphabetical order, I want to compare them based on their lengths. However, the map ends up having weird entries count.</p>\n<pre class=\"lang-cpp prettyprint-override\"><code>int maximumLength(string s) {\n    int n = (int)s.length();        \n    auto comp = [&amp;](const string&amp; s1, const string&amp; s2)  { return (int)s1.length() &lt; (int)s2.length(); };\n    map&lt;string, int, decltype(comp)&gt; msi(comp);\n    // map&lt;string, int, LengthComparator&gt; msi;\n    for (auto i = 0; i &lt; n; i++)    {\n        for (auto j = 1; j &lt; n - i + 1; j++)    {\n            string tmp = s.substr(i, j);\n            cout &lt;&lt; tmp &lt;&lt; endl;\n            msi[tmp] += 1;\n        }\n        debug(msi);\n    }\n    int res = -1;\n    for (auto it = rbegin(msi); it != rend(msi); it++)  {\n        cout &lt;&lt; it-&gt;first &lt;&lt; &quot; &quot; &lt;&lt; it-&gt;second &lt;&lt; endl;\n        // if (it-&gt;second &gt;= 3)    {\n        //     res = (int)it-&gt;first.length();\n        //     break;\n        // }\n    }\n    return res;\n}\n\nint32_t main() {\n    \n    string input{&quot;abcdef&quot;};\n    cout &lt;&lt; maximumLength(input) &lt;&lt; endl;\n\n    return 0;\n}\n</code></pre>\n<p>The output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>a\nab\nabc\nabcd\nabcde\nabcdef\n[msi] = [{(&quot;a&quot;,1),(&quot;ab&quot;,1),(&quot;abc&quot;,1),(&quot;abcd&quot;,1),(&quot;abcde&quot;,1),(&quot;abcdef&quot;,1)}]\nb\nbc\nbcd\nbcde\nbcdef\n[msi] = [{(&quot;a&quot;,2),(&quot;ab&quot;,2),(&quot;abc&quot;,2),(&quot;abcd&quot;,2),(&quot;abcde&quot;,2),(&quot;abcdef&quot;,1)}]\nc\ncd\ncde\ncdef\n[msi] = [{(&quot;a&quot;,3),(&quot;ab&quot;,3),(&quot;abc&quot;,3),(&quot;abcd&quot;,3),(&quot;abcde&quot;,2),(&quot;abcdef&quot;,1)}]\nd\nde\ndef\n[msi] = [{(&quot;a&quot;,4),(&quot;ab&quot;,4),(&quot;abc&quot;,4),(&quot;abcd&quot;,3),(&quot;abcde&quot;,2),(&quot;abcdef&quot;,1)}]\ne\nef\n[msi] = [{(&quot;a&quot;,5),(&quot;ab&quot;,5),(&quot;abc&quot;,4),(&quot;abcd&quot;,3),(&quot;abcde&quot;,2),(&quot;abcdef&quot;,1)}]\nf\n[msi] = [{(&quot;a&quot;,6),(&quot;ab&quot;,5),(&quot;abc&quot;,4),(&quot;abcd&quot;,3),(&quot;abcde&quot;,2),(&quot;abcdef&quot;,1)}]\nabcdef 1\nabcde 2\nabcd 3\nabc 4\nab 5\na 6\n-1\n</code></pre>\n<p>There's no way there are 6 <code>a</code>'s in my string. So, I wonder where it went wrong. If I remove the <code>comp</code> function it behaves as expected.</p>\n<p>I'm using C++23 (Leetcode default). I tried to run with C++14 onward, but same problem.</p>\n",
+  "cand_map": {
+   "A": 79270350,
+   "B": 79267031
+  },
+  "gold_letter": "A",
+  "cands": {
+   "A": {
+    "answer_id": 79270350,
+    "score": 0,
+    "created": "2024-12-11 02:51:31+00:00",
+    "body": "<p><em>(here is the essence of my original <a href=\"https://stackoverflow.com/questions/79266971/stdmap-comparison-behave-weirdly/79270350#comment139777981_79266971\">comment</a> posted as an answer, as requested)</em></p>\n<p>Your custom comparator is not able to distinguish between two strings of the same length, because nowhere do you compare the actual contents of the string.</p>\n<p>For ordered containers, the definition of equality is <code>!comp(x, y) &amp;&amp; !comp(y, x)</code>. In other words: when <em>neither</em> <code>x</code> or <code>y</code> is less than the other, they are deemed equal.</p>\n<p>That means every string of the same length will resolve to the same map node, and the key for that node will be whatever string resulted in the node being created. That's why you're seeing a count of 6 for <code>&quot;a&quot;</code> and so on. It's not that you encountered <code>&quot;a&quot;</code> 6 times, but you <em>did</em> encounter 6 strings of length 1.</p>\n<p>Here is how you can define an ordering that uses length as the primary criteria, followed by content as the secondary criteria:</p>\n<pre><code>auto comp = [](const string&amp; s1, const string&amp; s2) {\n    return s1.length() &lt; s2.length()\n        || s1.length() == s2.length() &amp;&amp; s1 &lt; s2;\n};\n</code></pre>\n"
+   },
+   "B": {
+    "answer_id": 79267031,
+    "score": 6,
+    "created": "2024-12-10 04:40:50+00:00",
+    "body": "<p>Your code works as expected -- your comparator compares strings (solely) based on the length, so any two strings of the same length will compare equal, regardless of the string contents.</p>\n<p>As a result, your map ends up holding counts of occurences of any string with a given length, where the key stored is just the first string of that length seen.  You have 6 strings of length 1, the first of which is <code>&quot;a&quot;</code>, so you get a count of 6 with it.  Similarly, you have 5 strings of length 2, the first of which is <code>&quot;ab&quot;</code>.</p>\n"
+   }
+  },
+  "teacher_src": "teacher_val_trajectories.jsonl",
+  "teacher": {
+   "status": "ok",
+   "QuestionId": 79266971,
+   "candidate_map": {
+    "A": 79270350,
+    "B": 79267031
+   },
+   "accepted_answer_id": 79270350,
+   "gold_letter": "A",
+   "teacher_top_letter": "A",
+   "gold_agreement": true,
+   "disputed": false,
+   "trajectory": {
+    "profile": {
+     "intent_type": "bug_fix",
+     "version_constraints": [
+      "C++23",
+      "C++14 onward"
+     ],
+     "success_criteria": "Understand why std::map with length-only comparator produces wrong counts and how to fix it",
+     "xy_problem_suspected": false,
+     "evidence": "instead of comparing the string based on alphabetical order, I want to compare them based on their lengths",
+     "confidence": "high"
+    },
+    "examinations": {
+     "A": {
+      "code_verifiable": "pass",
+      "issues": [],
+      "version_consistency": "version-agnostic, correct"
+     },
+     "B": {
+      "code_verifiable": "pass",
+      "issues": [],
+      "version_consistency": "version-agnostic, correct"
+     }
+    },
+    "critiques": {
+     "A": {
+      "scores": {
+       "A": 3,
+       "B": 3,
+       "C": 4,
+       "D": 4,
+       "E": 3,
+       "F": 3
+      },
+      "evidence": {
+       "C": "explains equivalence rule !comp(x,y)&&!comp(y,x)",
+       "D": "provides corrected comparator with tie-break"
+      },
+      "top_concern": "None significant; thorough and includes fix"
+     },
+     "B": {
+      "scores": {
+       "A": 3,
+       "B": 3,
+       "C": 3,
+       "D": 2,
+       "E": 3,
+       "F": 3
+      },
+      "evidence": {
+       "D": "no fix or corrected comparator provided"
+      },
+      "top_concern": "Explains cause but offers no solution"
+     }
+    },
+    "ranking": [
+     {
+      "candidate": "A",
+      "p_best": 0.7,
+      "reason": "Explains cause and supplies corrected comparator"
+     },
+     {
+      "candidate": "B",
+      "p_best": 0.3,
+      "reason": "Correct diagnosis but lacks fix"
+     }
+    ],
+    "disputed": false,
+    "dispute_reason": ""
+   },
+   "model": "deepseek-flash",
+   "tokens": {
+    "prompt": 1576,
+    "completion": 404
+   }
+  },
+  "student": {
+   "status": "ok",
+   "QuestionId": 79266971,
+   "gold_letter": "A",
+   "student_top_letter": "A",
+   "correct": true,
+   "disputed": false,
+   "a4_ranking": [
+    {
+     "candidate": "A",
+     "p_best": 0.65,
+     "reason": "Provides corrected comparator code; A3 score 5."
+    },
+    {
+     "candidate": "B",
+     "p_best": 0.35,
+     "reason": "Explains bug but lacks code fix; A3 score 4."
+    }
+   ],
+   "a1_ok": true,
+   "a2_ok": true,
+   "a3_ok": true,
+   "a4_ok": true,
+   "a4_preview": "{\"ranking\": [{\"candidate\": \"A\", \"p_best\": 0.65, \"reason\": \"Provides corrected comparator code; A3 score 5.\"}, {\"candidate\": \"B\", \"p_best\": 0.35, \"reason\": \"Explains bug but lacks code fix; A3 score 4.\"}], \"disputed\": false, \"dispute_reason\": \"\"}",
+   "use_retrieval": true,
+   "n_retrieved_cases": 3
+  },
+  "payload_user": "Title: std::map comparison behave weirdly\nTags: <c++><stdmap>\nQuestion body:\nRecently, I've been working on a Leetcode problem. In this problem, I tried to create a `std::map<string, int>` and instead of comparing the string based on alphabetical order, I want to compare them based on their lengths. However, the map ends up having weird entries count.\n\n```\nint maximumLength(string s) {\n int n = (int)s.length(); \n auto comp = [&](const string& s1, const string& s2) { return (int)s1.length() < (int)s2.length(); };\n map<string, int, decltype(comp)> msi(comp);\n // map<string, int, LengthComparator> msi;\n for (auto i = 0; i < n; i++) {\n for (auto j = 1; j < n - i + 1; j++) {\n string tmp = s.substr(i, j);\n cout << tmp << endl;\n msi[tmp] += 1;\n }\n debug(msi);\n }\n int res = -1;\n for (auto it = rbegin(msi); it != rend(msi); it++) {\n cout << it->first << \" \" << it->second << endl;\n // if (it->second >= 3) {\n // res = (int)it->first.length();\n // break;\n // }\n }\n return res;\n}\n\nint32_t main() {\n \n string input{\"abcdef\"};\n cout << maximumLength(input) << endl;\n\n return 0;\n}\n\n```\n\nThe output:\n\n```\na\nab\nabc\nabcd\nabcde\nabcdef\n[msi] = [{(\"a\",1),(\"ab\",1),(\"abc\",1),(\"abcd\",1),(\"abcde\",1),(\"abcdef\",1)}]\nb\nbc\nbcd\nbcde\nbcdef\n[msi] = [{(\"a\",2),(\"ab\",2),(\"abc\",2),(\"abcd\",2),(\"abcde\",2),(\"abcdef\",1)}]\nc\ncd\ncde\ncdef\n[msi] = [{(\"a\",3),(\"ab\",3),(\"abc\",3),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\nd\nde\ndef\n[msi] = [{(\"a\",4),(\"ab\",4),(\"abc\",4),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\ne\nef\n[msi] = [{(\"a\",5),(\"ab\",5),(\"abc\",4),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\nf\n[msi] = [{(\"a\",6),(\"ab\",5),(\"abc\",4),(\"abcd\",3),(\"abcde\",2),(\"abcdef\",1)}]\nabcdef 1\nabcde 2\nabcd 3\nabc 4\nab 5\na 6\n-1\n\n```\n\nThere's no way there are 6 `a`'s in my string. So, I wonder where it went wrong. If I remove the `comp` function it behaves as expected.\n\nI'm using C++23 (Leetcode default). I tried to run with C++14 onward, but same problem.\n\nCandidates (anonymized; votes, time, order and length carry no meaning and must be ignored):\n[Candidate A]\n(here is the essence of my original comment posted as an answer, as requested)\n\nYour custom comparator is not able to distinguish between two strings of the same length, because nowhere do you compare the actual contents of the string.\n\nFor ordered containers, the definition of equality is `!comp(x, y) && !comp(y, x)`. In other words: when neither `x` or `y` is less than the other, they are deemed equal.\n\nThat means every string of the same length will resolve to the same map node, and the key for that node will be whatever string resulted in the node being created. That's why you're seeing a count of 6 for `\"a\"` and so on. It's not that you encountered `\"a\"` 6 times, but you did encounter 6 strings of length 1.\n\nHere is how you can define an ordering that uses length as the primary criteria, followed by content as the secondary criteria:\n\n```\nauto comp = [](const string& s1, const string& s2) {\n return s1.length() < s2.length()\n || s1.length() == s2.length() && s1 < s2;\n};\n\n```\n\n[Candidate B]\nYour code works as expected -- your comparator compares strings (solely) based on the length, so any two strings of the same length will compare equal, regardless of the string contents.\n\nAs a result, your map ends up holding counts of occurences of any string with a given length, where the key stored is just the first string of that length seen. You have 6 strings of length 1, the first of which is `\"a\"`, so you get a count of 6 with it. Similarly, you have 5 strings of length 2, the first of which is `\"ab\"`."
+ },
+ "79690550": {
+  "qid": "79690550",
+  "title": "Insert record into many-to-many relationship",
+  "tags": "<sql><postgresql><database-design><many-to-many><blogs>",
+  "qscore": 0,
+  "views": 205,
+  "created": "2025-07-04 17:54:16+00:00",
+  "answer_count": 2,
+  "comment_count": 0,
+  "qbody": "<p>I want to create a database for my blog website where I have many posts and categories. A post can have many categories and a category can have many posts. I couldn't figure out how to implement it in PostgreSQL.</p>\n<p>This is the <code>category</code> table:</p>\n<pre><code>CREATE TABLE category (\n   category_name VARCHAR(255) PRIMARY KEY\n);\n</code></pre>\n<p>And this is the <code>Post</code> table:</p>\n<pre><code>CREATE TABLE post (\n   post_id INTEGER NOT NULL PRIMARY KEY,\n   title VARCHAR(255),\n   category_name VARCHAR(255) REFERENCES category (category_name)\n                 ON UPDATE CASCADE ON DELETE CASCADE,\n   date DATE\n);\n</code></pre>\n<p>I find it difficult to <code>INSERT</code> a record.</p>\n<p>The following doesn't work:</p>\n<pre><code>INSERT INTO post(post_id, title, category_name, date)\nVALUES (1, 'How to create a website',['technology','website'], '2025-06-04');\n</code></pre>\n<p>I could've inserted some data into the <code>category</code> table, but only 1 value works at a time. How do I add multiple values?</p>\n",
+  "cand_map": {
+   "A": 79690657,
+   "B": 79690554
+  },
+  "gold_letter": "A",
+  "cands": {
+   "A": {
+    "answer_id": 79690657,
+    "score": 0,
+    "created": "2025-07-04 21:08:26+00:00",
+    "body": "<h4>With arrays</h4>\n<p>PostgreSQL supports arrays of values. This will be the simplest way to implement your needs:<br />\nYou'll just have to declare your column as <code>category_name VARCHAR(255)[]</code>,<br />\nand insert as <code>ARRAY['technology','website']</code> (instead of the <code>['technology','website']</code> you put in your question).</p>\n<p>However, even if PostgreSQL provides a <a href=\"https://www.postgresql.org/docs/current/functions-array.html\" rel=\"nofollow noreferrer\">bunch of functions</a> that make arrays easier to handle, quicker, and cleaner than comma-separating your values, this is still a shaky model that won't be helped by the RDBMS, and especially, as of 2025, <a href=\"https://stackoverflow.com/questions/41054507/postgresql-array-of-elements-that-each-are-a-foreign-key\">you can't get them be <code>FOREIGN KEYS</code></a>.<br />\nMaintaining integrity will rely on defining some triggers on both tables (<code>INSERT OR UPDATE OF category_name ON post</code>, <code>UPDATE OR DELETE ON category</code>). Hint: using <code>serial</code>s instead of the name could remove the need for <code>UPDATE ON category</code>, and make it lighter on storage, on the other hand <code>SELECT</code>ing the categories will then of course require one additional indirection.</p>\n<p>You can get a glimpse at it <a href=\"https://dbfiddle.uk/9eg3dxek\" rel=\"nofollow noreferrer\">in a small fiddle to play with</a>.</p>\n<h4>With an <code>n..n</code> link table</h4>\n<p>Then of course you've got the all-terrain join table, that you could call <code>post_category</code>, to remove that multivalued column and at least <a href=\"https://en.wikipedia.org/wiki/Database_normalization#Satisfying_1NF\" rel=\"nofollow noreferrer\">satisfy 1NF</a>.</p>\n<p>This will require a two-steps <code>INSERT</code>, or using PostgreSQL's ability to include <code>INSERT … RETURNING</code> in CTES:</p>\n<pre><code>WITH\ni AS\n(\n    INSERT INTO post(post_id, title, date)\n    VALUES (1, 'How to create a website', '2025-06-04')\n    RETURNING post_id\n)\nINSERT INTO post_category\nSELECT post_id, category_name\nFROM i, category\nWHERE category_name in ('technology','website');\n</code></pre>\n<p>This is shown <a href=\"https://dbfiddle.uk/CBweBgZO\" rel=\"nofollow noreferrer\">in its own fiddle</a>.</p>\n<p>Of course with <a href=\"https://www.postgresql.org/docs/current/queries-with.html\" rel=\"nofollow noreferrer\">CTEs</a> you can add a lot of other things, for example:</p>\n<ul>\n<li>having a first CTE where all input parameters stay together, so you can input multiple <code>VALUES</code> each with its own categories</li>\n<li>dynamically insert missing categories to <code>category</code> before using them in the just inserted <code>post</code>.</li>\n</ul>\n<h5>Handling <code>SELECT</code>s in an 1NF model</h5>\n<p>You perhaps already noticed that having a clean model forces to think of a clean implementation, even for <code>SELECT</code>s.</p>\n<p>For example, if you do not pay attention, with a blog containing 2 posts (post 1 with categories A and B, and post 2 with categories A, B and C), a summary <code>SELECT 'Over the whole blog, you posted '||COUNT(post.post_id)||' posts over '||COUNT(category)||' different categories' FROM post LEFT JOIN post_category USING (post_id);</code>, would return &quot;you posted 5   posts over 5 categories&quot; instead of &quot;2 posts over 3 categories&quot;.</p>\n<p><code>DISTINCT</code> is a quick-and-really-dirty way (that will not work with joins of more that two 1-to-n or n-to-n tables),<br />\nso I'd advize you to <strong>always think in sets of rows that <em>each</em> represent <em>1 physical entity</em></strong> (while <code>DISTINCT</code> is just hiding that you got <em>2 or 3 rows</em> to represent <em>each &quot;physical unit&quot;</em> which is a post).</p>\n<p>Better strategies would be <a href=\"https://stackoverflow.com/questions/79678948/join-subquery-return-multiple-rows/79679471#79679471\">based on grouped subqueries</a>:</p>\n<ul>\n<li>CTEs to reduce the n side of an 1-to-n relation to 1 thanks to aggregates<br />\nFor example, 1 post having 3 categories has only 1 <em>count</em> of categories (whose value is 3)\n(or subquery-defined tables: <code>SELECT … FROM (SELECT … GROUP BY post_id) AS agg_cats_of_post</code> which is equivalent to CTE <code>WITH agg_cats_of_post AS (SELECT … GROUP BY post_id) … FROM agg_cats_of_post</code>, possibly correlated (<code>LATERAL</code> join))</li>\n<li>correlated subqueries as columns<br />\n(<code>SELECT (SELECT COUNT(*) FROM post_cat pc WHERE pc.post_id = p.post_id) AS count_of_cats FROM post p</code>)</li>\n<li><code>EXISTS</code> filters<br />\n(<code>FROM post p WHERE EXISTS (SELECT 1 FROM post_cat pc WHERE pc.post_id = p.post_id AND p.category_name = 'website')</code>)</li>\n</ul>\n"
+   },
+   "B": {
+    "answer_id": 79690554,
+    "score": 4,
+    "created": "2025-07-04 18:00:24+00:00",
+    "body": "<p>Learn about different levels of <a href=\"https://en.wikipedia.org/wiki/Database_normalization\" rel=\"nofollow noreferrer\">database normalisation</a> .</p>\n<p>Basically you create an extra table that just holds the post ID and a category ID (you also need to update the category table to have an ID column).</p>\n<p>You can then do joins to find all the posts in a category or all the categories for a post</p>\n<p>e.g.</p>\n<pre class=\"lang-sql prettyprint-override\"><code>CREATE TABLE post\n(\n   post_id INTEGER NOT NULL PRIMARY KEY,\n   title VARCHAR(255),\n   date DATE\n);\n\nCREATE TABLE category\n(\n   id INTEGER NOT NULL PRIMARY KEY,\n   category_name VARCHAR(255) UNIQUE\n);\n\nCREATE TABLE post_category (\n  post_id INTEGER NOT NULL REFERENCES post (id),\n  category_id INTEGER NOT NULL REFERENCES category (id)\n  PRIMARY KEY (post_id, category_id)\n);\n</code></pre>\n"
+   }
+  },
+  "teacher_src": "teacher_val_trajectories.jsonl",
+  "teacher": {
+   "status": "ok",
+   "QuestionId": 79690550,
+   "candidate_map": {
+    "A": 79690657,
+    "B": 79690554
+   },
+   "accepted_answer_id": 79690657,
+   "gold_letter": "A",
+   "teacher_top_letter": "A",
+   "gold_agreement": true,
+   "disputed": false,
+   "trajectory": {
+    "profile": {
+     "intent_type": "how_to",
+     "version_constraints": [],
+     "success_criteria": "Insert a post with multiple categories in PostgreSQL",
+     "xy_problem_suspected": true,
+     "evidence": "I find it difficult to INSERT a record",
+     "confidence": "high"
+    },
+    "examinations": {
+     "A": {
+      "code_verifiable": "pass",
+      "issues": [
+       "Array FK impossible; triggers needed",
+       "CTE insert relies on category rows existing"
+      ],
+      "version_consistency": "PostgreSQL arrays and CTEs supported"
+     },
+     "B": {
+      "code_verifiable": "fail",
+      "issues": [
+       "post_category references post(id) but post PK is post_id",
+       "No INSERT example despite question asking how"
+      ],
+      "version_consistency": "Generic, no version claims"
+     }
+    },
+    "critiques": {
+     "A": {
+      "scores": {
+       "A": 3,
+       "B": 3,
+       "C": 4,
+       "D": 4,
+       "E": 4,
+       "F": 3
+      },
+      "evidence": {
+       "C": "Explains FK/trigger integrity tradeoffs",
+       "D": "Covers arrays, link table, SELECT pitfalls",
+       "E": "Presents array and n..n alternatives"
+      },
+      "top_concern": "Array option is non-idiomatic and trigger-heavy"
+     },
+     "B": {
+      "scores": {
+       "A": 3,
+       "B": 3,
+       "C": 2,
+       "D": 2,
+       "E": 2,
+       "F": 3
+      },
+      "evidence": {
+       "C": "Only says learn normalisation",
+       "D": "No INSERT shown; schema has FK typo",
+       "E": "Single approach, no alternatives"
+      },
+      "top_concern": "Schema error and no actual insert answer"
+     }
+    },
+    "ranking": [
+     {
+      "candidate": "A",
+      "p_best": 0.85,
+      "reason": "Correct, complete, shows working INSERT"
+     },
+     {
+      "candidate": "B",
+      "p_best": 0.15,
+      "reason": "FK typo, no insert example"
+     }
+    ],
+    "disputed": false,
+    "dispute_reason": ""
+   },
+   "model": "deepseek-flash",
+   "tokens": {
+    "prompt": 1418,
+    "completion": 374
+   }
+  },
+  "student": {
+   "status": "ok",
+   "QuestionId": 79690550,
+   "gold_letter": "A",
+   "student_top_letter": "A",
+   "correct": true,
+   "disputed": false,
+   "a4_ranking": [
+    {
+     "candidate": "A",
+     "p_best": 0.75,
+     "reason": "Correct PostgreSQL CTE solution despite minor syntax typo."
+    },
+    {
+     "candidate": "B",
+     "p_best": 0.25,
+     "reason": "Code contains foreign key column name mismatches."
+    }
+   ],
+   "a1_ok": true,
+   "a2_ok": true,
+   "a3_ok": true,
+   "a4_ok": true,
+   "a4_preview": "{\"ranking\": [{\"candidate\": \"A\", \"p_best\": 0.75, \"reason\": \"Correct PostgreSQL CTE solution despite minor syntax typo.\"}, {\"candidate\": \"B\", \"p_best\": 0.25, \"reason\": \"Code contains foreign key column name mismatches.\"}], \"disputed\": false, \"dispute_reason\": \"\"}",
+   "use_retrieval": true,
+   "n_retrieved_cases": 3
+  },
+  "payload_user": "Title: Insert record into many-to-many relationship\nTags: <sql><postgresql><database-design><many-to-many><blogs>\nQuestion body:\nI want to create a database for my blog website where I have many posts and categories. A post can have many categories and a category can have many posts. I couldn't figure out how to implement it in PostgreSQL.\n\nThis is the `category` table:\n\n```\nCREATE TABLE category (\n category_name VARCHAR(255) PRIMARY KEY\n);\n\n```\n\nAnd this is the `Post` table:\n\n```\nCREATE TABLE post (\n post_id INTEGER NOT NULL PRIMARY KEY,\n title VARCHAR(255),\n category_name VARCHAR(255) REFERENCES category (category_name)\n ON UPDATE CASCADE ON DELETE CASCADE,\n date DATE\n);\n\n```\n\nI find it difficult to `INSERT` a record.\n\nThe following doesn't work:\n\n```\nINSERT INTO post(post_id, title, category_name, date)\nVALUES (1, 'How to create a website',['technology','website'], '2025-06-04');\n\n```\n\nI could've inserted some data into the `category` table, but only 1 value works at a time. How do I add multiple values?\n\nCandidates (anonymized; votes, time, order and length carry no meaning and must be ignored):\n[Candidate A]\nWith arrays\n\nPostgreSQL supports arrays of values. This will be the simplest way to implement your needs:\n\nYou'll just have to declare your column as `category_name VARCHAR(255)[]`,\n\nand insert as `ARRAY['technology','website']` (instead of the `['technology','website']` you put in your question).\n\nHowever, even if PostgreSQL provides a bunch of functions that make arrays easier to handle, quicker, and cleaner than comma-separating your values, this is still a shaky model that won't be helped by the RDBMS, and especially, as of 2025, you can't get them be `FOREIGN KEYS`.\n\nMaintaining integrity will rely on defining some triggers on both tables (`INSERT OR UPDATE OF category_name ON post`, `UPDATE OR DELETE ON category`). Hint: using `serial`s instead of the name could remove the need for `UPDATE ON category`, and make it lighter on storage, on the other hand `SELECT`ing the categories will then of course require one additional indirection.\n\nYou can get a glimpse at it in a small fiddle to play with.\n\nWith an `n..n` link table\n\nThen of course you've got the all-terrain join table, that you could call `post_category`, to remove that multivalued column and at least satisfy 1NF.\n\nThis will require a two-steps `INSERT`, or using PostgreSQL's ability to include `INSERT … RETURNING` in CTES:\n\n```\nWITH\ni AS\n(\n INSERT INTO post(post_id, title, date)\n VALUES (1, 'How to create a website', '2025-06-04')\n RETURNING post_id\n)\nINSERT INTO post_category\nSELECT post_id, category_name\nFROM i, category\nWHERE category_name in ('technology','website');\n\n```\n\nThis is shown in its own fiddle.\n\nOf course with CTEs you can add a lot of other things, for example:\n\nhaving a first CTE where all input parameters stay together, so you can input multiple `VALUES` each with its own categories\n\ndynamically insert missing categories to `category` before using them in the just inserted `post`.\n\nHandling `SELECT`s in an 1NF model\n\nYou perhaps already noticed that having a clean model forces to think of a clean implementation, even for `SELECT`s.\n\nFor example, if you do not pay attention, with a blog containing 2 posts (post 1 with categories A and B, and post 2 with categories A, B and C), a summ\n...[truncated, 1324 more chars]\n\n[Candidate B]\nLearn about different levels of database normalisation .\n\nBasically you create an extra table that just holds the post ID and a category ID (you also need to update the category table to have an ID column).\n\nYou can then do joins to find all the posts in a category or all the categories for a post\n\ne.g.\n\n```\nCREATE TABLE post\n(\n post_id INTEGER NOT NULL PRIMARY KEY,\n title VARCHAR(255),\n date DATE\n);\n\nCREATE TABLE category\n(\n id INTEGER NOT NULL PRIMARY KEY,\n category_name VARCHAR(255) UNIQUE\n);\n\nCREATE TABLE post_category (\n post_id INTEGER NOT NULL REFERENCES post (id),\n category_id INTEGER NOT NULL REFERENCES category (id)\n PRIMARY KEY (post_id, category_id)\n);\n\n```"
+ },
+ "79165712": {
+  "qid": "79165712",
+  "title": "mTLS on AWS ALBs across multiple regions",
+  "tags": "<amazon-web-services><mtls>",
+  "qscore": 1,
+  "views": 247,
+  "created": "2024-11-07 09:08:05+00:00",
+  "answer_count": 2,
+  "comment_count": 0,
+  "qbody": "<p>I'm configuring mutual TLS (mTLS) on multiple Application Load Balancers (ALBs) spread across different AWS regions, and I have a question about the truststore setup.</p>\n<p>In AWS, the truststore is typically stored in S3 buckets. To minimize latency and optimize performance, would it be better to deploy a dedicated truststore in several buckets on each region, or is it sufficient to use a single global truststore stored in one region?</p>\n<p>I'm concerned about potential performance issues or increased latency if all ALBs across different regions reference a single truststore in one S3 bucket. However, I couldn't find clear guidance in the AWS documentation regarding performance impacts or best practices for multi-region mTLS setups.</p>\n<p>Any insights on whether AWS best practices favor regional truststores over a single global one in this scenario?</p>\n",
+  "cand_map": {
+   "A": 79211635,
+   "B": 79173696
+  },
+  "gold_letter": "A",
+  "cands": {
+   "A": {
+    "answer_id": 79211635,
+    "score": 0,
+    "created": "2024-11-21 14:33:38+00:00",
+    "body": "<p>Actually, the question doesn't make sense, because it's not possible to associate a TrustStore with a LoadBalancer in a different region. If you try to do it from the AWS console, the TrustStore doesn't appear, and via the API, you get an error message: 'Trust store arn:... not found'.</p>\n<p>So, we are necessarily required to deploy a different TrustStore object for each region where we have an ALB, even if all these TrustStores have the same configuration and point to the same S3 bucket.</p>\n"
+   },
+   "B": {
+    "answer_id": 79173696,
+    "score": 3,
+    "created": "2024-11-09 20:56:17+00:00",
+    "body": "<p><a href=\"https://i.sstatic.net/Jo08oK2C.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/Jo08oK2C.png\" alt=\"enter image description here\" /></a></p>\n<p>as you can see there, it's mentioned that the Application Load Balancer (ALB) will import the Certificate Revocation List (CRL) from S3 once and perform all CRL checks locally. This means:</p>\n<p>•   No repeated fetching from S3: The ALB doesn’t continuously retrieve the CRL from S3, avoiding repeated latency and associated S3 access costs.</p>\n<p>•   No latency impact during client authentication: Since the ALB performs CRL checks locally, there is no added latency during the mTLS handshake process.</p>\n<p><a href=\"https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-mtls-for-application-load-balancer/\" rel=\"nofollow noreferrer\">https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-mtls-for-application-load-balancer/</a></p>\n"
+   }
+  },
+  "teacher_src": "teacher_val_trajectories.jsonl",
+  "teacher": {
+   "status": "ok",
+   "QuestionId": 79165712,
+   "candidate_map": {
+    "A": 79211635,
+    "B": 79173696
+   },
+   "accepted_answer_id": 79211635,
+   "gold_letter": "A",
+   "teacher_top_letter": "A",
+   "gold_agreement": true,
+   "disputed": false,
+   "trajectory": {
+    "profile": {
+     "intent_type": "how_to",
+     "version_constraints": [],
+     "success_criteria": "Guidance on whether regional truststores are needed vs single global truststore for multi-region ALB mTLS",
+     "xy_problem_suspected": true,
+     "evidence": "would it be better to deploy a dedicated truststore in several buckets on each region",
+     "confidence": "high"
+    },
+    "examinations": {
+     "A": {
+      "code_verifiable": "unverifiable",
+      "issues": [
+       "Error text unverifiable without API docs",
+       "'not possible to associate' claim unverified"
+      ],
+      "version_consistency": "no version claims made"
+     },
+     "B": {
+      "code_verifiable": "unverifiable",
+      "issues": [
+       "CRL caching does not address truststore region",
+       "Image-only evidence, no truststore guidance"
+      ],
+      "version_consistency": "no version claims made"
+     }
+    },
+    "critiques": {
+     "A": {
+      "scores": {
+       "A": 3,
+       "B": 3,
+       "C": 4,
+       "D": 3,
+       "E": 3,
+       "F": 3
+      },
+      "evidence": {
+       "C": "Explains cross-region ARN constraint mechanism"
+      },
+      "top_concern": "Asserts impossibility without citing AWS documentation"
+     },
+     "B": {
+      "scores": {
+       "A": 3,
+       "B": 2,
+       "C": 3,
+       "D": 2,
+       "E": 3,
+       "F": 3
+      },
+      "evidence": {
+       "B": "CRL caching is not truststore placement",
+       "D": "Ignores multi-region truststore question entirely"
+      },
+      "top_concern": "Answers a different question about CRL caching"
+     }
+    },
+    "ranking": [
+     {
+      "candidate": "A",
+      "p_best": 0.7,
+      "reason": "Directly addresses cross-region truststore constraint"
+     },
+     {
+      "candidate": "B",
+      "p_best": 0.3,
+      "reason": "Off-topic CRL caching, misses truststore placement"
+     }
+    ],
+    "disputed": false,
+    "dispute_reason": ""
+   },
+   "model": "deepseek-flash",
+   "tokens": {
+    "prompt": 951,
+    "completion": 443
+   }
+  },
+  "student": {
+   "status": "ok",
+   "QuestionId": 79165712,
+   "gold_letter": "A",
+   "student_top_letter": "A",
+   "correct": true,
+   "disputed": false,
+   "a4_ranking": [
+    {
+     "candidate": "A",
+     "p_best": 0.9,
+     "reason": "Directly answers region-scoping constraint; B misses core question."
+    },
+    {
+     "candidate": "B",
+     "p_best": 0.1,
+     "reason": "Discusses CRL latency, not TrustStore regionality."
+    }
+   ],
+   "a1_ok": true,
+   "a2_ok": true,
+   "a3_ok": true,
+   "a4_ok": true,
+   "a4_preview": "{\"ranking\": [{\"candidate\": \"A\", \"p_best\": 0.9, \"reason\": \"Directly answers region-scoping constraint; B misses core question.\"}, {\"candidate\": \"B\", \"p_best\": 0.1, \"reason\": \"Discusses CRL latency, not TrustStore regionality.\"}], \"disputed\": false, \"dispute_reason\": \"\"}",
+   "use_retrieval": true,
+   "n_retrieved_cases": 2
+  },
+  "payload_user": "Title: mTLS on AWS ALBs across multiple regions\nTags: <amazon-web-services><mtls>\nQuestion body:\nI'm configuring mutual TLS (mTLS) on multiple Application Load Balancers (ALBs) spread across different AWS regions, and I have a question about the truststore setup.\n\nIn AWS, the truststore is typically stored in S3 buckets. To minimize latency and optimize performance, would it be better to deploy a dedicated truststore in several buckets on each region, or is it sufficient to use a single global truststore stored in one region?\n\nI'm concerned about potential performance issues or increased latency if all ALBs across different regions reference a single truststore in one S3 bucket. However, I couldn't find clear guidance in the AWS documentation regarding performance impacts or best practices for multi-region mTLS setups.\n\nAny insights on whether AWS best practices favor regional truststores over a single global one in this scenario?\n\nCandidates (anonymized; votes, time, order and length carry no meaning and must be ignored):\n[Candidate A]\nActually, the question doesn't make sense, because it's not possible to associate a TrustStore with a LoadBalancer in a different region. If you try to do it from the AWS console, the TrustStore doesn't appear, and via the API, you get an error message: 'Trust store arn:... not found'.\n\nSo, we are necessarily required to deploy a different TrustStore object for each region where we have an ALB, even if all these TrustStores have the same configuration and point to the same S3 bucket.\n\n[Candidate B]\n[image: enter image description here]\n\nas you can see there, it's mentioned that the Application Load Balancer (ALB) will import the Certificate Revocation List (CRL) from S3 once and perform all CRL checks locally. This means:\n\n• No repeated fetching from S3: The ALB doesn’t continuously retrieve the CRL from S3, avoiding repeated latency and associated S3 access costs.\n\n• No latency impact during client authentication: Since the ALB performs CRL checks locally, there is no added latency during the mTLS handshake process.\n\nhttps://aws.amazon.com/blogs/networking-and-content-delivery/introducing-mtls-for-application-load-balancer/"
+ }
+}

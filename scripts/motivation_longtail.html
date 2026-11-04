@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motivation_longtail</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0E1418;
+         font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+         color: #C8D0D8; }
+  .wrap { width: 1240px; padding: 40px 44px 34px; }
+  .top { text-align: center; color: #8A94A0; font-size: 20px; margin-bottom: 34px;
+         letter-spacing: .5px; }
+
+  /* 分段条 */
+  .bar { display: flex; height: 74px; border-radius: 6px; overflow: hidden; }
+  .seg { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-size: 17px; font-weight: 600; line-height: 1.45; }
+  .seg small { font-size: 14px; font-weight: 500; }
+  .s1 { width: 56.0%; background: #DDE3E9; color: #1A1A1A; }
+  .s2 { width: 9.0%; background: #4B5560; color: #FFFFFF; }
+  .s3 { width: 9.8%; background: #2B6CB0; color: #FFFFFF; }
+  .s4 { width: 25.2%; background: #00D26A; color: #06281A; }
+  .bar-note { text-align: right; color: #8A94A0; font-size: 13.5px; margin: 8px 60px 0 0; }
+
+  /* 双卡 */
+  .cards { display: flex; gap: 26px; margin-top: 26px; }
+  .mcard { flex: 1 1 0; border-radius: 14px; padding: 22px 26px 24px; min-height: 470px; }
+  .mcard.b1 { border: 2px dashed #2B6CB0; background: #121A21; }
+  .mcard.b2 { border: 2px dashed #1F9D55; background: #121A21; }
+  .tagline { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .b1 .tagline { color: #4A90D9; }
+  .b2 .tagline { color: #00D26A; }
+  .headline { color: #E8EDF2; font-size: 22px; font-weight: 700; margin: 2px 0 12px; }
+  .bignum { font-size: 46px; font-weight: 800; margin: 6px 0 2px; }
+  .b1 .bignum { color: #4A90D9; }
+  .b2 .bignum { color: #00D26A; }
+  .numsub { color: #8A94A0; font-size: 14px; margin-bottom: 10px; }
+  .blk-title { color: #E8EDF2; font-size: 14.5px; font-weight: 700; margin: 12px 0 5px; }
+  .mcard ul { margin: 0; padding-left: 19px; font-size: 13.6px; line-height: 1.72; }
+  .mcard li { margin: 3px 0; }
+  .resp { margin-top: 14px; border-top: 1px solid #2A3640; padding-top: 11px; }
+  .resp .rt { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+  .b1 .resp .rt { color: #4A90D9; }
+  .b2 .resp .rt { color: #00D26A; }
+  .resp p { margin: 4px 0; font-size: 13.6px; line-height: 1.72; }
+  .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 12.8px; }
+
+  /* 伞命题 */
+  .prop { text-align: center; margin: 40px 0 8px; }
+  .prop .p1 { color: #FFFFFF; font-size: 26px; font-weight: 800; }
+  .prop .p2 { color: #C8D0D8; font-size: 16.5px; margin-top: 8px; }
+  .prop .p3 { color: #00D26A; font-size: 17px; font-weight: 700; margin-top: 12px; }
+
+  /* 底部三卡 */
+  .base { display: flex; gap: 22px; margin-top: 38px; }
+  .bcard { flex: 1 1 0; background: #F2F5F8; color: #1A222B; border-radius: 12px;
+           padding: 18px 22px; min-height: 170px; }
+  .bcard .bt { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
+  .bcard ul { margin: 0; padding-left: 18px; font-size: 13.2px; line-height: 1.7; }
+  .bcard li { margin: 4px 0; }
+
+  .foot { text-align: center; color: #76828E; font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">Stack Overflow 的未解决长尾：无人作答的问题，与有答案但未形成共识的问题</div>
+
+  <div class="bar">
+    <div class="seg s1">单答案 · 116,380 <small>（56.0%）</small></div>
+    <div class="seg s2">有采纳<br>18,633 · 9.0%</div>
+    <div class="seg s3">无共识<br>20,312 · 9.8%</div>
+    <div class="seg s4">无答案 · 52,415 <small>（25.2%）</small></div>
+  </div>
+  <div class="bar-note">票数有效 ↑（有采纳区）　|　右侧为规模性失效区</div>
+
+  <div class="cards">
+
+    <div class="mcard b1">
+      <div class="tagline">失败形态 ① · 有答案 · 无共识</div>
+      <div class="headline">多个候选答案，却没有已采纳答案</div>
+      <div class="bignum">20,312</div>
+      <div class="numsub">个问题 · 占全部 9.8%　|　占多答案问题的 52.2%</div>
+
+      <div class="blk-title">快照中的证据</div>
+      <ul>
+        <li>多答案问题中 52.2% 永远没有已采纳答案</li>
+        <li>约 15,000 个已成熟（2024–25 年创建）且仍开放——并非“还没来得及采纳”</li>
+        <li>问题中位数分 = 0 → 票数几乎无法区分候选</li>
+      </ul>
+
+      <div class="blk-title">现状方案与用户困境</div>
+      <ul>
+        <li>读者只能按票数排序，提问者始终无法关闭问题</li>
+        <li>答案互相矛盾又无人裁决——“到底该信哪个？”</li>
+      </ul>
+
+      <div class="resp">
+        <div class="rt">我们的回应 → 分支一 · 选择仲裁</div>
+        <p>学生 Qwen3.8-27B QLoRA：A1 画像 →（BGE-M3 + FAISS top-3，注入 A2/A3/A4）→ A2 核验 + A3 六维批判 + A4 p_best 排序</p>
+        <p>实测 1,858 题：学生 acc = <b>0.6416</b>；Guard(τ=0.40) 混合 acc = <b>0.690</b>；票数失效人群显著优于票数——零票段 <b>+10.5pp</b>、同票段 <b>+8.2pp</b>；disputed（top2 分差 &lt; 0.15）14.2%；Guard 下 85.4% 跟随票数，14.6% 保留学生判断</p>
+        <p>在跑最小实验：错题过滤（原 SFT 36% 靶标为教师答错轨迹）＋候选位置去偏，仅重训 A4</p>
+      </div>
+    </div>
+
+    <div class="mcard b2">
+      <div class="tagline">失败形态 ② · 无答案 · 被搁置</div>
+      <div class="headline">零答案 — 问题被长期搁置</div>
+      <div class="bignum">52,415</div>
+      <div class="numsub">个问题 · 占全部 25.2%　|　每 4 个问题就有 1 个无人回答</div>
+
+      <div class="blk-title">快照中的证据</div>
+      <ul>
+        <li>四分之一的问题完全没有答案</li>
+        <li>长尾、冷门、困难问题开放数年无人回应</li>
+        <li>这些问题仍持续被浏览——缺失的知识确有需求</li>
+      </ul>
+
+      <div class="blk-title">现状方案与用户困境</div>
+      <ul>
+        <li>提问者一无所获，知识缺口始终无法填补</li>
+        <li>Lei2025 表明 LLM 生成是正在兴起的应对路径</li>
+      </ul>
+
+      <div class="resp">
+        <div class="rt">我们的回应 → 分支二 · 答案生成</div>
+        <p>A5 Writer 起草，严格排在 A1 Profiler 之后；检索 top-3 注入 A5 / A2 / A3</p>
+        <p>A2/A3 审查，A4 单轮闸门（阈值 6：宁入长尾，不可编造）</p>
+        <p>状态：教师流已验证（正例 6 分放行 / 反例 4 分拦截）；学生 A5 训练 2026-10-05 暂停，SFT 数据已备（含 A1 画像+检索块）</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="prop">
+    <div class="p1">伞命题：72,727 个问题（35%）社区策展失败</div>
+    <div class="p2">社区要么给不出答案（分支二），要么形不成共识（分支一）</div>
+    <div class="p3">核心主张：双分支多智能体系统可同时解决两种形态——并在真实目标人群上验证</div>
+  </div>
+
+  <div class="base">
+    <div class="bcard">
+      <div class="bt">与已有工作的空白</div>
+      <ul>
+        <li>Lei2025 只覆盖无答案形态（Adaptive HyDE 生成）</li>
+        <li>无共识的答案仲裁属于尚未被研究的空白地带</li>
+      </ul>
+    </div>
+    <div class="bcard">
+      <div class="bt">如何避免自我偏好偏差</div>
+      <ul>
+        <li>单一学生底座 Qwen3.8-27B ＋ 每 Agent 独立 LoRA；教师 DeepSeek-Flash 产出报告与示范</li>
+        <li>评审适配器独立训练，不与写手共享适配器——隔离“同底座写手/评审”的自我偏好偏差</li>
+      </ul>
+    </div>
+    <div class="bcard">
+      <div class="bt">检索何时反而有害</div>
+      <ul>
+        <li>Lei2025：相似度 ≤ 0.6 的上下文会拉低生成质量</li>
+        <li>设下限 0.6 并报告覆盖率，而非一律注入</li>
+        <li>实测：命中 93.3%，命中与否 acc≈持平——阈值纪律仍保留</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">★ 动机链：真实的规模性失败（72,727）→ 现状信号失效（无答案 / 票数失效）→ 两个分支回应，各自在真实受害人群上评测。</div>
+
+</div>
+</body>
+</html>

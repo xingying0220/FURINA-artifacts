@@ -1,0 +1,359 @@
+{
+ "A": [
+  {
+   "qid": "79769936",
+   "votes": {
+    "A": 1,
+    "B": 6,
+    "C": 14,
+    "D": 8
+   },
+   "vote_top": "C",
+   "gold": "D",
+   "student": "D",
+   "vote_margin": 0.2069,
+   "conf": 0.45,
+   "a4_reason": [
+    "Best A3 score; addresses HIG and scroll edge effects.",
+    "Top votes; A2 pass; hides glass, ignores color fix.",
+    "A2 pass; hides glass, ignores user's desire to keep it."
+   ],
+   "question": "Title: iOS 26 Glass Effect and toolbarColorScheme Tags: <ios><swift><swiftui><ios26> Question body: I have this navigation bar styling in my swift app: ``` .listStyle(.plain) .navigationBarTitleDisplayMode(.inline) .toolbarBackground(.visible, for: .navigationBar) .toolbarBackground(Color(hexString: \"85278d\"), for: .navigationBar) .toolbarColorScheme(.dark, for: .navigationBar) ``` In iOS 16 - 18, ...",
+   "gold_body": "<p>This design goes against what the <a href=\"https://developer.apple.com/design/human-interface-guidelines/toolbars\" rel=\"noreferrer\">Human Interface Guidelines</a> says about toolbars. Specifically,</p> <blockquote> <p><strong>Reduce the use of toolbar backgrounds and tinted controls.</strong> Any ...",
+   "student_pick_body": "<p>This design goes against what the <a href=\"https://developer.apple.com/design/human-interface-guidelines/toolbars\" rel=\"noreferrer\">Human Interface Guidelines</a> says about toolbars. Specifically,</p> <blockquote> <p><strong>Reduce the use of toolbar backgrounds and tinted controls.</strong> Any ..."
+  },
+  {
+   "qid": "79220243",
+   "votes": {
+    "A": 3,
+    "B": 0,
+    "C": 1,
+    "D": 10,
+    "E": 8
+   },
+   "vote_top": "D",
+   "gold": "E",
+   "student": "E",
+   "vote_margin": 0.0909,
+   "conf": 0.45,
+   "a4_reason": [
+    "A2 pass, handles pipe-delimited input, high votes.",
+    "A2 pass, pure sed, lower votes than E.",
+    "A2 unverifiable, violates explicit GNU sed constraint."
+   ],
+   "question": "Title: Format floating-point numbers with sed to equal precision - add trailing zeros Tags: <bash><sed><floating-point><precision><floating-accuracy> Question body: Is it possible to format floating point numbers with sed to extend to equal precision of e.g. 8 digits after the decimal point? Because this problem is part of a bigger context, it is essential to use GNU sed Input Examples: ``` 0 126  ...",
+   "gold_body": "<p>This sed command might be what you are looking for:</p> <pre><code>sed 's/^\\(-\\{0,1\\}\\)[.]/\\10./ /[.]/!s/$/./ s/$/00000000/ s/\\([.].\\{8\\}\\).*/\\1/ ' input </code></pre> <p>If the input lines are in the form of <code>&lt;rowNo&gt;|&lt;date time&gt;|&lt;number&gt;</code>, then</p> <pre><code>sed 'h  ...",
+   "student_pick_body": "<p>This sed command might be what you are looking for:</p> <pre><code>sed 's/^\\(-\\{0,1\\}\\)[.]/\\10./ /[.]/!s/$/./ s/$/00000000/ s/\\([.].\\{8\\}\\).*/\\1/ ' input </code></pre> <p>If the input lines are in the form of <code>&lt;rowNo&gt;|&lt;date time&gt;|&lt;number&gt;</code>, then</p> <pre><code>sed 'h  ..."
+  },
+  {
+   "qid": "79373294",
+   "votes": {
+    "A": 9,
+    "B": 7,
+    "C": 0
+   },
+   "vote_top": "A",
+   "gold": "B",
+   "student": "B",
+   "vote_margin": 0.125,
+   "conf": 0.65,
+   "a4_reason": [
+    "Explicit manifest fix, A2 pass, A3 score 5.",
+    "Correct diagnosis, A2 pass, but lacks explicit snippet.",
+    "Unverifiable, irrelevant advice, zero votes."
+   ],
+   "question": "Title: Flutter app shows black screen only on Android platform-specific devices (like Oppo Reno 3 Pro) Tags: <android><flutter><android-studio><flutter-dependencies> Question body: I’m facing an issue with my Flutter app only on Android devices. Specifically, when I install and launch the app on my Oppo Reno 3 Pro, all I see is a black screen. However, if I tap randomly on the screen, the keypad p ...",
+   "gold_body": "<p>After facing the black screen issue on specific Android devices (like Oppo Reno 3 Pro), I found that adding two meta-data tags to the AndroidManifest.xml file resolved the issue and allowed the UI to render properly.</p> <p><strong>Here’s what worked for me:</strong></p> <pre><code>&lt;meta-data  ...",
+   "student_pick_body": "<p>After facing the black screen issue on specific Android devices (like Oppo Reno 3 Pro), I found that adding two meta-data tags to the AndroidManifest.xml file resolved the issue and allowed the UI to render properly.</p> <p><strong>Here’s what worked for me:</strong></p> <pre><code>&lt;meta-data  ..."
+  },
+  {
+   "qid": "79456014",
+   "votes": {
+    "A": 9,
+    "B": 7
+   },
+   "vote_top": "A",
+   "gold": "B",
+   "student": "B",
+   "vote_margin": 0.125,
+   "conf": 0.7,
+   "a4_reason": [
+    "A2 pass; addresses Applicative core; A fails core.",
+    "A2 fail; ignores Applicative; only corrects Functor."
+   ],
+   "question": "Title: Is there a data type with two Functor instances and two Applicative instances, the latter with either 1 pure and 2 ap or vice-versa? Tags: <haskell><functional-programming><functor><applicative> Question body: I came across this answer, where the claim that A `Functor` instance is unique left me a bit puzzled. Ok, I think `[]` can be a `Functor` only in 1 way, but `(,)` can surely be made a ...",
+   "gold_body": "<p>See Koterpillar's answer for the <code>Functor</code> part: <code>(,)</code> cannot have a <code>Functor</code> instance, but <code>(,) a</code> can (and there is only one because lawful <code>Functor</code> instances are unique by parametricity).</p> <p>Any <code>Applicative</code> functor gives ...",
+   "student_pick_body": "<p>See Koterpillar's answer for the <code>Functor</code> part: <code>(,)</code> cannot have a <code>Functor</code> instance, but <code>(,) a</code> can (and there is only one because lawful <code>Functor</code> instances are unique by parametricity).</p> <p>Any <code>Applicative</code> functor gives ..."
+  },
+  {
+   "qid": "79941078",
+   "votes": {
+    "A": 3,
+    "B": 8,
+    "C": 7
+   },
+   "vote_top": "B",
+   "gold": "C",
+   "student": "C",
+   "vote_margin": 0.0556,
+   "conf": 0.8,
+   "a4_reason": [
+    "Only A2 pass; fixes specific C++20 split/transform error.",
+    "Top votes but A2 unverifiable; ignores specific split error.",
+    "A2 unverifiable; uses C++23 generator, violates C++20 constraint."
+   ],
+   "question": "Title: Unable to transform split string Tags: <c++><c++20><std-ranges> Question body: I'm trying to split a string, and then generate a vector of integers from the input using ranges. ``` #include <string> #include <vector> #include <ranges> std::string input; std::vector data = std::views::split(input, \" \") | std::views::transform([](std::string &c)-> int {return std::stoi(c);}); ``` When compili ...",
+   "gold_body": "<p>From the split, you get a range, not a string. Here's how to do that:</p> <pre class=\"lang-cpp prettyprint-override\"><code>#include &lt;iostream&gt; #include &lt;ranges&gt; #include &lt;string&gt; #include &lt;vector&gt; int main() { std::string input = &quot;10 20 30 40&quot;; std::vector&lt;int ...",
+   "student_pick_body": "<p>From the split, you get a range, not a string. Here's how to do that:</p> <pre class=\"lang-cpp prettyprint-override\"><code>#include &lt;iostream&gt; #include &lt;ranges&gt; #include &lt;string&gt; #include &lt;vector&gt; int main() { std::string input = &quot;10 20 30 40&quot;; std::vector&lt;int ..."
+  },
+  {
+   "qid": "79889432",
+   "votes": {
+    "A": 1,
+    "B": 1,
+    "C": 5,
+    "D": 2,
+    "E": 7
+   },
+   "vote_top": "E",
+   "gold": "C",
+   "student": "C",
+   "vote_margin": 0.125,
+   "conf": 0.55,
+   "a4_reason": [
+    "Best conceptual explanation of ABI constraints",
+    "Valid workaround, but misses core 'why'",
+    "Hypothetical compiler focus, less relevant"
+   ],
+   "question": "Title: Why aren’t VLAs allowed in a struct today?” Tags: <c><struct><variable-length-array> Question body: I understand how to use VLAs, but I would like a deeper explanation of the underlying mechanisms. I ask this question because I would like to understand why it is not possible to use VLA in a struct. Before to explain my question, a code example is given below ``` #include <stdio.h> #include  ...",
+   "gold_body": "<p>This isn't possible simply because C does not allow &quot;variably modifiable types&quot; (VLA or pointers to them) to be declared as anything but block scope (or function prototype scope).</p> <p>With the C99 standard, there was in theory a possibility to also allow &quot;variably modifiable typ ...",
+   "student_pick_body": "<p>This isn't possible simply because C does not allow &quot;variably modifiable types&quot; (VLA or pointers to them) to be declared as anything but block scope (or function prototype scope).</p> <p>With the C99 standard, there was in theory a possibility to also allow &quot;variably modifiable typ ..."
+  }
+ ],
+ "B": [
+  {
+   "qid": "79412912",
+   "votes": {
+    "A": 0,
+    "B": 0
+   },
+   "vote_top": "A",
+   "gold": "A",
+   "student": "B",
+   "conf": 0.9,
+   "a4_reason": [
+    "A2 pass, correct API fix, zero-vote A is hacky.",
+    "A2 unverifiable, hacky workaround, zero votes."
+   ],
+   "question": "Title: Issue with Setting Multiple Cookies in ESP32 Web Server Response Tags: <c++><cookies><http-headers><esp32> Question body: ``` void handleLogin(AsyncWebServerRequest *request){ String sessionId = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\" role = \"admin\"; // Create a JSON response DynamicJsonDocument jsonDoc(256); jsonDoc[\"message\"] = \"welcome\"; jsonDoc[\"type\"] = \"succes ...",
+   "gold_body": "<p>Since the official methods I have seen so far seem inefficient for this part of the project, I used the following method to set two cookies to make the project work:</p> <pre><code>String cookieHeader = &quot;ESPSESSIONID=&quot; + sessionId + &quot;; Path=/; Expires=&quot; + expires + &quot;; Htt ...",
+   "student_pick_body": "<p>According to the declaration of the <code>AsyncWebServerRequest::addHeader()</code> method in <a href=\"https://github.com/ESP32Async/ESPAsyncWebServer/blob/main/src/ESPAsyncWebServer.h\" rel=\"nofollow noreferrer\"><code>ESPAsyncWebServer.h</code></a>, it has an optional <code>replaceExisting</code> ..."
+  },
+  {
+   "qid": "79434138",
+   "votes": {
+    "A": 3,
+    "B": 2
+   },
+   "vote_top": "A",
+   "gold": "A",
+   "student": "B",
+   "conf": 0.9,
+   "a4_reason": [
+    "A2 pass; A fails syntax check.",
+    "A2 fail; invalid MySQL syntax."
+   ],
+   "question": "Title: MySQL MAX() function returns NULL on empty table - How to get an empty result set instead? Tags: <sql><mysql> Question body: I'm working with a MySQL database and have a table named orders. This table includes columns such as order_number and customer_number. I need to retrieve the maximum customer_number from the orders table. To achieve this, I'm using the following SQL query: ``` SELECT  ...",
+   "gold_body": "<p>Use a <code>HAVING</code> condition to filter the result set:</p> <pre><code>SELECT MAX(customer_number) AS customer_number FROM orders HAVING COUNT(*) &gt; 0; </code></pre> <p>But normally you should expect an aggregated query without <code>GROUP BY</code> to return a single row. When processing ...",
+   "student_pick_body": "<p>You can group by a constant such as <code>''</code> or <code>(SELECT 1)</code></p> <pre class=\"lang-sql prettyprint-override\"><code>SELECT MAX(customer_number) AS customer_number FROM orders GROUP BY ''; </code></pre> <p>The logic is that without a <code>GROUP BY</code> at all then you have a sca ..."
+  },
+  {
+   "qid": "79855543",
+   "votes": {
+    "A": 0,
+    "B": 0
+   },
+   "vote_top": "A",
+   "gold": "A",
+   "student": "B",
+   "conf": 0.9,
+   "a4_reason": [
+    "Only A2 pass; complete code provided.",
+    "No code; unverifiable; link only."
+   ],
+   "question": "Title: Angular Material: set the border color of an input field embedded within mat-form-field Tags: <html><input><angular-material><field> Question body: I'm using Angular Material 21. The component's template has two `<mat-form-field>` elements, each one contains an `<input>` element. I would like to set a red border to the first input element by code if some condition is true. The complete exam ...",
+   "gold_body": "<p>We are going to need more details to help like what condition needs to be met?</p> <p>I made the condition to be that if you clicked in the first input that it would trigger the condition to be true. Then to turn it off just click the input again. I created a class called red-outline and when the ...",
+   "student_pick_body": "<p>Following is the working Code (copied from stackblitz):</p> <p>Template:</p> <pre><code>&lt;form (ngSubmit)=&quot;submit()&quot;&gt; &lt;div id=&quot;ContactInput&quot; fxLayout=&quot;column&quot;&gt; &lt;div [class.red-outline]=&quot;conditionIsTrue&quot;&gt; &lt;mat-form-field appearance=&quot; ..."
+  },
+  {
+   "qid": "79491558",
+   "votes": {
+    "A": 1,
+    "B": 1
+   },
+   "vote_top": "A",
+   "gold": "A",
+   "student": "B",
+   "conf": 0.9,
+   "a4_reason": [
+    "A2 pass, direct fix, high A3 score",
+    "A2 unverifiable, abstract analysis, low A3 score"
+   ],
+   "question": "Title: iText7 PdfPolyGeomAnnotation not rendering in browser PDF viewers Tags: <c#><itext><itext7><pdf-annotations> Question body: I'm using iText7 in C# to create a Polyline Annotation in a PDF document. The annotation renders correctly in Adobe Acrobat but doesn't show in browser PDF viewers like Chrome. I did not encounter any issue when rendering other type of annotations such as Ink, Highligh ...",
+   "gold_body": "<p>This is a generic all PDF libraries answer, since the same problem, can easily occur in other PDF annotation cases than iText.</p> <p>Let us use your basic given data, without knowing its context. You should see here it was defined with a red fill, but there is no red visible. Likewise the grey v ...",
+   "student_pick_body": "<p>Thanks, it helps me. I had rectified the issue and here's the appearance stream that I need to include to my existing code:</p> <pre><code> // Create Appearance Stream PdfFormXObject appearance = new PdfFormXObject(rect); PdfCanvas canvas = new PdfCanvas(appearance, page.GetDocument()); canvas.Se ..."
+  },
+  {
+   "qid": "79112718",
+   "votes": {
+    "A": 1,
+    "B": 0,
+    "C": 1
+   },
+   "vote_top": "A",
+   "gold": "A",
+   "student": "C",
+   "conf": 0.9,
+   "a4_reason": [
+    "Only A2 pass; valid CSS; A/B fail syntax.",
+    "A2 fail: invalid :is() syntax.",
+    "A2 fail: invalid :not() syntax."
+   ],
+   "question": "Title: How to ignore a particular line of CSS on a child, based on the parent? Tags: <css> Question body: Let's say I have the following parent classes: `.TestPageA, .TestPageB, .TestPageC`. My question is, how can I ignore the padding `padding: 50px 0 44px 0;` under `subComponent` just for `.TestPageB` class. So if it's `.TestPageA `or `.TestPageC` it can have the `padding: 50px 0 44px 0;` . But  ...",
+   "gold_body": "<p>Just override the padding for the TestPageB, like this:</p> <pre class=\"lang-css prettyprint-override\"><code>.TestPageA, .TestPageB, .TestPageC{ .TopSection, .BottomSection { .subComponent { padding: 50px 0 44px 0; &amp;:is(.TestPageB *) { padding: 44px 0 40px 0; } .leftSide { padding: 0; .title  ...",
+   "student_pick_body": "<p>You can use it separately by removing the padding from the subcomponent and declaring some new custom CSS rules for the classes that you have</p> <pre><code>.TestPageA .subComponent, .TestPageC .subComponent { padding: 50px 0 44px 0; } .TestPageB .subComponent { padding: 40px 0 40px 0; } </code>< ..."
+  },
+  {
+   "qid": "79114861",
+   "votes": {
+    "A": 0,
+    "B": 0
+   },
+   "vote_top": "A",
+   "gold": "A",
+   "student": "B",
+   "conf": 0.9,
+   "a4_reason": [
+    "A2 pass; fixes IDLE0 starvation root cause.",
+    "A2 unverifiable; incorrect API; ignores root cause."
+   ],
+   "question": "Title: Embedded ESP32 FreeRTOS: Task watchdog got triggered Tags: <embedded><esp32><freertos> Question body: I'm trying to run 6 tasks in FreeRTOS on my embedded ESP32 board and got this error: ``` E (51687) task_wdt: Task watchdog got triggered. The following tasks did not reset the watchdog in time: E (51687) task_wdt: - IDLE0 (CPU 0) E (51687) task_wdt: Tasks currently running: E (51687) task_w ...",
+   "gold_body": "<p>Use <code>esp_err_t esp_task_wdt_init(uint32_t timeout_seconds, bool panic)</code> to configure watchdog timeout in <code>setup()</code>. The range of timeout is 0-60 secs. <code>panic</code> sets the alarm:<code>true</code> if alarm is needed, otherwise it's <code>false</code></p>",
+   "student_pick_body": "<p>You need at least an empty <code>loop()</code> function:</p> <pre class=\"lang-c prettyprint-override\"><code>void loop() { // FreeRTOS idle hook } </code></pre> <p>The FreeRTOS idle thread invokes <code>loop()</code> as an idle hook, and the default supplied when you do not provide an override is  ..."
+  }
+ ],
+ "C": [
+  {
+   "qid": "79258771",
+   "delta": 6.0,
+   "s1": 8.0,
+   "s0": 2.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "I would like to implement case sensitive search in elasticsearch and i dont know how",
+   "question": "I have made kind of an RSS aggregator that stores news RSSs in elasticsearch and i would like to perform case sensitive searches. From what I have read (I am new to ES) I've seen that by default ES is case insensitive. Can anyone help me with this? \"title\": \"guid\": \"link\": \"content\": I want to perfo ...",
+   "draft": "# Making Elasticsearch Searches Case-Sensitive ## Root Cause By default, Elasticsearch uses the `standard` analyzer for `text` fields, which lowercases all tokens. This means a search for `\"Hello\"` will match `\"hello\"`, `\"HELLO\"`, etc. To perform case-sensitive searches, you need to prevent the lowercasing step in the analysis pipeline. ## The Fix You need to create a **custom analyzer** that does **not** include the ...",
+   "gold": "What you have been read is correct! Elasticsearch text field type using standard analyzer which have lowercase token filter by default. To use this, just index your data and search with match query. Here is an example for you: POST rss_aggregator/_doc { \"title\": \"Breaking News\", \"guid\": \"12345\", \"link\": \"https://example.com/news/breaking-news\", \"content\": \"Important Update on Economic Policies\" } POST rss_aggregator/ ..."
+  },
+  {
+   "qid": "79297246",
+   "delta": 6.0,
+   "s1": 8.0,
+   "s0": 2.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "curl metrics variables and dimensions",
+   "question": "Hi and thanks for your help. I try to pass pair of arguments in a curl command. I already found out how to pass single variables, like my MetricType, MetricName, current time and the value from $1. I can pass both the Dim1Name AND the value, like this: curl --header \"Content-Type: application/json\"  ...",
+   "draft": "# Passing Multiple Dimension Pairs in a curl JSON Payload ## Root Cause Your current approach hard-codes a single dimension key/value pair into the JSON string. To support **N** dimension pairs (e.g., `Dim1Name:Dim1Value,Dim2Name:Dim2Value`), you need to **dynamically build the `dimensions` object** in a shell loop before passing it to `curl`. The JSON `dimensions` field is an object of key-value pairs, so you must c ...",
+   "gold": "Multi line bash script You can use a multi-line script for easier handling of the body and without worry about the quotes scape: send.sh data=$(cat data.json) new_data=${data/@name/jane} new_data=${new_data/@last_name/doe} curl localhost:8080/foo -d \"$new_data\" -H \"Content-Type: application/json\" echo data.json { \"hello\": \"@name @last_name\" } result Explanation We are reading a data.json file with the json content In ..."
+  },
+  {
+   "qid": "79867832",
+   "delta": 6.0,
+   "s1": 9.0,
+   "s0": 3.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "Can I output a certain AWS CloudFormation resource property?",
+   "question": "I create the following resource in my AWS CloudFormation template, and the resource is created. Resources: EFSAccessPoint: Type: 'AWS::EFS::AccessPoint' Properties: FileSystemId: Ref: \"EFSFileSystem\" PosixUser: Uid: \"200\" # nexus Gid: \"200\" # nexus RootDirectory: CreationInfo: OwnerGid: \"200\" OwnerU ...",
+   "draft": "# Short answer No — you cannot output the `Path` (or any other property) of an `AWS::EFS::AccessPoint` via `!GetAtt`. The cfn-lint error is correct: the only attributes CloudFormation exposes for this resource type are `AccessPointId` and `Arn`. # Why `!GetAtt` can only return values that AWS has explicitly published as *attributes* for a given resource type. For `AWS::EFS::AccessPoint`, the CloudFormation resource r ...",
+   "gold": "Yes, this is expected. No, you can’t output RootDirectory.Path from an AWS::EFS::AccessPoint. cfn-lint fails because in CloudFormation, only attributes explicitly exposed by a resource can be retrieved using !GetAtt. For AWS::EFS::AccessPoint, the only supported attributes are: AccessPointId and Arn That’s it. So we need to write as !GetAtt EFSAccessPoint.RootDirectory.Path. CloudFormation (and cfn-lint) correctly co ..."
+  },
+  {
+   "qid": "79013736",
+   "delta": 5.0,
+   "s1": 8.0,
+   "s0": 3.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "Fill numpy array to the right based on previous column",
+   "question": "I have the following states and transition matrix import numpy as np n_states = 3 states = np.arange(n_states) T = np.array([ [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0, 1] ]) I would like to simulate n_sims paths where each path consist of n_steps. Each path starts at 0. Therefore, I write n_sims = 100 n_ ...",
+   "draft": "## Root Cause The error `ValueError: p must be 1-dimensional` occurs because `T[paths[:, s-1]]` returns a **2D array** of shape `(n_sims, n_states)`. `np.random.Generator.choice` expects `p` to be a 1D array of probabilities for a single draw. When you pass a 2D array, NumPy cannot interpret it as a valid probability distribution for a single choice call. Additionally, there is a typo in your code: `n_sim` should be  ...",
+   "gold": "IIUC, your process being inherently iterative, you won't benefit much from numpy's vectorization. You might want to consider using pure python: def simulation(T, n_states=3, n_sims=100, n_steps=10, seed=123): rng = np.random.default_rng(seed) start = np.zeros(n_steps, dtype=np.int64) out = [start] for i in range(n_sims-1): a = np.array([rng.choice(n_states, p=T[x]) for x in start]) out.append(a) start = a return np.a ..."
+  },
+  {
+   "qid": "79065411",
+   "delta": 5.0,
+   "s1": 9.0,
+   "s0": 4.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "How to create custom typed response with error code?",
+   "question": "enum ErrorCode { OK = \"OK\", MAXIMUM_EXCEEDED = \"MAXIMUM_EXCEEDED\", UNKNOWN_ERROR = \"UNKNOWN_ERROR\", } type Response = { code: ErrorCode; message: string; data?: any; }; type Person = { name: string; age: number; }; type MaximumExceeded = { limit: number; inclusive: boolean; }; export async function  ...",
+   "draft": "# How to create custom typed response with error code ## Root cause Your `Response` type is a single, flat interface where `data` is `any`. TypeScript cannot narrow the type of `data` based on the value of `code`, so when you write `result.data?.name` after checking `result.code === ErrorCode.OK`, the compiler has no idea that `data` is a `Person[]` (or anything else) in that branch. You need a **discriminated union* ...",
+   "gold": "You should look into Discriminated Unions, sometimes also called Tagged Unions enum ErrorCode { OK = \"OK\", MAXIMUM_EXCEEDED = \"MAXIMUM_EXCEEDED\", UNKNOWN_ERROR = \"UNKNOWN_ERROR\", } interface Response<Code, Data> { code: Code; message: string; data: Data; } type Person = { name: string; age: number; }; type MaximumExceeded = { limit: number; inclusive: boolean; }; type GetUserResponse = | Response<ErrorCode.OK, Person ..."
+  },
+  {
+   "qid": "79076887",
+   "delta": 5.0,
+   "s1": 8.0,
+   "s0": 3.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "How to fix \"multi level implicit pointer conversion\" warning in clang-tidy?",
+   "question": "I have some legacy code that reads like this: bool has_attribute(int kvidx) const { void* v = nullptr; int flag = 0; MPI_Comm_get_attr(impl_, kvidx, &v, &flag); return flag != 0; } The third argument of MPI_Comm_get_attr takes a void**. CORRECTION: … it takes void*, but it is void** semantically acc ...",
+   "draft": "## Root Cause The `MPI_Comm_get_attr` function signature declares its third parameter as `void *attribute_val`. However, the MPI standard documentation specifies that this parameter is *semantically* a `void **` (a pointer to a `void *` where the attribute value will be stored). When you pass `&v` (where `v` is `void *`), the type of `&v` is `void **`. The compiler must perform an implicit conversion from `void **` t ...",
+   "gold": "Clang-tidy is correct from its point of view. The problem arises from the behavior of the API. According to the MPI_Comm_get_attr ducumentation, this is the signature of the function: int MPI_Comm_get_attr(MPI_Comm comm, int comm_keyval, void *attribute_val, int *flag) The 3rd parameter is a void*, not a void**, so Clang-tidy rightfully detected that a multi-level conversion is needed. However the MPI_Comm_get_attr d ..."
+  },
+  {
+   "qid": "79124278",
+   "delta": 5.0,
+   "s1": 8.0,
+   "s0": 3.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "How to parse mixed direct and piped function arguments in powershell?",
+   "question": "I'm trying to handle the most obvious case of functions using mixed optional inputs. I would like the function to be able to process correctly the following command line options: usage: yolo 'BB' 'CC' 'AA' | yolo 'CC' As you might imagine, 'BB' could be an input filepath, and 'CC' a RegEx... I have  ...",
+   "draft": "## Root Cause The problem is a **conflict between positional binding and pipeline binding** in PowerShell's parameter resolution. When you write: ```powershell 'AA' | yolo 'BB' ``` PowerShell processes this in two phases: 1. **Positional binding** happens first for the command-line arguments. `'BB'` is bound to `Position=0`, which is `$AA`. 2. **Pipeline binding** then tries to bind the piped value `'AA'` to a parame ...",
+   "gold": "Your function is working as designed. But you can't bind a value in two ways at the same time. 'AA' | yolo is the same thing as yolo 'AA' and yolo -AA 'AA' You can't for obvious reason use parameter bindings properly for the same parameter in more then one way at the same time. So 'AA' | yolo 'AA' and 'AA' | yolo -AA 'AA' will not work. yolo 'AA' -AA 'AA' will also mess things up. 'AA' | yolo -BB 'BB' is however ok.  ..."
+  },
+  {
+   "qid": "79346664",
+   "delta": 5.0,
+   "s1": 6.0,
+   "s0": 1.0,
+   "dims_draft": {
+    "help": null,
+    "correct": null
+   },
+   "title": "$_POST variable from request contains optional instead of string in PHP",
+   "question": "The use case is a user/client sends a request to a server running PHP. I am trying to write the PHP code on the server e.g. an API endpoint to process the request. I have existing production PHP code that extracts a JSON web token (in the form of a string) from a JSON request where the content-type  ...",
+   "draft": "## Root Cause The issue is **not** that `$_POST` contains an `optional` type. In PHP, `$_POST` values are always `string` (or `array` for nested data). What you are seeing is a **misreading of `var_dump()` output**. When you run: ```php var_dump($_POST['jwt']); ``` and the output looks like it says \"optional\", you are likely seeing one of two things: 1. **The key does not exist**, so `$_POST['jwt']` is `null`, and `v ...",
+   "gold": "Swift optionals are used where a value may be absent. An optional can be unwrapped to produce the wrapped value, if there is one. In your Swift code you are using string(forKey:) to obtain the JWT from User Defaults (As an aside, UserDefaults isn't a very secure place to store a token; The Keychain is a better choice). string(forKey:) returns an optional String because there may not be a value in UserDefaults for the ..."
+  }
+ ]
+}

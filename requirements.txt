@@ -1,0 +1,7 @@
+# Only needed to re-run inference or training; verifying a reported number
+# requires nothing beyond the Python standard library plus numpy.
+numpy>=1.24
+pandas>=2.0
+pyarrow>=14.0
+matplotlib>=3.7
+scipy>=1.10

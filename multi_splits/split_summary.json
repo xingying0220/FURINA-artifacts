@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "filter": "AcceptedAnswerId 非空 且 候选答案数>=2",
+  "total_multi_answer_questions": 18586,
+  "train": {
+    "questions": 14868,
+    "pairs": 33390,
+    "positive": 14868,
+    "negative": 18522,
+    "file": "multi_train_pairs.parquet"
+  },
+  "val": {
+    "questions": 1858,
+    "pairs": 4359,
+    "positive": 1858,
+    "negative": 2501,
+    "file": "multi_val_pairs.parquet"
+  },
+  "test": {
+    "questions": 1860,
+    "pairs": 4384,
+    "positive": 1860,
+    "negative": 2524,
+    "file": "multi_test_pairs.parquet"
+  }
+}

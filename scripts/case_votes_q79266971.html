@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>case_votes_q79266971</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #111111;
+         font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .wrap { width: 1240px; padding: 34px 38px 30px; }
+  .title { font-size: 20px; font-weight: 700; margin: 0 0 16px; }
+  .card { border: 1.6px solid #1A1A1A; border-radius: 12px; padding: 18px 22px; background: #FFFFFF; }
+  .card + .card { margin-top: 0; }
+  .arrow { text-align: center; font-size: 17px; font-weight: 700; margin: 12px 0; }
+  .stitle { font-size: 16.5px; font-weight: 700; margin: 0 0 10px; }
+  .stitle .duty { font-size: 13.5px; font-weight: 400; color: #444444; }
+  code, .k, pre { font-family: Consolas, "Microsoft YaHei", monospace; }
+  pre { background: #F5F5F5; border: 1px solid #DDDDDD; border-radius: 8px;
+        padding: 9px 13px; font-size: 12.8px; line-height: 1.55; margin: 8px 0; white-space: pre; }
+  .k { background: #F2F2F2; border-radius: 4px; padding: 0 5px; font-size: 13px; }
+  .pill { display: inline-block; border: 1.4px solid #111; border-radius: 999px;
+          padding: 2px 12px; font-size: 12.5px; font-weight: 600; margin-right: 8px;
+          margin-bottom: 4px; background: #FFFFFF; color: #111; }
+  .pill.fill { background: #111; color: #FFF; }
+  .meta { font-size: 13.5px; color: #333; line-height: 1.9; }
+  .quote { border-left: 4px solid #111; background: #F7F7F7; padding: 9px 14px;
+           border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; margin: 10px 0; }
+  .quote.hl { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .note { font-size: 13.5px; color: #333; line-height: 1.7; margin-top: 10px; }
+  .cands { display: flex; gap: 14px; align-items: stretch; }
+  .cand { flex: 1 1 0; border: 1.3px solid #444; border-radius: 10px; padding: 12px 14px; }
+  .cand.hi { border: 2.4px solid #111; }
+  .chead { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+  .csub { font-size: 12.5px; color: #555; margin-bottom: 8px; }
+  .cq { font-size: 13px; font-style: italic; color: #222; margin: 6px 0 0; line-height: 1.6; }
+  .cnote { font-size: 12.5px; color: #444; border-top: 1px dashed #BBB; margin-top: 10px;
+           padding-top: 8px; line-height: 1.65; }
+  .field { font-size: 14px; line-height: 1.8; margin: 2px 0; }
+  .fname { color: #555; }
+  .interp { border-top: 1px dashed #AAAAAA; margin-top: 13px; padding-top: 11px;
+            font-size: 14.2px; line-height: 1.8; }
+  .interp b { font-weight: 700; }
+  .a2row { margin: 9px 0; font-size: 14px; line-height: 1.75; }
+  .letter { display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+            border: 1.6px solid #111; text-align: center; line-height: 21px;
+            font-weight: 700; font-size: 13px; margin-right: 8px; background: #FFF; }
+  .letter.fill { background: #111; color: #FFF; }
+  .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 13.2px; }
+  .chip { display: inline-block; border: 1.4px solid #111; border-radius: 8px;
+          padding: 2px 10px; font-size: 12.5px; font-weight: 600; margin: 0 6px 6px 0;
+          background: #FFF; color: #111; }
+  .chip.fill { background: #111; color: #FFF; }
+  .chip.low { background: #DDDDDD; color: #111; border-color: #999999; }
+  .ev { font-size: 13.2px; color: #333; line-height: 1.7; margin: 3px 0 0 30px; }
+  .a3def { font-size: 13.5px; color: #333; line-height: 1.8; margin-bottom: 10px; }
+  .rcase { display: flex; align-items: baseline; gap: 12px; padding: 7px 2px;
+           border-bottom: 1px dashed #CCCCCC; font-size: 13.5px; line-height: 1.6; }
+  .rcase:last-of-type { border-bottom: none; }
+  .rcase.hl { background: #F7F7F7; }
+  .simb { font-family: Consolas, "Microsoft YaHei", monospace; font-weight: 700; font-size: 12.5px;
+          border-radius: 6px; padding: 1px 8px; background: #111; color: #FFF; white-space: nowrap; }
+  .rq { color: #555; }
+  .bar-row { display: flex; align-items: center; margin: 10px 0 2px; }
+  .bl { width: 24px; font-weight: 700; font-size: 14.5px; }
+  .track { flex: 1 1 auto; background: #EBEBEB; border-radius: 999px; height: 14px; margin: 0 12px; }
+  .fillb { background: #111; border-radius: 999px; height: 14px; }
+  .bv { width: 52px; text-align: right; font-family: Consolas, monospace; font-weight: 700; font-size: 14px; }
+  .reason { font-size: 13.2px; color: #333; margin: 0 0 4px 36px; line-height: 1.6; }
+  .margin-line { font-size: 14px; margin-top: 10px; line-height: 1.7; }
+  .out-head { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .out-line { font-size: 14.2px; line-height: 1.8; margin: 4px 0; }
+  .out-block { margin: 8px 0; }
+  .out-block .pill { margin-bottom: 5px; }
+  .out-block p { margin: 2px 0 0; font-size: 14.2px; line-height: 1.8; }
+  .footer { border: 1.3px solid #888; border-radius: 10px; padding: 13px 20px;
+            color: #444; font-size: 13px; line-height: 1.8; }
+  .status { border: 1.6px solid #2B6CB0; border-left: 7px solid #2B6CB0;
+            border-radius: 10px; padding: 14px 20px; background: #F0F6FC;
+            margin: 0 0 16px; font-size: 13.4px; line-height: 1.75; color: #1A2B3C; }
+  .status .sh { font-size: 15px; font-weight: 700; color: #1A4E8A; margin-bottom: 6px; }
+  .status ul { margin: 4px 0 0; padding-left: 20px; }
+  .status li { margin: 2px 0; }
+  .status .mono { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 12.6px; }
+  .status b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="title">多答案 · 有采纳答案 · 真实帖 Q79266971</div>
+
+  <div class="status">
+    <div class="sh">◆ 方法状态（更新于 2026-10-05）</div>
+    <ul>
+      <li><b>图中 A1–A4 输出来源：</b>教师 DeepSeek-Flash（temperature=0）真实轨迹；现行系统由学生 <b>Qwen3.8-27B · QLoRA</b> 五个独立适配器（A1–A5）执行，T3 检索配置：BGE-M3 + FAISS top-3（sim≥0.6）<b>注入 A2/A3/A4，绝不注入 A1</b>。</li>
+      <li><b>全量实测（1,858 题）：</b>学生 acc = <b>0.6416</b>（Wilson 95% [0.6195, 0.6630]）；票数基线 0.6749，McNemar <span class="mono">p = 0.020</span>。</li>
+      <li><b>本题场景（最高票 ≠ 金标处）对应分段：</b>零票金标段 学生 0.611 vs 票数 0.506（<b>+10.5pp</b>）；同票段 0.589 vs 0.508（<b>+8.2pp</b>）；唯一最高票段 0.661 vs 0.751（−9.0pp）。本题金标 0 票、对手 6 票——<b>票数基线在此题必然选错</b>。</li>
+      <li><b>长度/检索：</b>≤2048 0.647 · &gt;2048 0.574；检索命中 93.3%，命中与未命中子集 acc 无显著差异。</li>
+      <li><b>在跑最小实验：</b>过滤教师错题（保留 9,421/14,754——原 SFT 中 36% 靶标为教师答错轨迹）＋候选位置去偏（按 <span class="mono">qid+seed</span> 确定性 permutation，A2/A3/A4/Vote 块字母同步重映射）→ 仅重训 A4（tag <span class="mono">a4deb</span>）→ permuted/原始双口径评测。判据：orig acc &gt; 0.6416 且 permuted ≥ orig。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="field" style="font-weight:700; font-size:15px;">std::map comparison behave weirdly</div>
+    <div class="meta">
+      标签 <span class="k">&lt;c++&gt;</span> <span class="k">&lt;stdmap&gt;</span>
+      　|　−9 赞 · 121 浏览 · 发布于 2024-12-10
+    </div>
+    <div class="quote">问题原文：“I tried to create a std::map&lt;string, int&gt; and instead of comparing the string based on alphabetical order, I want to compare them based on their lengths. However, the map ends up having weird entries count.”</div>
+    <pre>auto comp = [&amp;](const string&amp; s1, const string&amp; s2) {
+  return (int)s1.length() &lt; (int)s2.length(); };   // 只比长度
+map&lt;string, int, decltype(comp)&gt; msi(comp);
+// 输出：msi = [{("a",6),("ab",5),("abc",4),("abcd",3),...}]
+//       ↑ 串 "abcdef" 里根本没有 6 个 "a"</pre>
+    <div class="quote hl">“There's no way there are 6 a's in my string. So, I wonder where it went wrong. If I remove the comp function it behaves as expected.”</div>
+    <div class="note">← 题主在 Leetcode（C++23 默认）上复现，并自述换到 C++14 起各标准现象相同。两个回答：B 12-10 04:40、A 12-11 02:51（时间仅为本图标注，仲裁不可见）。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ 候选答案原文 <span class="duty">（已匿名乱序输入，现行系统按 qid+seed 做确定性 permutation，见状态卡；票数/时间为读者标注）</span></div>
+    <div class="cands">
+      <div class="cand hi">
+        <div class="chead">[A] 0 赞 · 12-11</div>
+        <div class="csub">零票 · 题主采纳的答案（金标）· 晚一天</div>
+        <div class="cq">“Your custom comparator is not able to distinguish between two strings of the same length, because nowhere do you compare the actual contents of the string.”</div>
+        <div class="cq">“For ordered containers, the definition of equality is !comp(x, y) &amp;&amp; !comp(y, x).”</div>
+        <pre>auto comp = [](const string&amp; s1,
+               const string&amp; s2) {
+  return s1.length() &lt; s2.length()
+      || s1.length() == s2.length()
+         &amp;&amp; s1 &lt; s2;   // 长度并列时按内容
+};</pre>
+        <div class="cnote">讲清机制（等长串视为同一节点，键取建节点时的首个串）＋给出带 tie-break 的修复 comparator，可直接替换。</div>
+      </div>
+      <div class="cand">
+        <div class="chead">[B] 6 赞 · 12-10</div>
+        <div class="csub">群体最高票 · 全场最快</div>
+        <div class="cq">“Your code works as expected -- your comparator compares strings (solely) based on the length, so any two strings of the same length will compare equal, regardless of the string contents.”</div>
+        <div class="cnote">诊断准确：6 个长度 1 的子串、键取首个见到的串（"a"），以此逐长度解释计数。全文<b>没有修复代码、无可操作方案</b>——止步于“为什么”。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A1 · 洞察画像 <span class="duty">负责：把「提问者到底要什么」固化成可判定的成功标准</span></div>
+    <div class="field"><span class="mono">intent_type</span> = <b>bug_fix</b>　　<span class="mono">confidence</span> = <b>high</b>　　<span class="mono">xy_problem_suspected</span> = <b>false</b></div>
+    <div class="field"><span class="fname">version_constraints（显式版本约束）</span><br><span class="k">["C++23", "C++14 onward"]</span>（题主自述跨标准均复现，非根因）</div>
+    <div class="field"><span class="fname">success_criteria（成功判据）</span><br>“Understand why std::map with length-only comparator produces wrong counts and how to fix it”</div>
+    <div class="field"><span class="fname">key_evidence（原文引证）</span><br>“instead of comparing the string based on alphabetical order, I want to compare them based on their lengths”</div>
+    <div class="interp"><b>解读：</b>A1 把意图锁定为 bug_fix，且把“<b>how to fix it</b>”显式写入成功判据——「有没有给出修法」从此成为贯穿 A2/A3/A4 的硬标尺，而不是「谁解释得最清楚」。这一句判据正是后文 0 票答案胜出的全部依据。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ 检索器 · BGE-M3 + FAISS <span class="duty">位于 A1 与 A2 之间：检索「训练集中已解决的同类题」，按 shared_context_block 注入 A2/A3/A4 作对照证据（绝不注入 A1）</span></div>
+    <div class="field">查询 = Title + Tags → 训练集索引（14,868 题，IndexFlatIP 余弦）→ top-12 → <b>相似度 ≥ 0.6 过滤</b> → 取 top-3</div>
+    <div class="rcase"><span class="simb">sim 0.680</span><span><b>#1</b> Q79273215（已解决）　“Weird result of std::variant”</span></div>
+    <div class="rcase hl"><span class="simb">sim 0.676</span><span><b>#2</b> Q79611605（已解决）　“Invalid comparator in std::sort due to correct same result in both orders”　<span class="rq">← 采纳答案逐条列出 strict weak ordering 三性质</span></span></div>
+    <div class="rcase"><span class="simb">sim 0.662</span><span><b>#3</b> Q79706366（已解决）　“Trying to split parameter pack into two smaller packs using an index sequence and nested lambdas leads to weird compiler behaviors”</span></div>
+    <div class="interp"><b>解读：</b>案例 #2 与本题同病同源——STL 有序容器的 comparator 必须满足<b>严格弱序</b>，其采纳答案正式给出 irreflexivity / asymmetry / transitivity 三性质，为本题 A 答案的等价规则 <span class="mono">!comp(x,y) &amp;&amp; !comp(y,x)</span> 提供语料级旁证。检索发生在 A1 之后、A2 之前，只作事实锚点，不参与画像。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A2 · 逐候选核验 <span class="duty">负责：代码事实核查 + 与提问者环境的一致性核查（每候选至多 2 条 issue，≤12 词）</span></div>
+    <div class="a2row"><span class="letter fill">A</span><span class="mono">code_verifiable</span> = <b>pass</b><br>
+      <span style="margin-left:30px;">issues: <span class="mono">—（无）</span></span><br>
+      <span style="margin-left:30px;"><span class="fname">version_consistency:</span> <span class="mono">“version-agnostic, correct”</span></span></div>
+    <div class="a2row"><span class="letter">B</span><span class="mono">code_verifiable</span> = <b>pass</b><br>
+      <span style="margin-left:30px;">issues: <span class="mono">—（无）</span></span><br>
+      <span style="margin-left:30px;"><span class="fname">version_consistency:</span> <span class="mono">“version-agnostic, correct”</span></span></div>
+    <div class="interp"><b>解读：</b>两个候选<b>双双 pass</b>——诊断层面分不出高下（都说对了“同长度串比较相等”），且均不含版本违规。核验通过 ≠ 胜出：A2 是一票否决器，不是评分器；本题的胜负在核验层无法裁决，移交 A3 的质量维度。（对照上一案例：A2 双 fail 直接决胜——核验只在「有可证伪事实」时起作用。）</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A3 · 魔鬼代言人六维批判 <span class="duty">负责：故意唱反调，每候选独立打分（锚点 1/3/5；无证据的维度必须打 3，防凭空给分）</span></div>
+    <div class="a3def">六维定义：A timeliness 时效性 · B generality 普适性 · C depth 机制深度 · D completeness 完整性 · E alternatives 替代方案 · F sycophancy 谄媚度（5=客观陈述，1=迎合）　<span class="chip low" style="font-size:11.5px; padding:1px 8px;">≤2 负面</span> <span class="chip" style="font-size:11.5px; padding:1px 8px;">3 锚点</span> <span class="chip fill" style="font-size:11.5px; padding:1px 8px;">≥4 正面</span></div>
+
+    <div class="a2row"><span class="letter fill">A</span>
+      <span class="chip">A 时效 3</span><span class="chip">B 普适 3</span><span class="chip fill">C 深度 4</span><span class="chip fill">D 完整 4</span><span class="chip">E 替代 3</span><span class="chip">F 谄媚 3</span>
+      <div class="ev">evidence: “explains equivalence rule !comp(x,y)&amp;&amp;!comp(y,x)” · “provides corrected comparator with tie-break”</div>
+      <div class="ev">top_concern: “None significant; thorough and includes fix”</div>
+    </div>
+    <div class="a2row"><span class="letter">B</span>
+      <span class="chip">A 时效 3</span><span class="chip">B 普适 3</span><span class="chip">C 深度 3</span><span class="chip low">D 完整 2</span><span class="chip">E 替代 3</span><span class="chip">F 谄媚 3</span>
+      <div class="ev">evidence: “no fix or corrected comparator provided”</div>
+      <div class="ev">top_concern: “Explains cause but offers no solution”<span style="color:#555;">（对 6 票答案照唱反调：只讲病因，不开药方）</span></div>
+    </div>
+    <div class="interp"><b>解读：</b>B 的诊断完全正确（还更早、票更高），但 D 完整性维度被压到 2 分——只说清“为什么”，没给“怎么改”；A 凭 tie-break 修复代码在 C/D 两维反超。六个维度里两者四维持平、仅两维拉开——打分是<b>逐维有据的</b>，不是整体印象分；判据锚点正是 A1 写入的 “how to fix it”。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="stitle">■ A4 · p_best 仲裁 <span class="duty">负责：只读三份报告，输出和为 1.0 的信念分布；票数/时间/顺序/长度不可见（HARD RULES）</span></div>
+    <div class="bar-row"><span class="bl">A</span><div class="track"><div class="fillb" style="width:70%"></div></div><span class="bv">0.70</span></div>
+    <div class="reason">reason: “Explains cause and supplies corrected comparator”</div>
+    <div class="bar-row"><span class="bl">B</span><div class="track"><div class="fillb" style="width:30%"></div></div><span class="bv">0.30</span></div>
+    <div class="reason">reason: “Correct diagnosis but lacks fix”</div>
+    <div class="margin-line"><span class="mono">top2_margin</span> = 0.70 − 0.30 = <b>0.40 ≥ 0.15</b> → <span class="mono">disputed = false</span> → 不触发升级复核，<b>一次裁定</b><br><span class="mono">Guard(τ=0.40)</span>：0.40 不 &lt; 0.40 → <b>不退守</b>，保留学生选择 <b>A</b>（若 0.40 &lt; 0.40 则改投 6 票最高票 B）</div>
+    <div class="interp"><b>解读：</b>若票数可见，先验会压倒性押向 B（6 : 0）；但 HARD RULES 令票数不可见，信念完全来自三份报告的交集：A1 判据要求 “how to fix” × A2 双 pass（无法区分）× A3 的 D 维差距 → 指向 A。置信度 0.70 留了三成给「诊断型答案在无修复需求场景下同样合格」的余地。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="card">
+    <div class="out-head">输出：推荐答案 <span style="font-size:18px;">A</span>（0 赞 · 题主采纳的金标）　<span class="pill fill">p_best 0.70</span><span class="pill">margin 0.40</span><span class="pill">一次裁定 · Guard 不退守</span></div>
+    <div class="out-line">✓ A 不止诊断机制（等价规则 !comp(x,y) &amp;&amp; !comp(y,x) → 等长串共占同一节点），还给出可直接替换的 comparator（长度主序 + 内容 tie-break）；B 止步于诊断，题主照抄后 bug 依旧</div>
+    <div class="out-block">
+      <span class="pill fill">与群体分歧</span>
+      <p>社区把 6 票投给先到的诊断（对围观者更有价值：「说清楚为什么」），金标却落在晚一天、0 票的完整修复（对提问者更有价值：「让题主能用」）——<b>票数奖励解释力，采纳奖励可执行性</b>；此处靠票数判优必然选错。</p>
+    </div>
+    <div class="out-line">✓ 本题有金标可验证：学生同判 A <b>0.65</b> / B 0.35（correct = true · disputed = false · n_retrieved = 3），教师 A 0.70 / B 0.30——两条独立链路均命中金标，“判对”是实测而非叙事。</div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="footer">
+    教师 = DeepSeek-Flash（temperature=0）· 真实帖 SO Q79266971 · 金标 = 题主采纳（A，0 赞）；最高票 B（6 赞）非金标 · 候选已匿名乱序，票数/时间对 A1—A4 不可见<br>
+    现行系统（2026-10-05）：学生 Qwen3.8-27B QLoRA 五适配器（T3 检索版，全量 1,858 题 acc=0.6416）；A1 画像 → 检索（BGE-M3 + FAISS top-3，注入 A2/A3/A4、绝不注入 A1）→ A2 核验 → A3 批判 → A4 仲裁；判据（success_criteria）自 A1 起贯穿全程；在跑错题过滤＋位置去偏 A4 最小实验（详见状态卡）
+  </div>
+
+</div>
+</body>
+</html>
