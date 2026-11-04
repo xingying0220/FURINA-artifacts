@@ -1,0 +1,7 @@
+# Byte-exact storage: these files are checksummed in the paper, so Git must
+# not normalise line endings on commit or checkout.
+* -text
+*.md  text eol=lf
+*.tex text eol=lf
+*.py  text eol=lf
+*.sh  text eol=lf
