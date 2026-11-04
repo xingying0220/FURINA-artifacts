@@ -40,7 +40,7 @@ acceptance.
 | Tau sweep, candidate strata, cost table | `paper_data/robustness_report.json` |
 | Generation scores (n=90, n=300) | `ablation/gates.jsonl`; `a5gen/gates_expand300.jsonl` |
 | Three-dimensional scores | `a5gen/gates_expand300_d3.jsonl` |
-| C2 format control (neutral rendering) | `a5gen/gates_neutral300.jsonl`; `paper_data/neutral_notes_report.json` |
+| C2 format control (neutral rendering) | `paper_data/gates_neutral300.jsonl`; `paper_data/neutral_notes_report.json` |
 | A5-exp composition and leak audit | `paper_data/expand300_report.json`; `a5gen/records_expand300.jsonl` |
 | End-to-end routing | `router_e2e_output.jsonl`, `gate_e2e.jsonl`, `a5gen/gates_challenge450.jsonl`, `paper_data/challenge450_summary.json` |
 | Teacher and frontier baselines; A2 audit | `ablation/`; `scripts/_baseline_author_mcnemar.py` |
