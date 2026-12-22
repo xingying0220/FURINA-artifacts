@@ -3,8 +3,8 @@ import os, signal, subprocess, time
 BASE = "/root/autodl-tmp"
 # 1. 换行符
 for f in [f"{BASE}/scripts/eval_student_pipeline.py", f"{BASE}/scripts/ablation_wo_a4.py",
-          f"{BASE}/_chain_combo_a5.sh", f"{BASE}/_chain_ablation.sh",
-          f"{BASE}/_chain_retrain_check.sh", f"{BASE}/_chain_test_a5.sh"]:
+          f"{BASE}/_chain_combo_a4.sh", f"{BASE}/_chain_ablation.sh",
+          f"{BASE}/_chain_retrain_check.sh", f"{BASE}/_chain_test_a4.sh"]:
     data = open(f, "rb").read().replace(b"\r\n", b"\n")
     open(f, "wb").write(data)
 
@@ -17,8 +17,8 @@ for f in [f"{BASE}/scripts/eval_student_pipeline.py", f"{BASE}/scripts/ablation_
 out = subprocess.run(["ps", "aux"], capture_output=True, text=True).stdout
 killed = []
 for line in out.splitlines():
-    if ("_chain_combo_a5.sh" in line or "_chain_ablation.sh" in line
-            or "_chain_retrain_check.sh" in line or "_chain_test_a5.sh" in line) \
+    if ("_chain_combo_a4.sh" in line or "_chain_ablation.sh" in line
+            or "_chain_retrain_check.sh" in line or "_chain_test_a4.sh" in line) \
             and "grep" not in line:
         pid = int(line.split()[1])
         if pid != os.getpid():
@@ -32,8 +32,8 @@ time.sleep(2)
 
 # 4. 启动 4 个新 chain
 pids = {}
-for name in ["_chain_combo_a5.sh", "_chain_ablation.sh",
-             "_chain_retrain_check.sh", "_chain_test_a5.sh"]:
+for name in ["_chain_combo_a4.sh", "_chain_ablation.sh",
+             "_chain_retrain_check.sh", "_chain_test_a4.sh"]:
     p = subprocess.Popen(["bash", f"{BASE}/{name}"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          start_new_session=True)

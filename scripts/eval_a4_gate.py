@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """A5 生成分支：教师 DeepSeek-Flash 质量闸门打分（1-10 绝对分，<6 拦截）。
 
-读 eval_a5_generation.py 的 records.jsonl，同题 5 次打分（temperature=0）:
+读 eval_a4_generation.py 的 records.jsonl，同题 5 次打分（temperature=0）:
   S1 blind(draft)        C1 单次草稿盲评（主基线）
   S2 report(draft+A2/A3) C2 文本串联：闸门看到学生审查报告（草稿不变）
   S3 blind(revised)      C3 工具门控修订稿盲评

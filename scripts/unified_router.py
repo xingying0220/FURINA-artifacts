@@ -29,7 +29,7 @@ ROUTE_T = 0.3
 SEL_MAX_TOKENS = 1024
 GEN_MAX_TOKENS = 1600
 
-# ---- A5 生成模板（与 prepare_sft_data_a5.py 训练格式逐字一致）----
+# ---- A5 生成模板（与 prepare_sft_data_a4.py 训练格式逐字一致）----
 A5_SYSTEM = (
     'You are a senior Stack Overflow answerer. You write complete, self-contained answers for questions that have '
     'no answer yet. You ground every API call, flag, and parameter in the retrieved solved cases; when the cases do '

@@ -11,7 +11,7 @@
 #   3. 复用 A1_t3ret（A1 不接触检索；画像质量与最终裁决对错独立）
 #   4. 依次训练 A2 -> A3 -> A4（每阶段失败即停止，不继续）
 #
-# 由 wait_a5_then_retrain_correct.sh 在 A5 训完、GPU 释放后调用；
+# 由 wait_a4_then_retrain_correct.sh 在 A5 训完、GPU 释放后调用；
 # 也可手动执行：bash /root/autodl-tmp/scripts/retrain_chain_correct.sh
 # ============================================================
 set -u

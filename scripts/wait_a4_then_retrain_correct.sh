@@ -9,7 +9,7 @@
 #   3. A5 final adapter safetensors 存在
 # 随后等 GPU 显存 < 2000 MiB 再启动重训链。
 #
-# 手动取消：pkill -f wait_a5_then_retrain_correct.sh
+# 手动取消：pkill -f wait_a4_then_retrain_correct.sh
 # ============================================================
 set -u
 

@@ -6,7 +6,7 @@ REC=/root/autodl-tmp/a4gen/records_expand300.jsonl
 cd /root/autodl-tmp || exit 1
 
 echo "[expand2] rerun start (gpu_mem=0.96) at $(date)" >> "$EXPLOG"
-$PY scripts/eval_a5_generation.py \
+$PY scripts/eval_a4_generation.py \
     --a5_val /root/autodl-tmp/a4gen/expand300_input.jsonl \
     --gpu_mem 0.96 \
     --out "$REC" >> "$EXPLOG" 2>&1
@@ -21,7 +21,7 @@ fi
 echo "[expand2] generation done (n=$N) at $(date)" >> "$EXPLOG"
 
 echo "[expand2] gates dual-protocol start at $(date)" >> "$EXPLOG"
-$PY scripts/eval_a5_gate.py \
+$PY scripts/eval_a4_gate.py \
     --records "$REC" \
     --out /root/autodl-tmp/a4gen/gates_expand300.jsonl \
     --dims3_out /root/autodl-tmp/a4gen/gates_expand300_d3.jsonl \

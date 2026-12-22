@@ -20,5 +20,5 @@ $PY scripts/eval_student_pipeline.py \
 echo "[chain4] TEST eval done at $(date)" >> $LOG
 grep -iE 'RESULT|top1_acc' $BASE/eval_combo_test.log | tail -3 >> $LOG
 
-# A5 训练已挪至链尾（_chain_a5_last.sh，等 a2probe 完成后执行）
+# A5 训练已挪至链尾（_chain_a4_last.sh，等 a2probe 完成后执行）
 echo "DONE" >> $LOG

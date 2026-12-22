@@ -38,7 +38,7 @@ chk('sft_data_a5/A5_train', f'{BASE}/sft_data_a5/A5_train.jsonl', expect_lines=T
 chk('sft_data_a5/A5_val', f'{BASE}/sft_data_a5/A5_val.jsonl', expect_lines=True)
 
 # chain35/chain4 脚本的 cd 补丁预检（master 步骤7会打）
-for name in ['_chain_retrain_check.sh', '_chain_test_a5.sh']:
+for name in ['_chain_retrain_check.sh', '_chain_test_a4.sh']:
     p = f'{BASE}/{name}'
     t = open(p, encoding='utf-8').read()
     has_cd = bool([l for l in t.split('\n') if l.strip() == 'cd $BASE'])

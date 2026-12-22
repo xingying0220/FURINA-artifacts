@@ -30,7 +30,7 @@ echo "[rest] A5 training done at $(date)" >> $LOG
 # ---- 2. a4gen 四配置生成 + 教师闸门 ----
 mkdir -p $BASE/a4gen
 echo "[rest] a4gen generation start at $(date)" >> $LOG
-$PY scripts/eval_a5_generation.py --a5_tag A5_v1 --combo_tag combo \
+$PY scripts/eval_a4_generation.py --a5_tag A5_v1 --combo_tag combo \
   > $BASE/a4gen/generation.log 2>&1
 if ! grep -q "^DONE$" $BASE/a4gen/generation.log; then
   echo "FATAL: a4gen generation failed" >> $LOG
@@ -42,7 +42,7 @@ echo "[rest] a4gen records $NR/$NV at $(date)" >> $LOG
 if [ "$NR" -ne "$NV" ]; then echo "FATAL: a4gen records mismatch" >> $LOG; exit 1; fi
 
 echo "[rest] teacher gate scoring start at $(date)" >> $LOG
-$PY scripts/eval_a5_gate.py > $BASE/a4gen/gate.log 2>&1
+$PY scripts/eval_a4_gate.py > $BASE/a4gen/gate.log 2>&1
 NG=$(wc -l < $BASE/a4gen/gates.jsonl 2>/dev/null || echo 0)
 if [ "$NG" -ne "$NV" ]; then echo "FATAL: gates $NG != $NV" >> $LOG; exit 1; fi
 echo "[rest] a4gen ALL DONE at $(date)" >> $LOG

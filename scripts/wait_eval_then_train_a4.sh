@@ -51,7 +51,7 @@ fi
 cat $MERGELOG >> $LOG
 
 # 6. 自检
-$PYTHON check_a5_blocks.py $SFT >> $LOG 2>&1
+$PYTHON check_a4_blocks.py $SFT >> $LOG 2>&1
 if [ $? -ne 0 ]; then
     echo "$(date): block check FAILED, STOP" >> $LOG
     exit 1

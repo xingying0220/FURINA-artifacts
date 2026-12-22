@@ -21,7 +21,7 @@
   {QuestionId, title, body, target, draft, a2, a2_raw, a3, a3_raw,
    tool_verdict, tool_report, revised, revised_triggered,
    draft_noret, noret_applicable}
-评测（教师闸门打分）在 eval_a5_gate.py，纯 API 不占 GPU。
+评测（教师闸门打分）在 eval_a4_gate.py，纯 API 不占 GPU。
 """
 import argparse
 import json

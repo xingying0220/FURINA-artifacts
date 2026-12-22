@@ -107,7 +107,7 @@ echo "DONE" > $BASE/chain_ablation.log
 
 # 7. 修复 chain35/chain4 的 cd bug（相对路径导致秒败）
 grep -q '^cd $BASE$' $BASE/_chain_retrain_check.sh || sed -i '/ablations done at/a cd $BASE' $BASE/_chain_retrain_check.sh
-grep -q '^cd $BASE$' $BASE/_chain_test_a5.sh || sed -i '/retrain check done at/a cd $BASE' $BASE/_chain_test_a5.sh
+grep -q '^cd $BASE$' $BASE/_chain_test_a4.sh || sed -i '/retrain check done at/a cd $BASE' $BASE/_chain_test_a4.sh
 
 # 8. 检索器重训补强（chain35 逻辑，约 3.5h）
 echo "[recovery] starting chain35 (retriever retrain check)" >> $LOG
@@ -116,6 +116,6 @@ echo "[recovery] chain35 done at $(date)" >> $LOG
 
 # 9. test 评测 + A5 训练（chain4 逻辑）
 echo "[recovery] starting chain4 (test eval + A5 training)" >> $LOG
-bash $BASE/_chain_test_a5.sh >> $BASE/chain_test_a5_outer.log 2>&1
+bash $BASE/_chain_test_a4.sh >> $BASE/chain_test_a5_outer.log 2>&1
 echo "[recovery] chain4 done at $(date)" >> $LOG
 echo "[recovery] ALL STAGES COMPLETE at $(date)" >> $LOG

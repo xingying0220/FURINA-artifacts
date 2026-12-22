@@ -1,9 +1,9 @@
 #!/bin/bash
 # 扩样 watcher：等 router_e2e.log 出现 E2E_OK（只扫本观察器启动之后的行，防历史行误触发）
 #   -> 冷却 300s 等 GPU 释放
-#   -> eval_a5_generation.py 跑 300 题 C1/C2/C3/C4/C5 五稿生成（~17-19h GPU）
+#   -> eval_a4_generation.py 跑 300 题 C1/C2/C3/C4/C5 五稿生成（~17-19h GPU）
 #   -> 行数守卫：records_expand300.jsonl 必须 300 行
-#   -> eval_a5_gate.py 双口径（单分预注册口径 + D3 三维口径，API）
+#   -> eval_a4_gate.py 双口径（单分预注册口径 + D3 三维口径，API）
 #   -> EXPAND_DONE / FATAL
 LOG=/root/autodl-tmp/router_e2e.log
 EXPLOG=/root/autodl-tmp/expand_run.log
@@ -33,7 +33,7 @@ echo "[expand] cooldown 300s for GPU release" >> "$EXPLOG"
 sleep 300
 
 echo "[expand] generation start at $(date)" >> "$EXPLOG"
-$PY scripts/eval_a5_generation.py \
+$PY scripts/eval_a4_generation.py \
     --a5_val /root/autodl-tmp/a4gen/expand300_input.jsonl \
     --out "$REC" >> "$EXPLOG" 2>&1
 rc=$?
@@ -47,7 +47,7 @@ fi
 echo "[expand] generation done (n=$N) at $(date)" >> "$EXPLOG"
 
 echo "[expand] gates dual-protocol start at $(date)" >> "$EXPLOG"
-$PY scripts/eval_a5_gate.py \
+$PY scripts/eval_a4_gate.py \
     --records "$REC" \
     --out /root/autodl-tmp/a4gen/gates_expand300.jsonl \
     --dims3_out /root/autodl-tmp/a4gen/gates_expand300_d3.jsonl \

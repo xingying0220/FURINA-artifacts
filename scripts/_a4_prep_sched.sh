@@ -7,5 +7,5 @@ SECS=$((TARGET - NOW))
 echo "[a5sched] sleeping ${SECS}s until 02:50 $(date)" > /root/autodl-tmp/a5_sched.log
 sleep $SECS
 echo "[a5sched] woke up, starting A5 prep $(date)" >> /root/autodl-tmp/a5_sched.log
-nice -n 10 /root/autodl-tmp/envs/soup/bin/python /root/autodl-tmp/scripts/prepare_sft_data_a5.py >> $LOG 2>&1
+nice -n 10 /root/autodl-tmp/envs/soup/bin/python /root/autodl-tmp/scripts/prepare_sft_data_a4.py >> $LOG 2>&1
 echo "[a5sched] A5 prep finished $(date)" >> /root/autodl-tmp/a5_sched.log
