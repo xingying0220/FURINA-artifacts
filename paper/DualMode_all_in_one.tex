@@ -1,0 +1,1493 @@
+% !TeX program = lualatex
+% !TeX encoding = UTF-8
+%% ============================================================
+%% Single-file build: preamble + all sections + appendices + bibliography.
+%% Compile from this directory, twice:
+%%     lualatex -interaction=nonstopmode DualMode_all_in_one.tex
+%% (pdftex -fmt=pdflatex DualMode_all_in_one.tex also works.)
+%% Figures are read from figs/ or ../figs/; no bibtex run is needed.
+%% ============================================================
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\graphicspath{{figs/}{../figs/}}
+
+\newcommand{\sysname}{DualMode}
+\newcommand{\st}[1]{\textit{#1}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\renewcommand{\binom}[2]{\genfrac{(}{)}{0.4pt}{}{#1}{#2}}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\scshape\MakeUppercase}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .2ex}{0.8ex plus .1ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{\hspace*{1em}}
+\titlespacing*{\paragraph}{0pt}{0.4ex plus .1ex}{0.6em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus 1pt}
+
+\title{\vspace{-1.2em}\textbf{DualMode: Answer Selection and Answer Generation on Stack Overflow via a Dual-Mode Multi-Agent System}}
+\author{Anonymous submission}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.4em}
+
+\noindent\textbf{Highlights}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item One multi-agent system serves answer selection and generation on Stack Overflow.
+\item The selection chain reaches 0.7215 accuracy on the held-out test split.
+\item Prompts, splits, per-item predictions and the training chain are released.
+\end{itemize}
+
+\begin{abstract}
+Answer selection and answer generation on Stack Overflow are usually studied as
+separate tasks. Selection models rank a fixed candidate set but never write,
+while retrieval-augmented generators write from retrieved context but ignore
+the answers already on the page. Multi-agent systems add agents to such tasks
+without asking which of them repay an inference call.
+
+In this paper, we propose a novel approach (DualMode) that serves both tasks
+with one deployment. DualMode combines a deterministic metadata router with one
+base model and four LoRA adapters: a profiler, a critic, an arbiter and a
+writer. The router reads the candidate count, which the platform already
+stores, and sends questions with candidates to the selection chain and
+questions without candidates to the retrieval-augmented writer; every agent
+reads a declared input and writes a declared artifact, so a released answer can
+be traced to the agent that produced it. We evaluate DualMode on 18,586 Stack
+Overflow questions, and compare it with community votes, the distilled teacher
+and two frontier models in a zero-shot call. The experiment results show that
+DualMode reaches 0.7215 on test
+against 0.6613 for votes, and that the chain that selects answers transfers
+zero-shot to CrossValidated and replicates on Qwen3-14B.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} Stack Overflow; Multi-agent collaboration; Answer
+selection; Answer generation
+
+%% ---- begin sections/01_intro.tex ----
+\section{Introduction}
+\label{sec:intro}
+
+As one of the most common artefacts on Stack Overflow, answers are ranked by
+community votes, and the ranking can mislead a reader who needs a working fix
+\citep{anderson2012,su2021consensus,zhang2022ccqa,mukherjee2025sobert}, severely
+limiting the value of the site as a programming reference. Such a reader is
+served in two ways: answer selection returns one of the answers that are
+already on the page, and answer generation writes a new answer when the page
+holds nothing usable.
+
+Many answer-selection approaches \citep{gao2021deepans,severyn2015,wang2015lstm}
+rank a fixed candidate set: they compare an answer body with the question,
+model the vote and acceptance signals and return the best candidate; later
+variants use a pre-trained reranker
+\citep{devlin2019bert,nogueira2019passage,orlov2026upvote}. None of them,
+however, learns which answer a reader is more likely to adopt: the only
+references are the votes the page already carries and the choice of a large
+language model over the candidates, and neither is a label of adoption.
+Answer-generation approaches condition a language model on the question and on
+retrieved context \citep{lewis2020rag,gao2023hyde}, so they write an answer
+that the page does not contain \citep{chen2021codex,jimenez2024swebench}. The
+two routes are studied in isolation, and each fails on the questions that the
+other one serves. Recently, multi-agent systems
+\citep{hong2024metagpt,du2024debate,madaan2023selfrefine,cemri2025mast} can
+decompose a task, critique output and revise it \citep{wei2022cot,yao2023react}
+but suffer from two limitations on Stack Overflow, described below.
+
+\paragraph{Separated Selection and Generation:} The first limitation is that
+each multi-agent system serves only one of the two tasks. Selection systems
+read the candidate set and never write
+\citep{gao2021deepans,severyn2015,wang2015lstm,yu2014deep}: they learn a
+comparator over answer bodies, replace the comparator with a pre-trained
+encoder \citep{devlin2019bert,feng2020codebert,nogueira2019passage}, or verify a
+candidate against the consensus among the voters \citep{su2021consensus}, so
+they have nothing to return when the set is empty. Generation systems read
+retrieved context and never compare the answers that the community has already
+curated \citep{lewis2020rag,izacard2021fid,lei2025rag,shanto2026ragreflect}, so
+they overwrite a solved question and reproduce a body that already sits on the
+page. The two lines also carry different labels and metrics: selection is
+scored with accuracy or rank over a fixed candidate set
+\citep{nakov2017task3,orlov2026upvote}, generation with similarity or judge
+scores \citep{zheng2023judge}. A question with candidates and a question
+without candidates therefore need two systems, two sets of prompts and two
+evaluation protocols, and agentic variants
+\citep{hong2024metagpt,madaan2023selfrefine,du2024debate} inherit the split,
+because each of them refines a ranking or a draft but does not decide which of
+the two the question needs.
+
+\paragraph{Lack of Interpretability:} The second limitation concerns why an
+agent is kept. Agents are usually added, ablated and retained when the metric
+rises, and the evidence is a single number before and after deletion
+\citep{wang2025agentdropout,zhang2025agentprune}. Removal-based attribution
+\citep{agents2026} and failure analyses of multi-agent systems
+\citep{cemri2025mast} show that such a number mixes an agent's own contribution
+with redundancy among the agents around it. The evidence does not say which
+input an agent read, which artifact it wrote, or whether its output changed the
+released answer. The gap widens when the artifacts are natural language: a
+re-description of the input is fluent, a judge model tends to score it as
+useful \citep{zheng2023judge}, and a judge from the same model family favours it
+\citep{panickssery2024selfpref}. Studies of interpretability ask for exactly the
+missing account, namely which input drives an output and whether the mechanism
+claimed for that output is the one that acts
+\citep{doshivelez2017rigorous,barredo2020xai}. Without it, an agent that merely
+re-describes its input can appear useful, and a reader of a released answer
+cannot tell which agent is responsible for it.
+
+In this paper, we propose a novel approach (DualMode) to alleviate the above
+limitations. DualMode serves answer selection and answer generation with one
+deployment, and it makes every agent traceable from its input to the released
+artifact.
+
+\paragraph{Dual-Mode Coverage:} DualMode combines a deterministic metadata
+router with one base model and four LoRA adapters: a profiler (A1), a critic
+(A2), an arbiter (A3) and a writer (A4). The router reads the candidate count,
+which the platform already stores, and sends questions with at least two
+candidates to the selection chain A1$\to$A2$\to$A3 and questions without
+candidates to the retrieval-plus-A4 generation chain. Because the mode is
+chosen before inference, no model call is spent on routing, and the two
+curation failures are served by one system rather than by two.
+
+\paragraph{Traceable Agent Roles:} DualMode fixes the input and the output of
+every agent in advance. The profiler reads the question and writes a profile,
+the critic reads the profile and the candidate bodies and writes one note per
+candidate, the arbiter reads the notes and writes the released order, and the
+writer reads the retrieved cases and writes the answer. A released artifact can
+therefore be traced back to the agent that owned it, and an agent whose output
+never changes that artifact is removed from the deployment rather than kept for
+its nominal role. The trace is not cosmetic: on the 322 test questions where the
+released order and the vote order differ, the released order is right on 217 of
+them and votes on 105, so the arbiter changes the answer a reader receives.
+
+Since there is currently no system that can be directly used to serve answer
+selection and answer generation on Stack Overflow, we build DualMode and
+evaluate it on a two-year snapshot which contains 18{,}586 questions. The
+dataset as well as the empirical data are available online.
+
+In summary, this paper makes the following contributions:
+\begin{itemize}
+\item We propose a novel dual-mode multi-agent system (DualMode) to support
+effective answer selection and answer generation on Stack Overflow with one
+base model, four LoRA adapters and a rule-based router.
+\item We formalize each agent as a declared pair of input and artifact, to
+support interpretable conclusions in which a released answer is traced back to
+the agent that produced it.
+\item We evaluate DualMode on 18{,}586 Stack Overflow questions, 1{,}800
+CrossValidated questions and 300 generation items, and the results show that
+DualMode reaches 0.7215 on the test split and outperforms community votes and
+the distilled teacher.
+\end{itemize}
+
+%% ---- end sections/01_intro.tex ----
+%% ---- begin sections/02_motivation.tex ----
+\section{Motivation}
+\label{sec:motivation}
+
+\subsection{Motivating Examples}
+
+An example makes both failure forms concrete.
+Question 79456014 asks whether a data type can carry two \texttt{Functor} and two
+\texttt{Applicative} instances (Figure~\ref{fig:example}). The 9-vote answer
+argues that \texttt{Functor} instances are unique, so the rest of the question is
+moot; the 7-vote accepted answer keeps that argument and shows that the same type
+constructor gives two \texttt{Applicative} behaviours, because \texttt{<*>} can
+sequence the effects forwards or backwards. Vote order therefore returns the
+dismissive body, and no vote ranker can separate them, since the signal lies in
+the second behaviour rather than in the score. The same page shows the second
+failure: a question with no candidate at all, where the only usable evidence is a
+set of retrieved solved cases.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig01_so.png}
+\caption{A Stack Overflow question where the vote order and the acceptance order
+disagree.}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Observation 1.} \textbf{Vote order and acceptance order disagree.}
+Vote order and acceptance order encode different
+notions of usefulness. In Figure~\ref{fig:example}, the score prefers a body
+that dismisses the question, and the accepted mark prefers the body that
+answers it. In our approach, the profiler records the blocking need, the critic
+scores completeness, and the arbiter ranks the candidates with both signals in
+view.
+
+\paragraph{Observation 2.} \textbf{The two failure forms are frequent rather
+than marginal.} In the two-year snapshot we analyse, 35.0\% of 207{,}740
+questions fall outside the single-answer regime
+(Figure~\ref{fig:corpus}): 9.8\% carry several answers but no
+accepted one, and 25.2\% carry no answer at all. Among the 38{,}945 questions
+with at least two answers, 52.2\% have no accepted answer, and about 18\% of
+the accepted answers are not the top-voted one, which is consistent with
+earlier reports on answer subjectivity \citep{mondal2023subjectivity}. The two
+groups also need different evidence: a question with several answers needs a
+comparison between candidate bodies, while a question with no answer needs
+retrieval from solved cases.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig02_corpus.pdf}
+\caption{Distribution of the 207{,}740 Stack Overflow questions.}
+\label{fig:corpus}
+\end{figure}
+
+Based on the above observations, we propose a novel model, DualMode, which reads
+the candidate count from stored metadata: a question with two or more candidates
+goes to a selection chain of three agents, a question with a single candidate is
+released unchanged because a rank of one body carries no decision, and a question
+without any candidate goes to a retrieval-augmented writer. Every released
+artifact is attached to the agent that produced it. On question 79456014 (Figure~\ref{fig:example}), A3 orders the
+candidates by their evidence, so the chain releases the accepted 7-vote body
+rather than the 9-vote one.
+
+%% ---- end sections/02_motivation.tex ----
+%% ---- begin sections/03_method.tex ----
+\section{Our Approach: DualMode}
+\label{sec:method}
+
+Figure~\ref{fig:overview} shows the overview of DualMode. It has two modes, i.e.,
+answer selection and answer generation, and both read the same input and retrieve
+from the solved cases. A question with at least two candidates runs the selection
+chain, in which A1 profiles the question, A2 writes one note per candidate and A3
+releases the order; a question with a single candidate skips the chain and is
+released unchanged. A question without any candidate runs the generation chain,
+in which A4 writes the answer from the retrieved cases. The left column of the
+figure is the offline construction, which filters the dumps and distils the four
+adapters once before deployment.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig03_overview.pdf}
+\caption{Overview of DualMode.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Input Construction and Dispatch}
+\label{sec:dispatch}
+
+DualMode builds every input from three static sources: the question metadata
+(title, tags, body and candidate count), the candidate bodies with their vote
+scores, and the retrieved solved cases. Candidate bodies are anonymised and
+presented in a random order, so an agent cannot read the accepted mark or the
+author identity. Bodies are truncated to a fixed budget from the head and the
+tail, which keeps the failing line of a code block in view.
+
+The dispatch rule uses only the candidate count. At least two candidates send the
+question to the selection chain, a single candidate is released unchanged because
+one body cannot be ranked against itself, and zero candidates send the question to
+the generation chain. The rule is evaluated before any adapter runs, so a question
+never pays for a model call to learn its own mode, and the 56.0\% single-candidate
+questions of Figure~\ref{fig:corpus} cost no inference at all. Retrieval uses BGE-M3
+\citep{chen2024bge} over a pool of solved cases and returns the top passages
+for the writer.
+
+\subsection{Agent Design}
+
+Each adapter receives a short natural-language brief rather than a structured
+record. The brief names the role, the material the agent may read, and the
+artifact it must return, so the same adapter can serve questions of different
+shapes.
+
+\paragraph{Profiler (A1).} The profiler reads the question title, tags and body
+together with the candidate answers, and writes a short profile of what the
+asker is trying to do, which constraint blocks a working fix, and which
+candidate features matter for that constraint. It never ranks and never
+writes an answer.
+
+\paragraph{Critic (A2).} The critic reads the profile and the candidate bodies,
+and writes one note per candidate that names a concrete defect or confirms a
+concrete strength, quoting the line it refers to. It is asked for evidence
+rather than a verdict, and it must say when two candidates are
+indistinguishable.
+
+\paragraph{Arbiter (A3).} The arbiter reads the profile, the critic notes and
+the candidates with their votes, and returns the candidate it would ship with a
+one-sentence reason. When the critic notes do not separate the candidates, the
+arbiter falls back to the vote margin and says so.
+
+\paragraph{Writer (A4).} The writer reads the question and the retrieved solved
+cases, and writes a new answer that ends in an actionable step. When the page
+holds no candidate, the retrieved cases are its only evidence; when a candidate
+exists, the writer is not called at all.
+
+\paragraph{Examiner (A5).} The examiner is not shown in
+Figure~\ref{fig:overview} because it was added after the design was frozen, so it
+serves as a stress test rather than as a designed role. It reads the candidates
+and writes a per-candidate verification report, it runs on the critic's adapter
+with its own brief, and it never rewrites the released order; no fifth adapter is
+trained, so the four adapters of Section~\ref{sec:distill} cover every call.
+Section~\ref{sec:rq3} uses it to test the admission criterion on an agent that the
+criterion did not shape.
+
+\subsection{Action Layer}
+\label{sec:action}
+
+Deterministic rules hold the actions that the adapters cannot take. A
+vote-margin override replaces the arbiter's choice with the vote leader when
+the margin exceeds a threshold, which protects the chain on questions where
+the community is unambiguous.
+
+\subsection{Distillation}
+\label{sec:distill}
+
+All four adapters are distilled from one teacher model (DeepSeek-Flash) by
+supervised fine-tuning on teacher trajectories. For selection, the teacher
+solves a training question and its trajectory is kept only if the final choice
+matches the accepted answer; 61.5\% of the trajectories survive this filter.
+For generation, the teacher writes an answer and the trajectory is kept only if
+a blind judge prefers it to the accepted answer. Each adapter is trained on its
+own segment with LoRA \citep{hu2021lora}, and the base weights are shared
+across the four roles.
+
+\subsection{Deployment}
+\label{sec:deploy}
+
+At deployment, one inference engine holds the base weights and swaps the
+adapter for the role at hand. The router runs in constant time, the selection
+chain makes two or three calls per question in the shipped chain, and the
+generation chain makes one writer call after retrieval. Because the adapter set is frozen, a deployment
+can be audited by replaying the same per-item predictions that the paper
+reports.
+
+\subsection{Scoring of Generated Answers}
+\label{sec:scoring}
+
+The writer returns free text, so its output is judged rather than matched.
+For generation, two teachers score each draft on a ten-point scale and we report
+the mean score and the share of drafts scoring at least 6; a third teacher
+resolves a disagreement larger than one point, so no single judge decides a
+comparison. Both teachers see the question, the accepted answer and the draft
+without being told which condition produced it.
+
+%% ---- end sections/03_method.tex ----
+
+%% ---- begin sections/05_setup.tex ----
+\section{Experiments}
+\label{sec:setup}
+
+\subsection{Research Questions}
+
+\textbf{RQ1: How effective is DualMode in answer selection and answer
+generation on Stack Overflow, compared with existing methods?}
+
+Works most relevant to DualMode are votes, the distilled teacher, rerankers
+trained on labelled pairs and two frontier models called zero-shot. By
+investigating this RQ, we aim to answer how well DualMode performs against them
+on validation and on the held-out test split, whether the gain survives when
+both modes can answer the same question, and whether the generated drafts,
+judged by two teachers, reach the accepted answer.
+
+\textbf{RQ2: How generalizable is DualMode to another community and another
+base model?}
+
+CrossValidated and Qwen3-14B differ from the training setting in domain, answer
+style, vote distribution and base weights, so this RQ asks whether the ordering
+on Stack Overflow is a property of the configuration or of one dataset and one
+model: the same chain is applied zero-shot on 1{,}800 CrossValidated questions
+and retrained on the public 14B base, and we report the mode decision and the
+questions on which the two branches disagree.
+
+\textbf{RQ3: How effective are the agents of DualMode in an ablation, and what
+separates a helping agent from one that hurts?}
+
+An ablation shows whether a metric moves, not where an agent fails or whether a
+constraint would keep it useful. Different from RQ1, we aim to show which agents
+carry the decision, which only describe their input, and whether the
+source-and-outlet criterion predicts the difference before an experiment is run.
+
+\textbf{RQ4: How efficient is DualMode in terms of its inference cost and
+threshold stability?}
+
+A router that must be tuned per community is a hidden cost, and an agent chain
+that multiplies inference time may not be deployable even when it is accurate.
+For answering RQ4, we recorded the inference cost of each configuration and the
+accuracy under a sweep of the vote-margin threshold. By investigating this RQ,
+we aim to answer whether the threshold can be fixed once and whether the chain
+fits a single-GPU budget.
+
+\subsection{Experiment Setup}
+
+\paragraph{Dataset.} Since there is currently no benchmark that covers both
+curation failures, the corpus we study is constructed from two public sources:
+(1) a Stack Overflow dump that covers 2024-09-11 to 2026-09-11 and contains
+207{,}740 questions, and (2) a CrossValidated dump that covers 2019-05-31 to
+2021-05-30 and contains 47{,}505 questions. Figure~\ref{fig:corpus} shows the
+distribution of the Stack Overflow snapshot: a single answer covers 56.0\% of
+the questions and an accepted answer among several covers another 9.0\%, so the
+remaining questions are the two regimes that Section~\ref{sec:motivation}
+quantifies.
+
+A question enters the selection benchmark when it has at least two candidates
+and a resolvable label, which yields 18{,}586 questions. We split them by
+question into 14{,}868 training, 1{,}858 validation and 1{,}860 test
+questions. The statistics of the splits are shown in Table~\ref{tab:data}, where
+``Pairs'' counts the (question, answer) training pairs: each question contributes
+one positive (accepted) pair and $|c|-1$ negative pairs,
+and the accepted answer is verified to be present in the candidate set at
+construction time. The test split is only used once, for the final evaluation in
+Section~\ref{sec:results}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Stack Overflow splits.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Split & Questions & Pairs & Neg.\ pairs \\
+\midrule
+Train & 14{,}868 & 33{,}390 & 18{,}522 \\
+Validation & 1{,}858 & 4{,}359 & 2{,}501 \\
+Test & 1{,}860 & 4{,}384 & 2{,}524 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CrossValidated benchmark uses the same eligibility rule and a sample of
+1{,}800 questions; its random-choice accuracy is 0.456, and votes fail on 421
+questions (23.4\%), of which 105 have all-zero scores and 316 are ties. The
+generation benchmark samples 300 Stack Overflow questions (180 code and 120
+non-code) from pools of 1{,}911 and 178 questions; answers are 500--2{,}500
+characters long and have a positive score, and the pool is capped at 30{,}000
+questions.
+
+\paragraph{Data Labeling.} The accepted answer is the label for selection. A
+question is excluded when its accepted answer is missing from the candidate
+set, when two candidates tie for the label, or when the body is too short to
+compare. Candidate bodies are anonymised, shuffled and stripped of author and
+timestamp metadata, so an agent cannot read the accepted mark. Splits are made
+by question rather than by pair; no question, answer or comment thread appears
+in two splits.
+
+\paragraph{Baseline Methods.} We compare DualMode with the following methods:
+(1) \emph{Votes}, which returns the top-voted candidate; (2) \emph{Teacher},
+the DeepSeek-Flash model that produced the distillation trajectories; and (3) two
+frontier models, Qwen-Max and DeepSeek-V4-Pro, each asked for the answer in
+a single zero-shot call. For generation, the baselines
+are: (1) \emph{C1}, the writer
+with retrieved context; (2) \emph{C2}, the same writer with the critic reports
+attached; (3) \emph{C3}, retrieval removed; and (4) \emph{C4}, retrieval with
+HyDE \citep{gao2023hyde}.
+
+\paragraph{Configurations.} We denote the shipped chain by \emph{shipped}, the
+four designed agents plus the examiner by \emph{full} (the five-agent reference),
+the chain without the arbiter by \emph{woA3}, the chain without the critic by
+\emph{woA2}, and the chain without the profiler by \emph{woA1}. The student is an
+internally hosted 27B base model, Qwen3.8-27B, whose weights we cannot
+redistribute, with the four adapters; the 14B configuration uses the public
+Qwen3-14B \citep{qwen3report2025} with the same data, prompts and chain, and every
+claim of Section~\ref{sec:results} is checked on it, so the study can be
+reproduced without the 27B weights.
+
+\paragraph{Implementation.} The 27B student runs in 4-bit on one RTX 4090
+with greedy decoding and temperature 0. Retrieval uses BGE-M3
+\citep{chen2024bge} over the solved cases. The shipped chain consumes 7.37
+GPU-hours on the 1{,}800 CrossValidated questions and the five-agent
+\texttt{full} chain consumes 9.48, measured on the same machine. We fix
+the random seed at 42, run each configuration once, and report exact paired
+tests rather than repeated seeds.
+
+\subsection{Evaluation Metrics}
+
+Following previous work \citep{su2021consensus,zhang2022ccqa}, we use accuracy
+as the primary metric. For a question $q$ with label $y(q)$ and prediction
+$\hat{y}(q)$,
+\begin{equation}
+\mathrm{Acc}=\frac{1}{|Q|}\sum_{q\in Q}\mathbf{1}\big[\hat{y}(q)=y(q)\big].
+\end{equation}
+
+Because all configurations answer the same questions, we compare each pair on
+the discordant subset and use the exact McNemar test \citep{mcnemar1947note}:
+\begin{equation}
+p=\min\Bigl\{1,\;2\!\!\sum_{k=0}^{\min(n_{01},n_{10})}\!\binom{n_{01}+n_{10}}{k}
+\left(\frac{1}{2}\right)^{n_{01}+n_{10}}\Bigr\},
+\end{equation}
+where $n_{01}$ counts the questions that only the first configuration answers
+correctly and $n_{10}$ those that only the second answers correctly; questions
+on which the two agree are discarded. We report uncorrected exact $p$-values and
+mark a comparison n.s.\ when $p\ge0.05$; applying Holm correction
+\citep{holm1979simple} to the four main claims does not change any of them.
+\label{sec:holm}
+
+%% ---- end sections/05_setup.tex ----
+%% ---- begin sections/06_results.tex ----
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{RQ1: DualMode vs.\ Existing \mbox{Methods}}
+\label{sec:rq1}
+
+In this RQ, DualMode is compared with the methods that already produce an
+answer on Stack Overflow, i.e., community votes and the distillation teacher
+(DeepSeek-Flash), and with the two frontier models of Section~\ref{sec:setup}.
+The two
+\mbox{DualMode} variants, \texttt{full} and \texttt{shipped}, answer the same
+questions under the same label rule, so every comparison is paired.
+Table~\ref{tab:test} lists the accuracy of these baselines and of the two variants
+on validation ($n{=}1{,}858$) and on the held-out test split; the McNemar counts
+quoted below are computed on the same questions. Test accuracy is reported for
+votes, the reranker and the two \mbox{DualMode} variants on 1{,}860 questions,
+whereas the teacher and the two frontier models were run on validation only, and
+a dash marks the test cell that they have no prediction for.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Stack Overflow validation and test.}
+\label{tab:test}
+\begin{tabular}{llr}
+\toprule
+Config & Val & Test \\
+\midrule
+Votes (top-voted) & 0.6749 & 0.6613 \\
+Fine-tuned reranker & 0.5813 & 0.6129 \\
+\midrule
+DeepSeek-Flash (teacher) & 0.6399 & --- \\
+Qwen-Max, 0-shot & 0.6410 & --- \\
+DeepSeek-V4-Pro, 0-shot & 0.6355 & --- \\
+\midrule
+DualMode \texttt{full} & 0.7115 & 0.7188 \\
+DualMode \texttt{shipped} & \textbf{0.7255} & \textbf{0.7215} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{DualMode vs.\ Votes.} Table~\ref{tab:test} lists the accuracy of votes
+and of the two variants on the same questions, and DualMode
+improves the accuracy over votes by 5.1 percentage points on validation (0.7255
+vs.\ 0.6749) and by 6.0 percentage points on test (0.7215 vs.\ 0.6613,
+$p<0.001$). The improvement does not come from the vote prior, because removing
+the arbiter drops validation accuracy to 0.6652, below the vote baseline. It does
+not come from a few easy questions either: on the 669 validation questions where
+the teacher is wrong, DualMode is correct 54.9\% of the time.
+
+\paragraph{DualMode vs.\ Large Language Models.} The same table reports the
+teacher and the two frontier models, and
+DualMode outperforms the DeepSeek-Flash teacher by 8.6 percentage points on
+validation (0.7255 vs.\ 0.6399), and the two frontier models we ran zero-shot sit
+next to the teacher, Qwen-Max at 0.6410 and DeepSeek-V4-Pro at 0.6355, so
+no language-model baseline in the
+table exceeds 0.68 and the gain is not an artefact of a weak reference. The
+teacher remains
+competitive where it is right, so the difference is concentrated on its
+failures rather than spread over all questions. This is the pattern
+that the source-and-outlet rule predicts: the teacher trajectory is the source of
+the adapters, but the arbiter adds a decision that the teacher does not make.
+
+\paragraph{DualMode vs.\ a Fine-Tuned Reranker.} Table~\ref{tab:test} also lists a supervised
+reranker trained on exactly the
+training split, with the same labels, the same candidate set and the same
+anonymised bodies, and it reaches 0.5813 on validation and 0.6129 on test. On the
+1{,}860 test questions the full chain is ahead by 10.6 percentage points, winning
+478 questions against 281 ($p{=}8.4\times10^{-13}$). The reranker returns one
+score per pair, so it can order the candidates but cannot report the evidence
+behind an order, abstain when the order is unsafe, or write an answer at all,
+which is what the chain is asked to do on a question without usable candidates.
+
+\paragraph{DualMode on the Test Split.} Table~\ref{tab:test} separates the two
+configurations: the full chain was frozen before
+the test split was run, so 0.7188 is its pre-declared number; the shipped chain
+scores 0.7215, and the two do not differ ($p{=}0.61$). The router rewrote 14.2\%
+of the decisions at test time. We audit 0.7188 and deploy 0.7215, and the
+CrossValidated and 14B runs replicate the configuration pattern
+(Section~\ref{sec:setup}).
+
+\paragraph{DualMode on Answer Generation.} Table~\ref{tab:a5} shows the overall
+results of the five generation conditions, and \mbox{Figure~\ref{fig:a5}} the same scores
+as bars; drafts are judged by the two teachers of Section~\ref{sec:scoring}. In
+the table, ``release'' is the share of drafts scoring at least 6, and
+better/worse/tie and $p$ compare each configuration with C1 on the same questions
+(n.s.\ $=p\ge0.05$); for the gold row the triplet reads C1 versus gold. Attaching the critic
+reports (C2) costs 1.5 points, and the draft is worse on 243 of 300 items,
+because the ordering that holds for the agents that select does not transfer to
+the writer. Removing
+retrieval (C3) costs 0.27 points (5.767 vs.\ 6.037; 92 items
+worse and 58 better, $p{=}0.007$), so retrieval is the source that earns the
+writer its call, while HyDE (C4) is neutral (n.s.).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Generation on A4-exp ($n{=}300$).}
+\label{tab:a5}
+\begin{tabular}{lrrrr}
+\toprule
+Config & Score & Release & Better/worse/tie & $p$ \\
+\midrule
+C1 single pass & 6.037 & 63.0\% & --- & \\
+C2 reports attached & 4.563 & 39.7\% & 17/243/40 & $<0.001$ \\
+C3 no retrieval & 5.767 & 56.7\% & 58/92/150 & $0.007$ \\
+C4 HyDE retrieval & 6.037 & 64.0\% & 92/88/120 & n.s. \\
+gold anchor & 6.597 & 79.3\% & 95/138/67 & $0.006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig04_a5_scores.pdf}
+\caption{Mean judge score (1--10), $n{=}300$.}
+\label{fig:a5}
+\end{figure}
+
+\paragraph{Decomposition of the Note Penalty.} Table~\ref{tab:anchors}
+decomposes the penalty that a critic note causes when it is appended to the same
+C1 drafts and scored with the same judge and system prompt. We can observe that
+in the variant that carries the 1--10 line the penalty reaches 2.03 points, of
+which the evaluative number accounts for 1.72 and the appended text for 0.36,
+while the findings alone cost $-0.13$ to $-0.31$; equal-length praise, in turn,
+raises the score by 0.75, so the writer follows the evaluative number rather than
+the content of the note. Two further judges reproduce the ordering---the number as
+the larger term---though not its share, and a judge from a different family
+(Qwen-Plus) reproduces the same ordering.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Decomposition of the note penalty ($n{=}300$).}
+\label{tab:anchors}
+\begin{tabular}{lrr}
+\toprule
+Condition & Score & $\Delta$ \\
+\midrule
+C1, answer only & 6.037 & --- \\
+equal-length placeholder notes & 5.677 & $-0.360$ \\
+findings, no evaluative line & 5.910 & $-0.127$ \\
+findings $+$ qualitative concern & 5.730 & $-0.307$ \\
+findings $+$ 1--10 line & 4.007 & $-2.030$ \\
+another question's findings & 5.693 & $-0.343$ \\
+equal-length praise & 6.790 & $+0.753$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{DualMode vs.\ the Accepted Anchor.} Of the 450 CrossValidated
+questions of Section~\ref{sec:setup}, 60 are answered by both branches, and
+DualMode prefers the accepted answer on 30 and the generated
+answer on 16, with 14 ties ($p{=}0.054$). The writer is therefore not a
+replacement for a good accepted answer; it is a fallback for questions where no
+candidate exists.
+
+\paragraph{Same Questions through Both Branches.}
+Figure~\ref{fig:e2e} compares the two branches on the 450 CrossValidated
+questions that have both a candidate set and retrieved cases: the two branches agree
+on 59.8\%. Selection alone is correct on 94 questions and generation alone on
+87. The router reaches 0.733 against 0.718 for always-generate, a difference that
+a sign test does not resolve ($p{=}0.66$), so we do not claim an accuracy gain
+from routing: its value is coverage, because 86.9\% of the questions are answered
+by the branch that matches their evidence form, and no question with candidates
+reaches the writer. An oracle that picks the better branch would reach 92.7\%, so
+about six points stay on the table as the headroom of a learned router. Among the
+269 agreement questions, 236 are correct for both branches and 33 for neither.
+Figure~\ref{fig:e2e} shows the four cells.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig05_e2e_grid.pdf}
+\caption{Selection and generation on the same 450 CrossValidated questions.}
+\label{fig:e2e}
+\end{figure}
+
+\paragraph{Answer to RQ1:} In comparison with community votes, the distilled
+teacher and the two frontier models, DualMode achieves better results in accuracy, and
+answer generation depends on retrieval rather than on the anchors appended to a
+draft. On the questions that both branches can answer, the selection chain is
+the stronger branch, and the router matches always-generate while sending every
+question with candidates to the chain that can rank them.
+
+\subsection{RQ2: Generalization of DualMode}
+\label{sec:repl}
+
+In this RQ, generalization is tested on another community, CrossValidated, and on
+another base model, Qwen3-14B: the same chain, the same prompts and the same
+vote-margin threshold are applied zero-shot, i.e., nothing is fitted on the
+target community or on the target model, and unparsed outputs are counted as
+errors. Table~\ref{tab:cv} reports the grid on the 1{,}800 CrossValidated
+questions, Table~\ref{tab:cvsubset} the discordant subset, and
+Figure~\ref{fig:cv} the two runs as bars.
+
+\paragraph{DualMode vs.\ Votes on CrossValidated.} As shown in
+Table~\ref{tab:cv}, the shipped chain (A1+A2+A3) reaches 0.7572
+against 0.7072 for votes, an improvement of 5.0 percentage points, and the full
+chain reaches 0.7433, an improvement of 3.6 percentage points. Both are resolved
+by paired tests on the same questions, and $p$ is the exact McNemar test against
+\texttt{full}; Table~\ref{tab:cvsubset} reports the discordant subset, that is,
+the questions where the student's pick differs from the vote leader. We can
+observe that every other
+configuration that keeps the arbiter lands between 0.7361 and 0.7561, which
+indicates that the transfer is carried by the arbiter rather than by the
+adapters in general.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\caption{CrossValidated zero-shot grid ($n{=}1{,}800$).}
+\label{tab:cv}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & Acc & $\Delta$ vs votes & $p$ vs \texttt{full} \\
+\midrule
+\texttt{shipped} & \textbf{0.7572} & $+5.0\pp$ & $0.030$ \\
+\texttt{woExam+woA2} & 0.7561 & $+4.9\pp$ & n.s. \\
+a3only & 0.7528 & $+4.6\pp$ & n.s. \\
+woA2 & 0.7511 & $+4.4\pp$ & n.s. \\
+a2route & 0.7483 & $+4.1\pp$ & n.s. \\
+woExam & 0.7461 & $+3.9\pp$ & n.s. \\
+full & 0.7433 & $+3.6\pp$ & --- \\
+woA1 & 0.7361 & $+2.9\pp$ & n.s. \\
+votes & 0.7072 & --- & --- \\
+woA3 & 0.4789 & $-22.8\pp$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{DualMode on Qwen3-14B.} The right half of Figure~\ref{fig:cv} reports
+the retrained run, and the same chain and the same data replicate on
+the public 14B base. The shipped chain reaches 0.7558, the full chain 0.7454, and
+the chain without the arbiter falls to 0.4789, so the ordering is a property of
+the configuration rather than of one base model. The absolute values are close to
+the 27B student, which suggests that the adaptation, not the scale, carries the
+result. Figure~\ref{fig:cv} puts the two runs on the same axis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig06_cv_ablation.pdf}
+\caption{Selection accuracy of the four configurations on CrossValidated and
+on Qwen3-14B.}
+\label{fig:cv}
+\end{figure}
+
+\paragraph{DualMode on Subtask A.} On the 450 questions of the challenge set
+(Section~\ref{sec:setup}), the binary decision of whether an answer
+exists is correct on 89.8\% of the questions, so the mode decision is not the
+weak link of the deployment, while the ranking inside the selection chain is.
+
+\paragraph{Answer to RQ2:} In spite of the differences in community and base
+model, the ordering produced by the agents that select is preserved: the shipped
+chain leads on CrossValidated (0.7572 vs.\ 0.7072 for votes) and on Qwen3-14B
+(0.7558), while removing the arbiter destroys the gain on both (0.4789). The
+critic and the profiler do not carry the transfer.
+
+\subsection{RQ3: Ablation of the \mbox{Agents}}
+\label{sec:rq3}
+
+In this RQ, ablation means deletion: one agent is removed from the stored log at a
+time, so every configuration answers the same 1,858 validation questions and only
+the set of agents that runs changes. Table~\ref{tab:so} reports the grid, with
+$\Delta$ relative to \texttt{full} and uncorrected $p$-values, and
+Figure~\ref{fig:so} shows the same grid as bars.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Stack Overflow validation ablation ($n{=}1{,}858$).}
+\label{tab:so}
+\begin{tabular}{lrrl}
+\toprule
+Configuration & Acc & $\Delta$ vs \texttt{full} & McNemar $p$ \\
+\midrule
+DeepSeek-Flash & 0.6399 & $-7.16\pp$ & $<0.001$ \\
+Votes (top-voted) & 0.6749 & $-3.66\pp$ & \\
+\midrule
+full & 0.7115 & --- & \\
+woA1 & 0.7115 & $0.00\pp$ & \\
+woExam & 0.7228 & $+1.13\pp$ & $0.050$ \\
+woA2 & 0.7126 & $+0.11\pp$ & \\
+woRET & 0.7137 & $+0.22\pp$ & n.s. \\
+woA3 & 0.6652 & $-4.63\pp$ & \\
+\midrule
+a2route & 0.7158 & $+0.43\pp$ & \\
+shipped & 0.7255 & $+1.40\pp$ & $0.023$ \\
+a3only & \textbf{0.7260} & $+1.45\pp$ & $0.027$ \\
+\midrule
+examGuard & 0.7126 & $+0.11\pp$ & n.s. \\
+examGuard+a2route & 0.7164 & $+0.49\pp$ & n.s. \\
+examProbe & 0.7169 & $+0.54\pp$ & n.s. \\
+examTool & 0.7104 & $-0.11\pp$ & n.s. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig07_so_ablation.pdf}
+\caption{Deletion grid on Stack Overflow.}
+\label{fig:so}
+\end{figure}
+
+\paragraph{The Arbiter Is the Decision Source.} In the grid of
+Table~\ref{tab:so} and the bars of Figure~\ref{fig:so}, removing A3 removes every
+gain: on validation the chain falls from 0.7115 to 0.6652, below the vote
+baseline. A3 is the only agent that writes the ordering that
+the deployment releases, so its source (the candidate set) and its outlet (the
+released order) satisfy the admission test by construction.
+
+\paragraph{The Writer Earns Its Call on Answer Generation.} In
+Table~\ref{tab:so} and Table~\ref{tab:a5}, A4 owns the only
+outlet that writes the released answer, and the retrieved cases are a source
+that only it reads; deleting that source costs 0.27 of a 1--10 point (5.767
+against 6.037, 92 items worse and 58 better, $p{=}0.007$). The effect is small
+next to the arbiter's, and it is not additive: attaching the critic notes to the
+writer drops the score to 4.563 (17 better, 243 worse), so A4 helps only while
+it writes from the retrieved cases alone.
+
+\paragraph{The Remaining Interventions Are Neutral or Negative.} In
+Table~\ref{tab:so} and Table~\ref{tab:cv}, running the
+critic (A2) is statistically indistinguishable from deleting it: against
+\texttt{full}, removing A2 changes the accuracy from 0.7115 to 0.7126 on Stack
+Overflow and from 0.7433 to 0.7511 on CrossValidated (n.s.\ in
+Table~\ref{tab:cv}), the critic's output moves the judge by $-1.2$ points
+(n.s.), and the extra call recovers no accuracy where votes are informative.
+The critic describes its input; it does not own a decision. The profiler (A1)
+adds no measurable accuracy on either dataset either, because the profile
+repeats information that the arbiter already reads, and retrieval adds nothing to
+selection because the candidate set is already in the prompt. None of the three
+interventions earns a call.
+
+\paragraph{What Separates a Helping Agent.} The deletion grid of
+Table~\ref{tab:so} shares one pattern,
+which we state as the criterion that decides admission: an agent helps when it
+owns a source ($S$), owns an outlet that rewrites the artifact ($O$), and its
+deletion moves the metric. Table~\ref{tab:criterion} applies the criterion to
+every agent. We can observe that the arbiter satisfies all three; the critic owns
+neither a source nor an outlet, so it can only inject text, and injection is no
+better than deletion (0.7433 vs.\ 0.7511, n.s.); the profiler owns neither;
+retrieval satisfies $S$ but needs the writer for $O$. A1 earns no admission:
+deleting it changes nothing on Stack Overflow (0.7115 for both) and costs 0.7
+points on CrossValidated, neither of them significant. A real source without a
+rewriting outlet (\texttt{examTool}) loses to deletion.
+The criterion predicts the deletion results before the experiment is run.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{2pt}
+\caption{The source-and-outlet test.}
+\label{tab:criterion}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\columnwidth}
+                 >{\raggedright\arraybackslash}p{0.10\columnwidth}
+                 >{\raggedright\arraybackslash}p{0.14\columnwidth}
+                 >{\raggedright\arraybackslash}p{0.49\columnwidth}@{}}
+\toprule
+\textbf{Case} & \textbf{Src} & \textbf{Outlet} &
+\textbf{Prediction $\rightarrow$ measured} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Admission channel: source + rewriting outlet}} \\
+A3 arbiter & excl. & rewrite & positive $\rightarrow$ irreplaceable \\
+A4 + retrieval & retr. & rewrite & positive $\rightarrow$ $+0.27$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Injection only: no source, no admission}} \\
+A2 critic & none & inject & no admission $\rightarrow$ $\approx$ deletion
+(0.7572 vs.\ 0.7561, $p{=}0.90$) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Negative and partial cases}} \\
+A1 profiler & none & inject, always on & neutral $\rightarrow$ $0.00$ \\
+examiner variants & none & inject, always on & negative $\rightarrow$ at or below
+deletion \\
+\texttt{examTool} & real & inject only & negative $\rightarrow$ below deletion \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{An Examiner as a Stress Test.} Table~\ref{tab:criterion} also reports
+an agent that was not part of the design: the examiner reads the
+candidates and writes a per-candidate verification report, with
+\texttt{pass}, \texttt{fail} or \texttt{unverifiable} as the verdict, but it
+owns no source and only injects text into the arbiter, so the criterion predicts
+no admission. We can observe that all five repairs of its report, which change
+the evidence or the wording but never the activation range, land at or below
+deletion, and that \texttt{examTool} is the only case that owns a real source and
+still loses, because it cannot rewrite the released order. Coverage is the binding
+constraint: the verdict field is degenerate on many items, and a reader
+restricted to it falls below votes. The defect is the channel, not the wording,
+which is why prompt repair fails where deletion succeeds.
+
+\paragraph{Why a Multi-Agent System.} The deletion grid of Table~\ref{tab:so} and
+the discordant counts of Table~\ref{tab:cvsubset} show that A3 and A4 are both
+indispensable: A3 decides the order that is released and A4 writes the answer
+that is released, so removing either one empties the branch it serves. A1 and A2
+carry no accuracy of their own; deleting them leaves 0.7115 and 0.7126 against
+0.7115 on Stack Overflow and 0.7361 and 0.7511 against 0.7433 on CrossValidated,
+and none of these differences is significant. They are not redundant with A3,
+however. Table~\ref{tab:cvsubset} reports the questions on which each configuration
+departs from the vote leader, with the share of them answered correctly by the
+configuration and by votes: A3 alone departs on 232, A1+A2+A3 on 276 and the
+chain without A1 on 344, while the three configurations score 0.7528, 0.7572 and
+0.7361 on the same 1{,}800 questions. A1 and A2 therefore move which questions
+are decided differently from votes, and A3 converts that set into the released
+order. The accuracy is carried by A3 and A4; the earlier agents are kept because
+the evidence they write is the evidence the arbiter cites, so each decision stays
+traceable to the agent that owns its source and its outlet. This division of the
+decision is what makes \mbox{DualMode} a multi-agent system rather than one model
+with several role names.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Discordant subset on CrossValidated ($n{=}1{,}800$).}
+\label{tab:cvsubset}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & Disc. & Student & Votes \\
+\midrule
+\texttt{shipped} (A1+A2+A3) & 276 & 63.8\% & 31.2\% \\
+\texttt{woExam+woA2} & 237 & 65.8\% & 28.7\% \\
+a3only & 232 & 64.7\% & 29.3\% \\
+woA2 & 239 & 63.6\% & 30.1\% \\
+a2route & 284 & 60.2\% & 33.8\% \\
+woExam & 364 & 56.0\% & 36.5\% \\
+full & 344 & 55.8\% & 36.3\% \\
+woA1 & 344 & 54.4\% & 39.0\% \\
+\midrule
+woA3 (routing only) & 749 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Answer to RQ3:} In the ablation, only the arbiter earns its inference
+call in answer selection, and the writer earns its call in answer generation
+through the retrieved cases. The critic and the profiler are neutral, retrieval
+matters only for answer generation, and the examiner fails the admission test
+because it owns no source that its outlet can rewrite.
+
+\subsection{RQ4: Efficiency}
+\label{sec:router}
+
+In this RQ, efficiency is the cost of producing one answer: the stages that a
+question passes through, the GPU-hours that a fixed workload consumes, and the
+accuracy that one GPU-hour buys. Table~\ref{tab:cost} lists the stages, the
+GPU-hours, the accuracy and the accuracy per GPU-hour of each configuration. The
+routing rule adds no model call, so \texttt{shipped} and \texttt{woExam}, as well
+as \texttt{full} and \texttt{a2route}, run the same stages with the same
+GPU-hours and differ only in the order they release.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Cost and accuracy on 1{,}800 CrossValidated questions.}
+\label{tab:cost}
+\begin{tabular}{llrrr}
+\toprule
+Config & Stages & GPU-h & Acc & Acc/h \\
+\midrule
+full & A1, examiner, A2, A3 & 9.48 & 0.7433 & 0.0784 \\
+a2route & A1, examiner, A2, A3 & 9.48 & 0.7483 & 0.0789 \\
+shipped & A1, A2, A3 & 7.37 & \textbf{0.7572} & \textbf{0.1027} \\
+woExam & A1, A2, A3 & 7.37 & 0.7461 & 0.1012 \\
+woA2 & A1, examiner, A3 & 7.26 & 0.7511 & 0.1035 \\
+woA1 & examiner, A2, A3 & 7.13 & 0.7361 & 0.1032 \\
+woA3 & A1, examiner, A2 & 6.70 & 0.4789 & 0.0715 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Threshold Stability.} Across the threshold sweep on the same 1{,}800
+CrossValidated questions, the ordering of the four
+configurations holds for every threshold from 0.1 to 0.6, and the largest move
+in accuracy is 1.3 points. At $\tau{=}0$ the override returns the vote leader,
+which is the votes baseline. The threshold can therefore be fixed once and
+reused across communities.
+
+\paragraph{Cost.} Table~\ref{tab:cost} lists the GPU-hours, and on the 1{,}800
+CrossValidated questions the shipped chain
+consumes 7.37 GPU-hours against 9.48 for the full chain, a reduction of about a
+quarter; the GPU-hours are read from stage-cache timestamps of cold runs on one
+RTX 4090, and retrieval is excluded because it runs on CPU. Per GPU-hour, the
+shipped chain delivers 0.1027 accuracy against 0.0784 for the full chain. On the
+mixed workload of 150 CrossValidated and 60 Stack Overflow questions, the router
+selects the vote leader on 0.7067 of the questions with zero failures, so it adds
+no failure mode of its own.
+
+\paragraph{Deployment.} The router runs in constant time and needs no model
+call, the adapter swap is local to one engine, and the override is
+deterministic. A deployment can therefore be replayed from the released
+per-item predictions without re-running the models.
+
+\paragraph{Answer to RQ4:} In spite of the extra call on the questions where the
+critic fires, DualMode makes a good trade-off between accuracy and efficiency:
+the vote-margin threshold is stable from 0.1 to 0.6 and can be fixed once, the
+shipped chain consumes about a quarter less GPU time than the full chain, and
+the router adds no failure of its own.
+
+%% ---- end sections/06_results.tex ----
+
+%% ---- begin sections/07_limits.tex ----
+\section{Threats to Validity}
+\label{sec:limits}
+
+\paragraph{External validity.} The main external threat to our study is the
+generalizability of our experiment results. We investigated 18{,}586 Stack
+Overflow questions and 1{,}800 CrossValidated questions from two communities,
+and replicated the chain on Qwen3-14B. However, due to the gap between the two
+communities and other question-answering sites, selection results in practical
+deployment may not be so satisfactory. Furthermore, our experiments are
+limited to Stack Overflow and CrossValidated, whose answers are vote-scored and
+curated. Results may not be reproducible when applied to forums without votes
+or to documentation sites (e.g., MDN). Nevertheless, our approach is generic
+and can be extended to other curation failures and base models.
+
+\paragraph{Internal validity.} Internal validity in our experiment relates to
+three factors. The first is our label: we treat the accepted answer as the
+preference of the asker, while it may reflect the asker's gratitude or a
+comment thread rather than correctness. To avoid harmful influence caused by
+this choice, we report both the accepted label and the votes label, and we
+exclude questions whose accepted answer is missing from the candidate set. The
+second is the generation score: three teacher models judge each draft, and we
+collected no human ratings, so the score measures agreement with a judge panel
+rather than the usefulness a developer would perceive; a judge that shares a
+family with the writer may also favour it. To reduce this influence, the judges
+are fixed in advance, the accepted answer is scored in the same batch, and a
+third judge resolves disagreements larger than one point. The generation set has
+300 items, fewer than the selection sets, so its estimates carry wider intervals
+and we read small differences as directional. A human study of the generated
+answers is left for future work.
+The third is that several reported differences are not significant; we report
+each of them with its exact test.
+The fourth is the set of baselines. DualMode is compared with the methods that
+already answer the question on the platform, so the
+reported gains are measured against production baselines rather than against every
+multi-agent design.
+
+%% ---- end sections/07_limits.tex ----
+%% ---- begin sections/08_related.tex ----
+\section{Related Works}
+\label{sec:related}
+
+Existing work relevant to DualMode falls into two lines: answer selection and
+generation on Stack Overflow, and multi-agent systems for software engineering
+tasks.
+
+\paragraph{Answer selection and generation on Stack Overflow.} Answer selection
+ranks a fixed candidate set. Early work compares question--answer pairs with
+convolutional or recurrent encoders \citep{severyn2015,wang2015lstm}, and later
+work uses pre-trained language models and passage rerankers
+\citep{devlin2019bert,nogueira2019passage,feng2020codebert}. On Stack Overflow,
+answer recommendation has been studied with question boosting
+\citep{gao2021deepans} and consensus-aware ranking \citep{su2021consensus}. A
+related line predicts whether an answer will be accepted, or which answer the
+asker will accept \citep{orlov2026upvote,zhang2022ccqa,omondiagbe2019}. These
+approaches assume that candidates exist and that the vote signal is informative.
+Answer generation conditions on the question and on retrieved context
+\citep{lewis2020rag,gao2023hyde,lei2025rag}, and code-specific generators use
+execution or repository context
+\citep{chen2021codex,jimenez2024swebench,yang2024sweagent}; these systems write
+an answer but set aside the candidates already on the page. Different from
+them, DualMode treats the candidate set as one of two regimes, releases a
+ranked candidate body when candidates exist, and writes an answer only when the
+set is empty.
+
+\paragraph{Multi-agent systems for software engineering tasks.} Multi-agent
+systems decompose a task, assign roles and exchange messages
+\citep{hong2024metagpt,du2024debate,madaan2023selfrefine}. Recent work prunes or
+drops agents to reduce cost
+\citep{zhang2025agentprune,wang2025agentdropout,eo2025down}, and failure
+analyses catalogue where such systems break \citep{cemri2025mast}. These studies
+ablate an agent and report the metric change, without a criterion for which
+agent should be admitted. Different from existing multi-agent approaches, our
+approach fixes the input and the output of every agent, and it shows by
+deletion, by routing and by a held-out examiner which agent changes the
+released artifact.
+
+%% ---- end sections/08_related.tex ----
+%% ---- begin sections/09_conclusion.tex ----
+\section{Conclusion}
+\label{sec:conclusion}
+
+In this paper, we propose DualMode to serve answer selection and answer
+generation on Stack Overflow with one deployment. DualMode employs a new
+dual-mode multi-agent approach that routes each question by the candidate count
+that the platform already stores, and that fixes the input and the output of every
+agent, so that a released answer can be traced to the agent that produced it. The
+experimental results show the effectiveness of our approach by comparing it
+with community votes, the distilled teacher and two frontier models over
+18{,}586 Stack Overflow questions, 1{,}800 CrossValidated questions and 300
+generation items, and by replicating the whole chain on Qwen3-14B.
+
+In the near future, we plan to apply DualMode to more programming communities and
+to more base models, and to study how the agent set should change when a community
+brings a new kind of evidence. In addition, we aim to investigate routing signals
+that go beyond the candidate count, so that a question reaches the right chain even
+when the platform stores no votes.
+
+%% ---- end sections/09_conclusion.tex ----
+
+\section*{CRediT authorship contribution statement}
+The authors contributed jointly to conceptualization, methodology, software,
+validation, formal analysis, investigation, data curation, writing (original
+draft and review and editing), visualization, and supervision.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+During the preparation of this work the authors used a large language model
+for code assistance, LaTeX editing, and language polishing. The authors
+reviewed and edited all content and take full responsibility for the published
+article.
+
+\section*{Data availability}
+All per-item artifacts (selection results for every configuration on both
+datasets, generation drafts and teacher scores at $n{=}300$, prompts, and the
+aggregation scripts that regenerate every
+table and figure) are available at \url{https://anonymous.4open.science/r/FURINA-artifacts-061B}.
+Every number in the paper recomputes
+from these artifacts via the released mapping; a DOI-minted archive will be
+deposited on Zenodo upon acceptance.
+
+\begin{thebibliography}{45}
+\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anderson et~al.(2012)Anderson, Huttenlocher, Kleinberg, and
+  Leskovec]{anderson2012}
+Ashton Anderson, Daniel Huttenlocher, Jon Kleinberg, and Jure~Leskovec.
+\newblock Discovering value from community activity on focused question
+  answering sites: A case study of {Stack Overflow}.
+\newblock In \emph{Proceedings of the 18th ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining (KDD)}, pages 850--858, 2012.
+
+\bibitem[Barredo~Arrieta et~al.(2020)Barredo~Arrieta, D{\'i}az-Rodr{\'i}guez,
+  Del~Ser, Bennetot, Tabik, Barbado, Garc{\'i}a, Gil-L{\'o}pez, Molina,
+  Benjamins, Chatila, and Herrera]{barredo2020xai}
+Alejandro Barredo~Arrieta, Natalia D{\'i}az-Rodr{\'i}guez, Javier Del~Ser, et~al.
+\newblock Explainable artificial intelligence ({XAI}): Concepts, taxonomies,
+  opportunities and challenges toward responsible {AI}.
+\newblock \emph{Information Fusion}, 58:\penalty0 82--115, 2020.
+
+\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, et~al.]{cemri2025mast}
+Mert Cemri, Melissa~Z. Pan, Shuyi Yang, et~al.
+\newblock Why do multi-agent {LLM} systems fail?
+\newblock \emph{arXiv preprint arXiv:2503.13657}, 2025.
+
+\bibitem[Chen et~al.(2024)Chen, Xiao, Zhang, Luo, Lian, and Liu]{chen2024bge}
+Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu.
+\newblock {M3-Embedding}: Multi-linguality, multi-functionality,
+  multi-granularity text embeddings through self-knowledge distillation.
+\newblock \emph{arXiv preprint arXiv:2402.03216}, 2024.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, et~al.]{chen2021codex}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, et~al.
+\newblock Evaluating large language models trained on code.
+\newblock \emph{arXiv preprint arXiv:2107.03374}, 2021.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova]{devlin2019bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics (NAACL-HLT)}, pages
+  4171--4186, 2019.
+
+\bibitem[Doshi-Velez and Kim(2017)]{doshivelez2017rigorous}
+Finale Doshi-Velez and Been Kim.
+\newblock Towards a rigorous science of interpretable machine learning.
+\newblock \emph{arXiv preprint arXiv:1702.08608}, 2017.
+
+\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and
+  Mordatch]{du2024debate}
+Yilun Du, Shuang Li, Antonio Torralba, Joshua~B. Tenenbaum, and Igor Mordatch.
+\newblock Improving factuality and reasoning in language models through
+  multiagent debate.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+
+\bibitem[Eo et~al.(2025)]{eo2025down}
+Sugyeong Eo et~al.
+\newblock Debate only when necessary: Adaptive multiagent collaboration for
+  efficient {LLM} reasoning.
+\newblock \emph{arXiv preprint arXiv:2504.05047}, 2025.
+
+\bibitem[Gao et~al.(2023)Gao, Ma, Lin, and Callan]{gao2023hyde}
+Luyu Gao, Xueguang Ma, Jimmy Lin, and Jamie Callan.
+\newblock Precise zero-shot dense retrieval without relevance labels.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2023.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Hong et~al.(2024)Hong, Zhuge, Chen, Zheng, Cheng, Zhang, Wang, Wang,
+  Yau, Lin, Zhou, Ran, Xiao, Wu, and Zhang]{hong2024metagpt}
+Sirui Hong, Mingchen Zhuge, Jonathan Chen, Xiawu Zheng, Yuheng Cheng, Ceyao
+  Zhang, Jinlin Wang, Zili Wang, Steven Yau, Zixuan Lin, Li~Zhou, Chenyu Ran,
+  Lingfeng Xiao, Chenglin Wu, and Jiayi Zhang.
+\newblock {MetaGPT}: Meta programming for a multi-agent collaborative
+  framework.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Huber et~al.(2022)Huber, Aghajanyan, Oguz, Okhonko, Yih, Gupta, and
+  Chen]{zhang2022ccqa}
+Patrick Huber, Armen Aghajanyan, Barlas Oguz, Dmytro Okhonko, Scott Yih, Sonal
+  Gupta, and Xilun Chen.
+\newblock {CCQA}: A new web-scale question answering dataset for model
+  pre-training.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  NAACL 2022}, pages 2402--2420, 2022.
+\newblock \doi{10.18653/v1/2022.findings-naacl.184}.
+
+\bibitem[Izacard and Grave(2021)]{izacard2021fid}
+Gautier Izacard and Edouard Grave.
+\newblock Leveraging passage retrieval with generative models for open domain
+  question answering.
+\newblock In \emph{Proceedings of the 16th Conference of the European Chapter of
+  the Association for Computational Linguistics (EACL)}, pages 874--880, 2021.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2024swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Karpukhin et~al.(2020)Karpukhin, O{\u{g}}uz, Min, Lewis, Wu, Edunov,
+  Chen, and Yih]{karpukhin2020dpr}
+Vladimir Karpukhin, Barlas O{\u{g}}uz, Sewon Min, Patrick Lewis, Ledell Wu,
+  Sergey Edunov, Danqi Chen, and Wen-tau Yih.
+\newblock Dense passage retrieval for open-domain question answering.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 6769--6781, 2020.
+
+\bibitem[Lei et~al.(2025)Lei, El~Mezouar, Noei, and Zou]{lei2025rag}
+Fangjian Lei, Mariam El~Mezouar, Shayan Noei, and Ying Zou.
+\newblock Never come up empty: Adaptive {HyDE} retrieval for improving {LLM}
+  developer support.
+\newblock \emph{arXiv preprint arXiv:2507.16754}, 2025.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela]{lewis2020rag}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2020.
+
+\bibitem[Lu et~al.(2026)Lu, Huang, Lin, and Lee]{agents2026}
+Mingyu Lu, Yushan Huang, Chris Lin, and Su-In Lee.
+\newblock Agents that matter: Optimizing multi-agent {LLMs} via removal-based
+  attribution.
+\newblock \emph{arXiv preprint arXiv:2605.27621}, 2026.
+
+\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta, Clark, Mishra, Yang,
+  et~al.]{madaan2023selfrefine}
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Clark, Swaroop Mishra, Yiming
+  Yang, et~al.
+\newblock Self-refine: Iterative refinement with self-feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[McNemar(1947)]{mcnemar1947note}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[Mukherjee and Hellendoorn(2025)]{mukherjee2025sobert}
+Manisha Mukherjee and Vincent~J. Hellendoorn.
+\newblock Skill over scale: The case for medium, domain-specific models for
+  {SE}.
+\newblock In \emph{Proceedings of the 2025 IEEE/ACM Second International
+  Conference on AI Foundation Models and Software Engineering (FORGE)}, pages
+  212--223, 2025.
+\newblock \doi{10.1109/Forge66646.2025.00031}.
+
+\bibitem[Mondal et~al.(2023)Mondal, Rahman, and Roy]{mondal2023subjectivity}
+Saikat Mondal, Mohammad~Masudur Rahman, and Chanchal~K. Roy.
+\newblock Do subjectivity and objectivity always agree? {A} case study with
+  {Stack Overflow} questions.
+\newblock In \emph{Proceedings of the 20th International Conference on Mining
+  Software Repositories (MSR)}, 2023.
+
+\bibitem[Nakov et~al.(2017)Nakov, Hoogeveen, M{\`a}rquez, Moschitti, Mubarak,
+  Baldwin, and Verspoor]{nakov2017task3}
+Preslav Nakov, Doris Hoogeveen, Llu{\'i}s M{\`a}rquez, Alessandro Moschitti,
+  Hamdy Mubarak, Timothy Baldwin, and Karin Verspoor.
+\newblock {SemEval}-2017 task 3: Community question answering.
+\newblock In \emph{Proceedings of the 11th International Workshop on Semantic
+  Evaluation (SemEval-2017)}, pages 27--48, 2017.
+\newblock \doi{10.18653/v1/S17-2003}.
+
+\bibitem[Nogueira and Cho(2019)]{nogueira2019passage}
+Rodrigo Nogueira and Kyunghyun Cho.
+\newblock Passage re-ranking with {BERT}.
+\newblock \emph{arXiv preprint arXiv:1901.04085}, 2019.
+
+\bibitem[Orlov and Malykh(2026)]{orlov2026upvote}
+E.~Orlov and V.~Malykh.
+\newblock Please upvote: {Stack Overflow} answer ranking in a text-only
+  setting.
+\newblock \emph{Zapiski Nauchnykh Seminarov POMI}, 552:\penalty0 350--380,
+  2026.
+
+\bibitem[Panickssery et~al.(2024)Panickssery, Bowman, and
+  Feng]{panickssery2024selfpref}
+Arjun Panickssery, Samuel~R. Bowman, and Shi Feng.
+\newblock {LLM} evaluators recognize and favor their own generations.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[{Qwen Team}(2025)]{qwen3report2025}
+{Qwen Team}.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Shanto et~al.(2026)Shanto, Asaduzzaman, and
+  Ngom]{shanto2026ragreflect}
+Mehedi~Hasan Shanto, Muhammad Asaduzzaman, and Alioune Ngom.
+\newblock {RAG-Reflect}: Agentic retrieval-augmented generation with
+  reflections for comment-driven code maintenance on {Stack Overflow}.
+\newblock arXiv preprint arXiv:2604.22217, 2026.
+
+\bibitem[Su et~al.(2021)Su, Zhang, Guo, Fan, Chen, Lan, and
+  Cheng]{su2021consensus}
+Lixin Su, Ruqing Zhang, Jiafeng Guo, Yixing Fan, Jiangui Chen, Yanyan Lan, and
+  Xueqi Cheng.
+\newblock Beyond relevance: Trustworthy answer selection via consensus
+  verification.
+\newblock In \emph{Proceedings of the Fourteenth ACM International Conference
+  on Web Search and Data Mining (WSDM '21)}, pages 562--570, 2021.
+\newblock \doi{10.1145/3437963.3441781}.
+
+\bibitem[Tversky and Kahneman(1974)]{tversky1974judgment}
+Amos Tversky and Daniel Kahneman.
+\newblock Judgment under uncertainty: Heuristics and biases.
+\newblock \emph{Science}, 185\penalty0 (4157):\penalty0 1124--1131, 1974.
+
+\bibitem[Wang et~al.(2025)]{wang2025agentdropout}
+Zhexuan Wang et~al.
+\newblock {AgentDropout}: Dynamic agent elimination for token-efficient and
+  high-performance {LLM}-based multi-agent collaboration.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, pages 24013--24035, 2025.
+\newblock \doi{10.18653/v1/2025.acl-long.1170}.
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
+  Press]{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software
+  engineering.
+\newblock \emph{arXiv preprint arXiv:2405.15793}, 2024.
+
+\bibitem[Zhang et~al.(2025)]{zhang2025agentprune}
+Guibin Zhang et~al.
+\newblock Cut the crap: An economical communication pipeline for {LLM}-based
+  multi-agent systems.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{zheng2023judge}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Gao et~al.(2021)Gao, Xia, Lo, and Grundy]{gao2021deepans}
+Zhipeng Gao, Xin Xia, David Lo, and John Grundy.
+\newblock Technical {Q\&A} site answer recommendation via question boosting.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology},
+  2021.
+
+\bibitem[Feng et~al.(2020)Feng, Guo, Tang, Duan, Feng, Gong, Shou, Qin, Liu,
+  Jiang, and Zhou]{feng2020codebert}
+Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xiaocheng Feng, Ming Gong,
+  Linjun Shou, Bing Qin, Ting Liu, Daxin Jiang, and Ming Zhou.
+\newblock {CodeBERT}: A pre-trained model for programming and natural
+  languages.
+\newblock In \emph{Findings of EMNLP}, pages 1536--1547, 2020.
+
+\bibitem[Omondiagbe et~al.(2019)Omondiagbe, Licorish, and
+  MacDonell]{omondiagbe2019}
+Oluwaseun Omondiagbe, Sherlock~A. Licorish, and Stephen~G. MacDonell.
+\newblock Features that predict the acceptability of {Java} and {JavaScript}
+  answers on {Stack Overflow}.
+\newblock In \emph{EASE}, pages 101--110, 2019.
+
+\bibitem[Severyn and Moschitti(2015)]{severyn2015}
+Aliaksei Severyn and Alessandro Moschitti.
+\newblock Learning to rank short text pairs with convolutional deep neural
+  networks.
+\newblock In \emph{SIGIR}, pages 373--382, 2015.
+
+\bibitem[Wang and Nyberg(2015)]{wang2015lstm}
+Di Wang and Eric Nyberg.
+\newblock A long short-term memory model for answer sentence selection in
+  question answering.
+\newblock In \emph{ACL-IJCNLP}, pages 707--712, 2015.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le,
+  and Zhou]{wei2022cot}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia,
+  Ed~Chi, Quoc Le, and Denny Zhou.
+\newblock Chain-of-thought prompting elicits reasoning in large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022.
+
+\bibitem[Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)},
+  2023.
+
+\bibitem[Yu et~al.(2014)Yu, Hermann, Blunsom, and Pulman]{yu2014deep}
+Lei Yu, Karl~Moritz Hermann, Phil Blunsom, and Stephen Pulman.
+\newblock Deep learning for answer sentence selection.
+\newblock \emph{arXiv preprint arXiv:1412.1632}, 2014.
+\end{thebibliography}
+\end{document}

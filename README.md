@@ -17,8 +17,8 @@ a5gen/           per-item generation drafts, gate verdicts, blind judge scores
 multi_splits/    split definition and pair counts (seed 42)
 prompts/         system prompts for A1--A5 and the judge
 scripts/         aggregation, figure generation, and training code
-figs/            figures exactly as they appear in the paper (PNG)
-paper/           LaTeX source of the submission
+figs/            figures exactly as they appear in the paper (PDF, editable SVG)
+paper/           LaTeX source and compiled PDF of the submission
 router_e2e_output.jsonl, gate_e2e.jsonl   end-to-end routing run
 ```
 
@@ -46,10 +46,25 @@ acceptance.
 | Teacher and frontier baselines; A2 audit | `ablation/`; `scripts/_baseline_author_mcnemar.py` |
 | Teacher-correctness split | `paper_data/teacher_subset_report.json`; `scripts/teacher_val_trajectories.jsonl` |
 
+## Figures
+
+| Figure | File |
+|---|---|
+| Figure 1, the Stack Overflow page | `figs/fig01_so.png` |
+| Figure 2, corpus distribution | `figs/fig02_corpus.pdf` |
+| Figure 3, DualMode overview | `figs/fig03_overview.pdf` |
+| Figure 4, judge scores | `figs/fig04_a5_scores.pdf` |
+| Figure 5, both branches on 450 questions | `figs/fig05_e2e_grid.pdf` |
+| Figure 6, CrossValidated and 14B | `figs/fig06_cv_ablation.pdf` |
+| Figure 7, deletion grid on Stack Overflow | `figs/fig07_so_ablation.pdf` |
+
+Every figure is shipped as a vector PDF together with an editable SVG whose text
+stays selectable; Figure 1 is a screenshot and is therefore a PNG.
+
 ## Reproducing a table
 
 ```bash
-python scripts/make_paper_figs.py          # regenerates every figure in figs/
+python scripts/make_mvd_figs.py            # regenerates Figures 2, 3, 5 and 7
 python scripts/_challenge450_summary.py    # 2x2 and sign test for Table "routing"
 python scripts/_teacher_subset.py          # teacher-correctness split
 python scripts/_baseline_author_mcnemar.py # baseline McNemar tests

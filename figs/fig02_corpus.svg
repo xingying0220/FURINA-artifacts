@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="249.111pt" height="161.856pt" viewBox="0 0 249.111 161.856" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-22T22:51:32.645518</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 161.856 
+L 249.111 161.856 
+L 249.111 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 57.518812 140.052859 
+C 66.221751 143.498596 75.579096 144.980654 84.920874 144.392919 
+C 94.262652 143.805184 103.360461 141.162026 111.562909 136.652692 
+C 119.765357 132.143358 126.871898 125.878099 132.373714 118.305499 
+C 137.87553 110.732899 141.638104 102.038106 143.392039 92.843653 
+C 145.145975 83.6492 144.84839 74.17989 142.520591 65.113711 
+C 140.192792 56.047532 135.891692 47.606149 129.925245 40.393954 
+C 123.958798 33.181758 116.472882 27.375086 108.003475 23.389686 
+C 99.534069 19.404286 90.288249 17.3376 80.928 17.3376 
+L 80.928 80.928 
+z
+" style="fill: #4e79a7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 29.482286 118.305499 
+C 33.010889 123.162205 37.209522 127.494859 41.952995 131.174273 
+C 46.696468 134.853688 51.937161 137.842927 57.518812 140.052859 
+L 80.928 80.928 
+z
+" style="fill: #59a14f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 17.342621 81.72708 
+C 17.424788 88.265411 18.514948 94.752124 20.574597 100.958119 
+C 22.634245 107.164114 25.638847 113.01546 29.482286 118.305499 
+L 80.928 80.928 
+z
+" style="fill: #f28e2b; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 80.928 17.3376 
+C 72.51015 17.3376 64.17548 19.009083 56.40856 22.254871 
+C 48.641639 25.50066 41.595964 30.256607 35.681162 36.246207 
+C 29.76636 42.235808 25.099324 49.340691 21.951392 57.147785 
+C 18.803459 64.954878 17.236842 73.309894 17.342621 81.72708 
+L 80.928 80.928 
+z
+" style="fill: #e15759; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="legend_1">
+    <g id="patch_6">
+     <path d="M 163.296 52.93575 
+L 169.776 52.93575 
+L 169.776 47.42775 
+L 163.296 47.42775 
+z
+" style="fill: #4e79a7; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 48.208359)">Single answer</text>
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 55.717734)">56.0%</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 163.296 73.356539 
+L 169.776 73.356539 
+L 169.776 67.848539 
+L 163.296 67.848539 
+z
+" style="fill: #59a14f; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 68.627109)">Several answers,</text>
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 76.136484)">accepted present 9.0%</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 163.296 93.775289 
+L 169.776 93.775289 
+L 169.776 88.267289 
+L 163.296 88.267289 
+z
+" style="fill: #f28e2b; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 89.045859)">No consensus</text>
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 96.555234)">9.8%</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 163.296 114.194039 
+L 169.776 114.194039 
+L 169.776 108.686039 
+L 163.296 108.686039 
+z
+" style="fill: #e15759; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 109.464609)">No answer</text>
+     <text style="font-weight: 700; font-size: 7.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif" transform="translate(175.536 116.973984)">25.2%</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>
