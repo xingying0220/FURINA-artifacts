@@ -135,7 +135,7 @@ taskLock.wait()</pre>
   <div class="arrow">▼</div>
 
   <div class="card">
-    <div class="stitle">■ A5 · 写手起草 <span class="duty">负责：为零回答题写出「第一次就正确」的完整答案；证据不足处必须自我标记，禁止编造（a5_writer.txt v1.3）</span></div>
+    <div class="stitle">■ A5 · 写手起草 <span class="duty">负责：为零回答题写出「第一次就正确」的完整答案；证据不足处必须自我标记，禁止编造（a4_writer.txt v1.3）</span></div>
     <div class="dq">“<b>What is happening</b> — Your DispatchSemaphore + Task { @MainActor in … } pattern deadlocks because the synchronous caller is blocking the main thread, and the @MainActor task you enqueued needs that same main thread to run — so the signal can never be sent. The correct tool … is MainActor.assumeIsolated, which asserts the current isolation instead of hopping to it.”</div>
     <pre>internal final class MyClass: Sendable {
 
@@ -215,7 +215,7 @@ taskLock.wait()</pre>
   <div class="arrow">▼</div>
 
   <div class="footer">
-    教师 = DeepSeek-Flash（temperature=0）· 真实帖 SO Q79144840（回答数 = 0）· 真实 API 链路：A1 画像 → BGE-M3 + FAISS 检索 top-3（sim 0.744 / 0.699 / 0.685）→ A5 起草（a5_writer.txt v1.3 原文）→ A2/A3 审查（部署仲裁头，草稿作为唯一候选）→ 闸门 6 分放行<br>
+    教师 = DeepSeek-Flash（temperature=0）· 真实帖 SO Q79144840（回答数 = 0）· 真实 API 链路：A1 画像 → BGE-M3 + FAISS 检索 top-3（sim 0.744 / 0.699 / 0.685）→ A5 起草（a4_writer.txt v1.3 原文）→ A2/A3 审查（部署仲裁头，草稿作为唯一候选）→ 闸门 6 分放行<br>
     状态（2026-10-05）：本图为注入检索的教师 v2 运行（v1 未注入检索为 5 分拦截）；学生 A5 适配器与 1–10 闸门头尚未训成（A5 训练已暂停，数据已备）；全程无 gold 参与
   </div>
 

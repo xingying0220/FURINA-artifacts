@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """零回答帖完整演示流（单题）：A1画像 -> A5起草 -> A2/A3审查 -> A4质量闸门
 4 次真实 deepseek-flash 调用（temperature=0, thinking disabled）。
-A1 与 A2/A3 复用部署仲裁 SYSTEM_PROMPT；A5 用 prompts/a5_writer.txt v1.3 原文；
+A1 与 A2/A3 复用部署仲裁 SYSTEM_PROMPT；A5 用 prompts/a4_writer.txt v1.3 原文；
 闸门为演示用提示词（正式 1-10 学生头未训练，图上会标注）。
 """
 import os, json, time, argparse
@@ -39,7 +39,7 @@ SYSTEM_PROMPT = (
     '"disputed": false, "dispute_reason": ""}'
 )
 
-# prompts/a5_writer.txt v1.3 的 [System] 与 [User] 原文（占位符运行时填充）
+# prompts/a4_writer.txt v1.3 的 [System] 与 [User] 原文（占位符运行时填充）
 A5_SYSTEM = (
     'You are a senior Stack Overflow answerer. You write complete, self-contained answers for questions that have '
     'no answer yet. You ground every API call, flag, and parameter in the retrieved solved cases; when the cases do '
@@ -179,7 +179,7 @@ def main():
     print(f"[zero] A1 ok: intent={profile.get('intent_type')} conf={profile.get('confidence')} "
           f"constraints={profile.get('version_constraints')}", flush=True)
 
-    # ---- call 2: A5 draft (a5_writer.txt v1.3 verbatim) ----
+    # ---- call 2: A4 draft (a4_writer.txt v1.3 verbatim) ----
     a5_user = A5_USER.format(
         title=item["title"],
         question_body=item["body_text"],

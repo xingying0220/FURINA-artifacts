@@ -134,7 +134,7 @@ Retrieved case #3 (solved, accepted answer, similarity 0.621): ...
 
   <!-- ===== A5 ===== -->
   <div class="pcard c-teal">
-    <div class="phead"><span class="ptag">A5</span><span class="pname">Writer v1.3 (zero-answer track: drafts a complete answer, single pass, no revision)</span><span class="pfile">prompts/a5_writer.txt · emits Markdown (not JSON)</span></div>
+    <div class="phead"><span class="ptag">A5</span><span class="pname">Writer v1.3 (zero-answer track: drafts a complete answer, single pass, no revision)</span><span class="pfile">prompts/a4_writer.txt · emits Markdown (not JSON)</span></div>
     <pre>[System] You are a senior Stack Overflow answerer. You write complete, self-contained answers for questions that have no answer yet. You ground every API call, flag, and parameter in the retrieved solved cases; when the cases do not cover something, you mark it "unverified" instead of inventing it. You never ask for more information and never refuse to answer.
 
 [User] Write the final answer for the question below, as Markdown (no JSON, no meta-commentary about being an AI). This draft goes through a single A2/A3 review and a single A4 gate — there is no revision round and no external escalation, so it must be correct and complete on the first pass.
@@ -170,7 +170,7 @@ score = absolute answer quality 1-10; "pass" must be false when score&lt;6 or wh
     (1) <b>absolute 1–10 scoring</b> (the main track ranks relatively via p_best; with no candidates to compare, quality needs an absolute bar)　(2) <b>two-condition veto</b>: score&lt;6 or A2=fail → pass=false → "unsolved long tail", never published/escalated/revised　(3) blockers ≤3 items, ≤12 words each, empty when pass</div>
   </div>
 
-  <div class="flowline" style="margin-bottom:0;">Design principles: (1) tiered metadata bans — A1/A2/A3 never see votes; A4 gets votes as an overridable prior; A5/Gate have none　(2) leak-proofing — retrieved cases never reach A1　(3) anti-hallucination — every agent carries a do-not-invent / mark-unverified clause　(4) output contracts — main track & gate: exactly one compact JSON; A5: pure Markdown　(5) word budgets — every reason/issue/concern hard-capped, forcing criterion-level content　｜　Sources: eval_student_pipeline.py · prepare_sft_data_t3.py (SFT and evaluation share the prompts) · prompts/a5_writer.txt v1.3 · run_zero_flow_v2.py　｜　Full-set 1,858 questions acc=0.6416</div>
+  <div class="flowline" style="margin-bottom:0;">Design principles: (1) tiered metadata bans — A1/A2/A3 never see votes; A4 gets votes as an overridable prior; A5/Gate have none　(2) leak-proofing — retrieved cases never reach A1　(3) anti-hallucination — every agent carries a do-not-invent / mark-unverified clause　(4) output contracts — main track & gate: exactly one compact JSON; A5: pure Markdown　(5) word budgets — every reason/issue/concern hard-capped, forcing criterion-level content　｜　Sources: eval_student_pipeline.py · prepare_sft_data_t3.py (SFT and evaluation share the prompts) · prompts/a4_writer.txt v1.3 · run_zero_flow_v2.py　｜　Full-set 1,858 questions acc=0.6416</div>
 
   </div>
 </div>

@@ -10,7 +10,7 @@ echo "=== bash -n ==="
 bash -n $BASE/_chain_retrain_check.sh && echo "retrain_check OK"
 bash -n $BASE/scripts/_chain_a2probe.sh && echo "a2probe OK"
 echo "=== prompt file ==="
-wc -c $BASE/prompts/a2_examiner_v2_quote_first.txt
+wc -c $BASE/prompts/a5_examiner_v2_quote_first.txt
 echo "=== build guard cache now (CPU) ==="
 $PY $BASE/scripts/_make_guard_cache.py
 echo "=== launch a2probe chain (nohup) ==="

@@ -130,7 +130,7 @@ print(aapl.info)          # → 429 Client Error: Too Many Requests</pre>
   <div class="arrow">▼</div>
 
   <div class="card">
-    <div class="stitle">■ A5 · 写手起草 <span class="duty">负责：为零回答题写出「第一次就正确」的完整答案；证据不足处必须自我标记，禁止编造（a5_writer.txt v1.3）</span></div>
+    <div class="stitle">■ A5 · 写手起草 <span class="duty">负责：为零回答题写出「第一次就正确」的完整答案；证据不足处必须自我标记，禁止编造（a4_writer.txt v1.3）</span></div>
     <div class="dq">“<b>What is happening</b> — Yahoo Finance is rate-limiting your IP (HTTP 429) on the quoteSummary endpoint that Ticker.info calls. This is not a bug in your code — the same request from a fresh IP or after a cooldown will succeed.”</div>
     <pre>def get_info_with_retry(ticker, max_attempts=5, base_delay=2.0):
     """Fetch Ticker.info, retrying on HTTP 429 with exponential backoff + jitter."""
@@ -210,7 +210,7 @@ print(aapl.info)          # → 429 Client Error: Too Many Requests</pre>
   <div class="arrow">▼</div>
 
   <div class="footer">
-    教师 = DeepSeek-Flash（temperature=0）· 真实帖 SO Q79450295（回答数 = 0）· 4 次真实 API 调用：A1 画像 → A5 起草（a5_writer.txt v1.3 原文）→ A2/A3 审查（部署仲裁头，草稿作为唯一候选）→ 闸门打分<br>
+    教师 = DeepSeek-Flash（temperature=0）· 真实帖 SO Q79450295（回答数 = 0）· 4 次真实 API 调用：A1 画像 → A5 起草（a4_writer.txt v1.3 原文）→ A2/A3 审查（部署仲裁头，草稿作为唯一候选）→ 闸门打分<br>
     状态（2026-10-05）：本图 A5–A4 为未注入检索的 v1 对照运行（v2 注入真实 top-3 后闸门仍拦截——本质不可验证）；学生 A5 适配器与 1–10 闸门头尚未训成（A5 训练已暂停，数据已备）；全程无 gold 参与
   </div>
 

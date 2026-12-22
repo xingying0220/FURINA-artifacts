@@ -15,7 +15,7 @@ paper_data/      aggregated JSON reports used verbatim in the text
 ablation/        per-item selection results (one row per question)
 a5gen/           per-item generation drafts, gate verdicts, blind judge scores
 multi_splits/    split definition and pair counts (seed 42)
-prompts/         system prompts for A1--A5 and the judge
+prompts/         system prompts for the five agents (A1 profiler, A2 critic, A3 arbiter, A4 writer, A5 examiner)
 scripts/         aggregation, figure generation, and training code
 figs/            figures exactly as they appear in the paper (PDF, editable SVG)
 paper/           LaTeX source and compiled PDF of the submission
@@ -41,9 +41,9 @@ acceptance.
 | Generation scores (n=90, n=300) | `ablation/gates.jsonl`; `a5gen/gates_expand300.jsonl` |
 | Three-dimensional scores | `a5gen/gates_expand300_d3.jsonl` |
 | C2 format control (neutral rendering) | `paper_data/gates_neutral300.jsonl`; `paper_data/neutral_notes_report.json` |
-| A5-exp composition and leak audit | `paper_data/expand300_report.json`; `a5gen/records_expand300.jsonl` |
+| A4-exp composition and leak audit | `paper_data/expand300_report.json`; `a5gen/records_expand300.jsonl` |
 | End-to-end routing | `router_e2e_output.jsonl`, `gate_e2e.jsonl`, `a5gen/gates_challenge450.jsonl`, `paper_data/challenge450_summary.json` |
-| Teacher and frontier baselines; A2 audit | `ablation/`; `scripts/_baseline_author_mcnemar.py` |
+| Teacher and frontier baselines; A5 audit | `ablation/`; `scripts/_baseline_author_mcnemar.py` |
 | Teacher-correctness split | `paper_data/teacher_subset_report.json`; `scripts/teacher_val_trajectories.jsonl` |
 
 ## Figures

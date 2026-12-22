@@ -6,7 +6,7 @@ BASE=/root/autodl-tmp
 PY=$BASE/envs/soup/bin/python
 ABL=$BASE/ablation
 CACHE=$BASE/stage_cache_a2probe
-PROMPT=$BASE/prompts/a2_examiner_v2_quote_first.txt
+PROMPT=$BASE/prompts/a5_examiner_v2_quote_first.txt
 LOG=$BASE/chain_a2probe.log
 echo "[a2probe] started(v2) at $(date)" > $LOG
 

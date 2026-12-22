@@ -133,7 +133,7 @@ Retrieved case #3 (solved, accepted answer, similarity 0.621): ...
 
   <!-- ===== A5 ===== -->
   <div class="pcard c-teal">
-    <div class="phead"><span class="ptag">A5</span><span class="pname">Writer · 代笔人 v1.3（零答案分支：起草完整答案，一次成稿无修订轮）</span><span class="pfile">prompts/a5_writer.txt · 输出 Markdown（非 JSON）</span></div>
+    <div class="phead"><span class="ptag">A5</span><span class="pname">Writer · 代笔人 v1.3（零答案分支：起草完整答案，一次成稿无修订轮）</span><span class="pfile">prompts/a4_writer.txt · 输出 Markdown（非 JSON）</span></div>
     <pre>[System] 你是一名资深 Stack Overflow 答主。你为尚无答案的问题撰写完整、自包含的答案。你把每一个 API 调用、标志位和参数都锚定在检索到的已解决案例上；当案例未覆盖某处时，你标注 "unverified" 而不是虚构它。你从不索要更多信息，也从不拒绝作答。
 
 [User] 为下面的问题撰写最终答案，用 Markdown（不要 JSON，不要任何关于「身为 AI」的元评论）。这份草稿只经过一轮 A2/A3 审查和一次 A4 闸门——没有修订轮，也没有外部升级——因此必须在第一次就做到正确且完整。
@@ -169,7 +169,7 @@ score = 答案质量绝对分 1–10；当 score&lt;6 或 A2 code_verifiable 为
     ① <b>绝对分 1–10</b>（主线是相对 p_best 排序；无候选可比时只能设绝对门槛）　② <b>双条件否决</b>：score&lt;6 或 A2=fail → pass=false → 归入「未解决长尾」，不发布/不升级/不修订　③ blockers ≤3 条各 ≤12 词，pass 时为空</div>
   </div>
 
-  <div class="flowline" style="margin-bottom:0;">设计原则：① 元信息分级封禁——A1/A2/A3 不见票数，A4 以「可推翻先验」引入票数，A5/闸门无票数　② 防泄漏——检索案例绝不注入 A1　③ 防幻觉——每个 agent 均有 do-not-invent / unverified 条款　④ 输出契约——主线与闸门恰好一个紧凑 JSON，A5 纯 Markdown　⑤ 字数配额——所有 reason/issue/concern 硬上限，逼模型只写判据性内容　｜　来源：eval_student_pipeline.py · prepare_sft_data_t3.py（SFT 与评测同提示词）· prompts/a5_writer.txt v1.3 · run_zero_flow_v2.py　｜　全量 1,858 题 acc=0.6416</div>
+  <div class="flowline" style="margin-bottom:0;">设计原则：① 元信息分级封禁——A1/A2/A3 不见票数，A4 以「可推翻先验」引入票数，A5/闸门无票数　② 防泄漏——检索案例绝不注入 A1　③ 防幻觉——每个 agent 均有 do-not-invent / unverified 条款　④ 输出契约——主线与闸门恰好一个紧凑 JSON，A5 纯 Markdown　⑤ 字数配额——所有 reason/issue/concern 硬上限，逼模型只写判据性内容　｜　来源：eval_student_pipeline.py · prepare_sft_data_t3.py（SFT 与评测同提示词）· prompts/a4_writer.txt v1.3 · run_zero_flow_v2.py　｜　全量 1,858 题 acc=0.6416</div>
 
   </div>
 </div>
