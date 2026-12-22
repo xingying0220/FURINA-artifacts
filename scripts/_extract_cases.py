@@ -44,12 +44,12 @@ sel = {"A": A[:6], "B": B[:6]}
 
 # ---- 生成侧 C ----
 recs = {}
-for line in open(os.path.join(R, "a5gen/records_expand300.jsonl"), encoding="utf-8"):
+for line in open(os.path.join(R, "a4gen/records_expand300.jsonl"), encoding="utf-8"):
     if line.strip():
         r = json.loads(line)
         recs[str(r["QuestionId"])] = r
 gates = {}
-for line in open(os.path.join(R, "a5gen/gates_expand300.jsonl"), encoding="utf-8"):
+for line in open(os.path.join(R, "a4gen/gates_expand300.jsonl"), encoding="utf-8"):
     if line.strip():
         g = json.loads(line)
         gates[str(g["QuestionId"])] = g.get("scores") or {}

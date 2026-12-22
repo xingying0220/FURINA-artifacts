@@ -1,6 +1,6 @@
 #!/bin/bash
-# 重排队列（A5 优先）：等 a2tool config1 跑完 -> A5 训练 -> a5gen 生成+闸门 -> a2tool config2
-# 前置：旧 a2tool/a5gen watcher 已被 kill；config1 python 继续跑到自然结束
+# 重排队列（A5 优先）：等 a2tool config1 跑完 -> A5 训练 -> a4gen 生成+闸门 -> a2tool config2
+# 前置：旧 a2tool/a4gen watcher 已被 kill；config1 python 继续跑到自然结束
 BASE=/root/autodl-tmp
 PY=$BASE/envs/soup/bin/python
 LOG=$BASE/chain_rest.log
@@ -27,25 +27,25 @@ if [ ! -f $BASE/adapters/A5_A5_v1_seed42/final/adapter_model.safetensors ]; then
 fi
 echo "[rest] A5 training done at $(date)" >> $LOG
 
-# ---- 2. a5gen 四配置生成 + 教师闸门 ----
-mkdir -p $BASE/a5gen
-echo "[rest] a5gen generation start at $(date)" >> $LOG
+# ---- 2. a4gen 四配置生成 + 教师闸门 ----
+mkdir -p $BASE/a4gen
+echo "[rest] a4gen generation start at $(date)" >> $LOG
 $PY scripts/eval_a5_generation.py --a5_tag A5_v1 --combo_tag combo \
-  > $BASE/a5gen/generation.log 2>&1
-if ! grep -q "^DONE$" $BASE/a5gen/generation.log; then
-  echo "FATAL: a5gen generation failed" >> $LOG
+  > $BASE/a4gen/generation.log 2>&1
+if ! grep -q "^DONE$" $BASE/a4gen/generation.log; then
+  echo "FATAL: a4gen generation failed" >> $LOG
   exit 1
 fi
 NV=$(wc -l < $BASE/sft_data_a5/A5_val.jsonl)
-NR=$(wc -l < $BASE/a5gen/records.jsonl)
-echo "[rest] a5gen records $NR/$NV at $(date)" >> $LOG
-if [ "$NR" -ne "$NV" ]; then echo "FATAL: a5gen records mismatch" >> $LOG; exit 1; fi
+NR=$(wc -l < $BASE/a4gen/records.jsonl)
+echo "[rest] a4gen records $NR/$NV at $(date)" >> $LOG
+if [ "$NR" -ne "$NV" ]; then echo "FATAL: a4gen records mismatch" >> $LOG; exit 1; fi
 
 echo "[rest] teacher gate scoring start at $(date)" >> $LOG
-$PY scripts/eval_a5_gate.py > $BASE/a5gen/gate.log 2>&1
-NG=$(wc -l < $BASE/a5gen/gates.jsonl 2>/dev/null || echo 0)
+$PY scripts/eval_a5_gate.py > $BASE/a4gen/gate.log 2>&1
+NG=$(wc -l < $BASE/a4gen/gates.jsonl 2>/dev/null || echo 0)
 if [ "$NG" -ne "$NV" ]; then echo "FATAL: gates $NG != $NV" >> $LOG; exit 1; fi
-echo "[rest] a5gen ALL DONE at $(date)" >> $LOG
+echo "[rest] a4gen ALL DONE at $(date)" >> $LOG
 
 # ---- 3. a2tool config2（注入+门控，复用 config1 的 A2 缓存）----
 C1=$BASE/stage_cache_a2tool

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """核对 C2 是否为"重新生成"，还是"同一草稿 + 报告呈现"（只读）。"""
 import json, os
-B = "/root/autodl-tmp/a5gen"
+B = "/root/autodl-tmp/a4gen"
 r90 = json.loads(open(os.path.join(B, "records.jsonl")).readline())
 print("90-set keys:", list(r90.keys()))
 for k, v in r90.items():

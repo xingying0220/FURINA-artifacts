@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Summarise the challenge-450 always-generate control (CPU only).
 
-Input: a5gen/gates_challenge450.jsonl produced by eval_router_judges.py
+Input: a4gen/gates_challenge450.jsonl produced by eval_router_judges.py
        --mode challenge (one row per question with gen_match, s_gen,
        select_correct). Output: paper_data/challenge450_summary.json, which
        fig8_e2e and the paper read.
@@ -23,7 +23,7 @@ def sign_p(k, m):
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gates", default=os.path.join(root, "a5gen", "gates_challenge450.jsonl"))
+    ap.add_argument("--gates", default=os.path.join(root, "a4gen", "gates_challenge450.jsonl"))
     ap.add_argument("--out", default=os.path.join(root, "paper_data", "challenge450_summary.json"))
     args = ap.parse_args()
 

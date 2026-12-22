@@ -3,7 +3,7 @@
 """扩样 300 题构建（纯 CPU）：候选池新建题 + BGE-M3/FAISS 检索烘焙 A5 user
 池子口径与 prepare_sft_data_a5.py 完全一致：
   单答案 + 已采纳 + score>0 + 答案正文 500-2500 字符 + 排除仲裁 split
-排除：A5_train 全部 + 已评测 90 题（a5gen/records.jsonl）
+排除：A5_train 全部 + 已评测 90 题（a4gen/records.jsonl）
 注意：A5_train/val 的 "QuestionId" 实为 prepare_sft_data_a5.py 拼接帧的行位置
 （L152 iterrows 解包 qid=index 标签所致），不是 SO 题 Id；故排除按行位置做，
 本脚本 cand 的 index 恰为同一拼接帧的原始行位置（同 parquet 同过滤即同位置）。
@@ -11,8 +11,8 @@
 分层：has_code 用原始 Body 的 <pre>/<code> 判定（精确），目标 180 代码 + 120 非代码，交叉补齐
 检索：bge_m3_train.faiss + question_meta.parquet + multi_train_pairs.parquet（同源），
       SIM_MIN=0.6 TOPK=3 CASE_CHARS=400 QBODY_CHARS=1500 title 200 —— 与训练格式逐字一致
-输出：a5gen/expand300_input.jsonl（schema 与 A5_val 相同，直接喂 eval_a5_generation.py）
-      a5gen/expand300_report.json
+输出：a4gen/expand300_input.jsonl（schema 与 A5_val 相同，直接喂 eval_a5_generation.py）
+      a4gen/expand300_report.json
 """
 import os, re, json, html, random, argparse
 
@@ -24,9 +24,9 @@ PAIRS = f"{BASE}/multi_splits/multi_train_pairs.parquet"
 PARQUETS = [f"{BASE}/data/{y}.parquet" for y in (2024, 2025, 2026)]
 SPLITS_DIR = f"{BASE}/multi_splits"
 TRAIN = f"{BASE}/sft_data_a5/A5_train.jsonl"
-USED = f"{BASE}/a5gen/records.jsonl"
-OUT_JSONL = f"{BASE}/a5gen/expand300_input.jsonl"
-OUT_REPORT = f"{BASE}/a5gen/expand300_report.json"
+USED = f"{BASE}/a4gen/records.jsonl"
+OUT_JSONL = f"{BASE}/a4gen/expand300_input.jsonl"
+OUT_REPORT = f"{BASE}/a4gen/expand300_report.json"
 
 SIM_MIN, TOPK, CASE_CHARS, QBODY_CHARS, TITLE_CHARS = 0.6, 3, 400, 1500, 200
 N_CODE, N_NONCODE, SEED = 180, 120, 42

@@ -16,7 +16,7 @@ B = [r for r in ok if r["student_top_letter"] != r["gold_letter"]
      and r.get("vote_top_letter") == r["gold_letter"]]
 C = 0
 tot = 0
-for line in open("/root/autodl-tmp/a5gen/gates_expand300.jsonl", encoding="utf-8"):
+for line in open("/root/autodl-tmp/a4gen/gates_expand300.jsonl", encoding="utf-8"):
     g = json.loads(line)
     sc = g.get("scores") or {}
     s1, s0 = sc.get("s1_single"), sc.get("s0_gold")

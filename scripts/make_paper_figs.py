@@ -15,7 +15,7 @@ from matplotlib.lines import Line2D
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "figs")
 DATA = os.path.join(ROOT, "paper_data")
-A5 = os.path.join(ROOT, "a5gen")
+A5 = os.path.join(ROOT, "a4gen")
 os.makedirs(FIG, exist_ok=True)
 
 plt.rcParams.update({

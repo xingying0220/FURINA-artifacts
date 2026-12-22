@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """全量 300 题：模型答案 vs 采纳答案的长度差，及 judge 分数的长度相关性。"""
 import json, os, statistics, math
-B = "/root/autodl-tmp/a5gen"
+B = "/root/autodl-tmp/a4gen"
 recs = [json.loads(l) for l in open(os.path.join(B, "records_expand300.jsonl"), encoding="utf-8") if l.strip()]
 gates = {}
 for l in open(os.path.join(B, "gates_expand300.jsonl"), encoding="utf-8"):

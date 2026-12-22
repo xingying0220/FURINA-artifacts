@@ -1,6 +1,6 @@
 #!/bin/bash
 # _chain_cv.sh — CV 跨域零样本迁移实验链（待命版）
-# 触发条件：chain_rest.log 出现 ^DONE$（A5 训练→a5gen→config2 全部完成）
+# 触发条件：chain_rest.log 出现 ^DONE$（A5 训练→a4gen→config2 全部完成）
 # 若 chain_rest.log 出现 FATAL 则本链放弃（人工介入后再决定）
 # 题集：/root/autodl-tmp/cv_payloads.jsonl（1800 题，内嵌 votes，无检索案例）
 # 缓存纪律：full 跑在 stage_cache_cv（tag=cv）；下游配置各自独立 cache_dir，

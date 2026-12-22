@@ -36,7 +36,7 @@ sys.path.insert(0, f"{BASE}/scripts")
 ADAPTER_BASE = f"{BASE}/adapters"
 A5_VAL = f"{BASE}/sft_data_a5/A5_val.jsonl"
 A5_TRAIN = f"{BASE}/sft_data_a5/A5_train.jsonl"
-OUT = f"{BASE}/a5gen/records.jsonl"
+OUT = f"{BASE}/a4gen/records.jsonl"
 
 TITLE_RE = re.compile(r"Question title:\s*(.+?)\nQuestion body:\s*(.+?)\nRetrieved solved cases",
                       re.S)
@@ -110,14 +110,14 @@ def main():
     recs = [json.loads(l) for l in open(args.a5_val, encoding="utf-8")]
     if args.n:
         recs = recs[:args.n]
-    print(f"[a5gen] {len(recs)} val questions", flush=True)
+    print(f"[a4gen] {len(recs)} val questions", flush=True)
 
     # ---- 防泄漏断言：val qid 不得出现在 train ----
     train_qids = {json.loads(l)["QuestionId"]
                   for l in open(args.a5_train, encoding="utf-8")}
     leak = [r["QuestionId"] for r in recs if r["QuestionId"] in train_qids]
     assert not leak, f"leak: {leak[:5]}"
-    print(f"[a5gen] leak check ok ({len(train_qids)} train qids)", flush=True)
+    print(f"[a4gen] leak check ok ({len(train_qids)} train qids)", flush=True)
 
     # ---- adapter 路径 ----
     def apath(agent, tag):
@@ -128,7 +128,7 @@ def main():
     p_a5 = apath("A5", args.a5_tag)
     p_a2 = apath("A2", args.combo_tag)
     p_a3 = apath("A3", args.combo_tag)
-    print(f"[a5gen] adapters A5={p_a5}\n         A2={p_a2}\n         A3={p_a3}", flush=True)
+    print(f"[a4gen] adapters A5={p_a5}\n         A2={p_a2}\n         A3={p_a3}", flush=True)
 
     # ---- 静态工具（CPU, 8 workers）----
     from concurrent.futures import ThreadPoolExecutor
@@ -162,13 +162,13 @@ def main():
 
     # ---- C1: A5 单次起草（C2/C3 共用此稿，temperature=0 逐字一致）----
     t0 = time.time()
-    print("[a5gen] C1 drafting...", flush=True)
+    print("[a4gen] C1 drafting...", flush=True)
     drafts = run_free(llm, sp, tok, systems, users, lora["A5"], max_input, "A5-draft")
     assert all(drafts), "empty draft(s)"
-    print(f"[a5gen] C1 done in {time.time()-t0:.0f}s", flush=True)
+    print(f"[a4gen] C1 done in {time.time()-t0:.0f}s", flush=True)
 
     # ---- C4: 推理期检索消融（案例段替换为无案例句）----
-    print("[a5gen] C4 no-retrieval drafting...", flush=True)
+    print("[a4gen] C4 no-retrieval drafting...", flush=True)
     noret_users, noret_appl = [], []
     for r in recs:
         if "(no case with similarity" in r["user"]:
@@ -190,11 +190,11 @@ def main():
             if txt:
                 drafts_noret[i] = txt
     n_changed = sum(1 for i in appl_idx if drafts_noret[i] != drafts[i])
-    print(f"[a5gen] C4 applicable={len(appl_idx)}/{len(recs)} "
+    print(f"[a4gen] C4 applicable={len(appl_idx)}/{len(recs)} "
           f"draft_changed={n_changed}", flush=True)
 
     # ---- C5: HyDE 检索起草（C1 稿作假设文档，BGE-M3 重检索重建案例段）----
-    print("[a5gen] C5 HyDE retrieval drafting...", flush=True)
+    print("[a4gen] C5 HyDE retrieval drafting...", flush=True)
     from retriever import Retriever, format_cases
     ret = Retriever()  # BGE-M3(cpu) + FAISS 懒加载
 
@@ -224,11 +224,11 @@ def main():
                            lora["A5"], max_input, "A5-hyde")
     drafts_hyde = [t or "" for t in drafts_hyde]
     n_hyde_chg = sum(1 for a, b in zip(drafts_hyde, drafts) if a and a != b)
-    print(f"[a5gen] C5 hyde_cases mean={sum(hyde_case_n)/max(1, len(hyde_case_n)):.2f} "
+    print(f"[a4gen] C5 hyde_cases mean={sum(hyde_case_n)/max(1, len(hyde_case_n)):.2f} "
           f"draft_changed={n_hyde_chg}", flush=True)
 
     # ---- C2: 学生 A2/A3 文本审查（不改稿）----
-    print("[a5gen] C2 text review (student A2/A3)...", flush=True)
+    print("[a4gen] C2 text review (student A2/A3)...", flush=True)
     metas = [parse_title_body(r["user"]) for r in recs]
     review_users = [build_review_user(t, b, d) for (t, b), d in zip(metas, drafts)]
     a2_parsed, a2_raws = esp.run_stage(
@@ -243,7 +243,7 @@ def main():
         llm, sp, tok, "A3", lora["A3"], a3_users, max_input, "A3-review")
 
     # ---- C3: 静态工具核验（CPU 并行）+ 条件修订 ----
-    print("[a5gen] C3 deterministic tool check...", flush=True)
+    print("[a4gen] C3 deterministic tool check...", flush=True)
     tool_recs = [None] * len(recs)
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(analyze_payload,
@@ -253,7 +253,7 @@ def main():
             tool_recs[i] = fut.result()
     verdicts = [tr["candidates"]["A"]["verdict"] for tr in tool_recs]
     n_defect = sum(1 for v in verdicts if v == "static_defect")
-    print(f"[a5gen] tool verdicts: static_defect={n_defect} "
+    print(f"[a4gen] tool verdicts: static_defect={n_defect} "
           f"checked_clean={verdicts.count('checked_clean')} "
           f"other={len(verdicts) - n_defect - verdicts.count('checked_clean')}", flush=True)
 
@@ -277,7 +277,7 @@ def main():
             if txt:
                 revised[i] = txt
     n_actual = sum(1 for i in trig_idx if revised[i] != drafts[i])
-    print(f"[a5gen] C3 revise triggered={len(trig_idx)} produced={n_actual}", flush=True)
+    print(f"[a4gen] C3 revise triggered={len(trig_idx)} produced={n_actual}", flush=True)
 
     # ---- 落盘 ----
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
@@ -305,7 +305,7 @@ def main():
                 "draft_hyde": d_hy,
                 "hyde_case_n": hcn,
             }, ensure_ascii=False) + "\n")
-    print(f"[a5gen] wrote {args.out} ({len(recs)} records)", flush=True)
+    print(f"[a4gen] wrote {args.out} ({len(recs)} records)", flush=True)
     print("DONE", flush=True)
 
 

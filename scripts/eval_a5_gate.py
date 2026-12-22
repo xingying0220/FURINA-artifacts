@@ -24,8 +24,8 @@ from concurrent.futures import ThreadPoolExecutor
 from openai import OpenAI
 
 BASE = "/root/autodl-tmp"
-RECORDS = f"{BASE}/a5gen/records.jsonl"
-OUT = f"{BASE}/a5gen/gates.jsonl"
+RECORDS = f"{BASE}/a4gen/records.jsonl"
+OUT = f"{BASE}/a4gen/gates.jsonl"
 MODEL = "deepseek-flash"
 BASE_URL = "https://api.deepseek.com"
 NO_THINK = {"thinking": {"type": "disabled"}}

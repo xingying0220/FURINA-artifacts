@@ -16,7 +16,7 @@
 因此两者的差值 = 格式伪影的大小。
 
 用法: python eval_neutral_notes.py --workers 8
-输出: a5gen/gates_neutral300.jsonl, a5gen/neutral_notes_report.json
+输出: a4gen/gates_neutral300.jsonl, a4gen/neutral_notes_report.json
 """
 import json, os, time, argparse, statistics, random
 from concurrent.futures import ThreadPoolExecutor
@@ -24,10 +24,10 @@ from concurrent.futures import ThreadPoolExecutor
 from openai import OpenAI
 
 BASE = "/root/autodl-tmp"
-RECORDS = f"{BASE}/a5gen/records_expand300.jsonl"
-GATES = f"{BASE}/a5gen/gates_expand300.jsonl"
-OUT = f"{BASE}/a5gen/gates_neutral300.jsonl"
-REPORT = f"{BASE}/a5gen/neutral_notes_report.json"
+RECORDS = f"{BASE}/a4gen/records_expand300.jsonl"
+GATES = f"{BASE}/a4gen/gates_expand300.jsonl"
+OUT = f"{BASE}/a4gen/gates_neutral300.jsonl"
+REPORT = f"{BASE}/a4gen/neutral_notes_report.json"
 MODEL = "deepseek-flash"
 BASE_URL = "https://api.deepseek.com"
 NO_THINK = {"thinking": {"type": "disabled"}}

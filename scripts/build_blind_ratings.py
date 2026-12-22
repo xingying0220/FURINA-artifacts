@@ -14,7 +14,7 @@
 """
 import json, os, random, argparse
 
-B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "a5gen")
+B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "a4gen")
 SEED = 20261031
 BODY_CAP, ANS_CAP = 1500, 3000  # 与闸门 trunc 口径一致
 

@@ -31,4 +31,4 @@ for name, path in [("val", "/root/autodl-tmp/student_combo_dev_results.jsonl"),
         "error_rate": 1 - len(ok) / len(rows),
     }
 print(json.dumps(out, indent=1))
-json.dump(out, open("/root/autodl-tmp/a5gen/so_val_test_summary.json", "w"), indent=1)
+json.dump(out, open("/root/autodl-tmp/a4gen/so_val_test_summary.json", "w"), indent=1)

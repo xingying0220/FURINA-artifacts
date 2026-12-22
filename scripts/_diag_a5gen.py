@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""诊断 a5gen 记录结构，寻找 condition/gold/judge 字段（只读）。"""
+"""诊断 a4gen 记录结构，寻找 condition/gold/judge 字段（只读）。"""
 import json, os
 
-B = "/root/autodl-tmp/a5gen"
+B = "/root/autodl-tmp/a4gen"
 recs = [json.loads(l) for l in open(os.path.join(B, "records_expand300.jsonl"), encoding="utf-8") if l.strip()]
 print("n_records:", len(recs))
 for i, r in enumerate(recs[:1]):

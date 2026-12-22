@@ -14,8 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from eval_a5_gate import load_key, extract_json
 from openai import OpenAI
 
-RECORDS = "/root/autodl-tmp/a5gen/records.jsonl"
-OUT = "/root/autodl-tmp/a5gen/pairwise.jsonl"
+RECORDS = "/root/autodl-tmp/a4gen/records.jsonl"
+OUT = "/root/autodl-tmp/a4gen/pairwise.jsonl"
 
 PAIR_SYSTEM = (
     "You are comparing two answers (A and B) to the same question. Rule ONLY on the "

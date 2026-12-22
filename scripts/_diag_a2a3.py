@@ -4,7 +4,7 @@
 import json
 
 n = 0
-for line in open("/root/autodl-tmp/a5gen/records_expand300.jsonl", encoding="utf-8"):
+for line in open("/root/autodl-tmp/a4gen/records_expand300.jsonl", encoding="utf-8"):
     r = json.loads(line)
     print("=== Q", r["QuestionId"])
     for k in ("a2", "a3"):

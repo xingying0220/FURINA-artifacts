@@ -13,7 +13,7 @@ and the mapping from table/figure to file is reproduced below.
 ```
 paper_data/      aggregated JSON reports used verbatim in the text
 ablation/        per-item selection results (one row per question)
-a5gen/           per-item generation drafts, gate verdicts, blind judge scores
+a4gen/           per-item generation drafts, gate verdicts, blind judge scores
 multi_splits/    split definition and pair counts (seed 42)
 prompts/         system prompts for the five agents (A1 profiler, A2 critic, A3 arbiter, A4 writer, A5 examiner)
 scripts/         aggregation, figure generation, and training code
@@ -33,16 +33,16 @@ acceptance.
 |---|---|
 | Split sizes and pair counts | `multi_splits/split_summary.json` |
 | SO validation accuracies, CIs, McNemar, ECE | `paper_data/stats_suite.json`; per-item files in `ablation/` |
-| SO test result | `a5gen/student_combo_test_results.jsonl`; `paper_data/so_val_test_summary.json` |
+| SO test result | `a4gen/student_combo_test_results.jsonl`; `paper_data/so_val_test_summary.json` |
 | CV candidate-size, vote and gold-letter distributions | `paper_data/cv_payloads_report.json` |
 | CV accuracies and disagreement subsets | `ablation/student_cv_*.jsonl`; `paper_data/cv_a4only_report.json` |
 | 14B replication | `ablation/student_cv14b_*.jsonl` |
 | Tau sweep, candidate strata, cost table | `paper_data/robustness_report.json` |
-| Generation scores (n=90, n=300) | `ablation/gates.jsonl`; `a5gen/gates_expand300.jsonl` |
-| Three-dimensional scores | `a5gen/gates_expand300_d3.jsonl` |
+| Generation scores (n=90, n=300) | `ablation/gates.jsonl`; `a4gen/gates_expand300.jsonl` |
+| Three-dimensional scores | `a4gen/gates_expand300_d3.jsonl` |
 | C2 format control (neutral rendering) | `paper_data/gates_neutral300.jsonl`; `paper_data/neutral_notes_report.json` |
-| A4-exp composition and leak audit | `paper_data/expand300_report.json`; `a5gen/records_expand300.jsonl` |
-| End-to-end routing | `router_e2e_output.jsonl`, `gate_e2e.jsonl`, `a5gen/gates_challenge450.jsonl`, `paper_data/challenge450_summary.json` |
+| A4-exp composition and leak audit | `paper_data/expand300_report.json`; `a4gen/records_expand300.jsonl` |
+| End-to-end routing | `router_e2e_output.jsonl`, `gate_e2e.jsonl`, `a4gen/gates_challenge450.jsonl`, `paper_data/challenge450_summary.json` |
 | Teacher and frontier baselines; A5 audit | `ablation/`; `scripts/_baseline_author_mcnemar.py` |
 | Teacher-correctness split | `paper_data/teacher_subset_report.json`; `scripts/teacher_val_trajectories.jsonl` |
 
@@ -80,7 +80,7 @@ in the last digit.
 
 `CHECKSUMS.md5` lists MD5 digests of the per-item JSONL files. The submission
 quotes the first eight hex characters for the larger files (for example
-`9dc99067` for `a5gen/student_combo_test_results.jsonl`); these match the
+`9dc99067` for `a4gen/student_combo_test_results.jsonl`); these match the
 first eight characters of the digests below.
 
 ## What is deliberately absent
